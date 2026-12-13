@@ -13,7 +13,7 @@
     "weight": 0,
     "respondTime": 180000,
     "bookSourceComment": "基于 Yiove c2d26fd3-b75d-4d45-90a3-2732f70cc79c（原作者姚浅书）修订。发现含首页精选及 8 个可翻页分类。搜索页作者可能是占位值，以详情页为准。",
-    "lastUpdateTime": 1797182340000,
+    "lastUpdateTime": 1797185699077,
     "header": "{\n  \"User-Agent\": \"Mozilla/5.0 (Linux; Android 12; OXF-AN00 Build/HUAWEIOXF-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/114.0.5735.196 Mobile Safari/537.36\",\n  \"Accept-Language\": \"zh-CN,zh;q=0.9,en;q=0.8\",\n  \"Referer\": \"https://www.min-yuan.com/\"\n}",
     "exploreUrl": "[{\"title\":\"精选\",\"url\":\"https://www.min-yuan.com/\"},{\"title\":\"玄幻\",\"url\":\"https://www.min-yuan.com/xuanhuan/{{page}}.html\"},{\"title\":\"武侠\",\"url\":\"https://www.min-yuan.com/wuxia/{{page}}.html\"},{\"title\":\"都市\",\"url\":\"https://www.min-yuan.com/dushi/{{page}}.html\"},{\"title\":\"历史\",\"url\":\"https://www.min-yuan.com/lishi/{{page}}.html\"},{\"title\":\"科幻\",\"url\":\"https://www.min-yuan.com/kehuan/{{page}}.html\"},{\"title\":\"游戏\",\"url\":\"https://www.min-yuan.com/youxi/{{page}}.html\"},{\"title\":\"女生\",\"url\":\"https://www.min-yuan.com/nvsheng/{{page}}.html\"},{\"title\":\"其他\",\"url\":\"https://www.min-yuan.com/qita/{{page}}.html\"}]",
     "searchUrl": "@js:\nvar U = 'https://www.min-yuan.com';\nvar options = {\n    method: 'POST',\n    body: 'searchkey=' + java.encodeURI(key),\n    headers: {\n        'Content-Type': 'application/x-www-form-urlencoded',\n        'Referer': U + '/'\n    }\n};\nU + '/search/,' + JSON.stringify(options)",
@@ -26,10 +26,10 @@
     },
     "ruleExplore": {
       "bookList": ".hotcontent .item",
-      "name": "dt a@text",
+      "name": "tag.dt@tag.a@text",
       "author": ".btm@ownText",
       "intro": "dd@text",
-      "bookUrl": "dt a@href",
+      "bookUrl": "tag.dt@tag.a@href",
       "coverUrl": "img@data-original||img@src"
     },
     "ruleBookInfo": {
