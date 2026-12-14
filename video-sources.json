@@ -2,6 +2,7 @@
   {
     "bookSourceName": "Y5影院",
     "bookSourceUrl": "https://m.jysct15.com",
+    "coverDecodeJs": "result",
     "bookSourceType": 4,
     "bookSourceGroup": "视频音频",
     "bookUrlPattern": "https://m\\.jysct15\\.com/detail/\\d+",
