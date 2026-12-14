@@ -1,0 +1,118 @@
+{
+  "奇优影院": {
+    "sourceName": "奇优影院",
+    "sourceUrl": "https://www.qivod.com",
+    "sourceGroup": "影视",
+    "sourceType": "video",
+    "enable": 1,
+    "weight": "1",
+    "httpHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+      "Referer": "https://www.qivod.com/"
+    },
+    "searchBook": {
+      "actionID": "searchBook",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar keyword = encodeURIComponent(String(params.keyWord || ''));\nif (page <= 1) return host + '/index.php?m=vod-search&wd=' + keyword;\nreturn host + '/vod-search-pg-' + page + '-wd-' + keyword + '.html';",
+      "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+      "bookName": "./@title",
+      "detailUrl": "./@href",
+      "cover": "./@data-original",
+      "moreKeys": {
+        "pageSize": 48
+      }
+    },
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "bookName": "(//h3[@class='title'])[1]",
+      "cover": "//a[contains(@class, 'stui-vodlist__thumb')]/@data-original",
+      "desc": "//span[contains(@class, 'detail-content')] || //span[contains(@class, 'detail-sketch')]",
+      "cat": "//p[contains(., '类型：')]/a[1]"
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "JSParser": "function functionName(config, params, result) {\n  var doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  if (!doc) return { list: [] };\n  var playlists = doc.queryWithXPath(\"//ul[contains(@class, 'stui-content__playlist')]\");\n  var list = [];\n  for (var i = 0; i < playlists.length; i++) {\n    var ul = playlists[i];\n    var sourceName = '线路' + (i + 1);\n    var panel = ul.queryWithXPath(\"ancestor::div[contains(@class, 'stui-pannel-bg')][1]\");\n    if (panel.length) {\n      var heading = panel[0].queryWithXPath(\".//h3[@class='title']\");\n      if (heading.length) {\n        var label = String(heading[0].content()).replace(/\\s+/g, ' ').trim();\n        if (label) sourceName = label;\n      }\n    }\n    var links = ul.queryWithXPath(\".//a[contains(@href, '/vod-play-id-')]\");\n    for (var j = 0; j < links.length; j++) {\n      var attrs = links[j].attributes();\n      var url = String(attrs.href || '');\n      if (!url) continue;\n      var title = String(attrs.title || links[j].content() || ('第' + (j + 1) + '集')).trim();\n      list.push({ title: sourceName + ' · ' + title, url: url });\n    }\n  }\n  return { list: list };\n}"
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  if (!/mac_flag\\s*=\\s*['\"]play['\"]/.test(html)) throw new Error('播放页标记缺失');\n  var match = html.match(/mac_url\\w*\\s*=\\s*unescape\\((['\"])([\\s\\S]*?)\\1\\)/);\n  if (!match) throw new Error('未找到 mac_url 播放数据');\n  var data = unescape(match[2]);\n  var episodeURL = String((params.queryInfo && params.queryInfo.url) || '');\n  var route = episodeURL.match(/vod-play-id-(\\d+)-src-(\\d+)-num-(\\d+)/i);\n  var groups = data.split('$$$');\n  var sourceIndex = route ? parseInt(route[2], 10) - 1 : 0;\n  var episodeIndex = route ? parseInt(route[3], 10) - 1 : 0;\n  var group = (sourceIndex >= 0 && sourceIndex < groups.length) ? groups[sourceIndex] : '';\n  var rawEpisodes = group.split('#');\n  var episodes = [];\n  for (var i = 0; i < rawEpisodes.length; i++) if (rawEpisodes[i]) episodes.push(rawEpisodes[i]);\n  if (episodeIndex < 0 || episodeIndex >= episodes.length) episodeIndex = 0;\n  var episode = episodes[episodeIndex] || '';\n  var separator = episode.indexOf('$');\n  var mediaURL = (separator >= 0 ? episode.substring(separator + 1) : episode).trim();\n  if (mediaURL.indexOf('//') === 0) mediaURL = 'https:' + mediaURL;\n  if (!/^https?:\\/\\//i.test(mediaURL)) throw new Error('播放地址无效');\n  var host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\n  var sourceHeaders = config.httpHeaders || {};\n  var userAgent = sourceHeaders['User-Agent'] || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36';\n  return {\n    url: mediaURL,\n    httpHeaders: { 'User-Agent': userAgent, 'Referer': host + '/' }\n  };\n}"
+    },
+    "bookWorld": {
+      "电影": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar filters = params.filters || {};\nvar area = String(filters.area || '');\nvar year = String(filters.year || '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar typeId = 1;\nif (area || year) return host + '/vod-list-id-' + typeId + '-pg-' + page + '-order--by--class--year-' + encodeURIComponent(year) + '-letter--area-' + encodeURIComponent(area) + '-lang-.html';\nreturn host + '/vod-type-id-' + typeId + '-pg-' + page + '.html';",
+        "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+        "bookName": "./@title",
+        "detailUrl": "./@href",
+        "cover": "./@data-original",
+        "moreKeys": {
+          "pageSize": 48,
+          "requestFilters": "area\n全部::\n大陆::大陆\n香港::香港\n台湾::台湾\n美国::美国\n韩国::韩国\n日本::日本\n泰国::泰国\n新加坡::新加坡\n印度::印度\n英国::英国\n法国::法国\n加拿大::加拿大\n西班牙::西班牙\n俄罗斯::俄罗斯\n其它::其它\n\nyear\n全部::\n2025::2025\n2024::2024\n2023::2023\n2022::2022\n2021::2021\n2020::2020\n2019::2019\n2018::2018\n2017::2017\n2016::2016\n2015::2015\n2014::2014\n2013::2013"
+        },
+        "_sIndex": 0
+      },
+      "连续剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar filters = params.filters || {};\nvar area = String(filters.area || '');\nvar year = String(filters.year || '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar typeId = 2;\nif (area || year) return host + '/vod-list-id-' + typeId + '-pg-' + page + '-order--by--class--year-' + encodeURIComponent(year) + '-letter--area-' + encodeURIComponent(area) + '-lang-.html';\nreturn host + '/vod-type-id-' + typeId + '-pg-' + page + '.html';",
+        "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+        "bookName": "./@title",
+        "detailUrl": "./@href",
+        "cover": "./@data-original",
+        "moreKeys": {
+          "pageSize": 48,
+          "requestFilters": "area\n全部::\n大陆::大陆\n香港::香港\n台湾::台湾\n美国::美国\n韩国::韩国\n日本::日本\n泰国::泰国\n新加坡::新加坡\n印度::印度\n英国::英国\n法国::法国\n加拿大::加拿大\n西班牙::西班牙\n俄罗斯::俄罗斯\n其它::其它\n\nyear\n全部::\n2025::2025\n2024::2024\n2023::2023\n2022::2022\n2021::2021\n2020::2020\n2019::2019\n2018::2018\n2017::2017\n2016::2016\n2015::2015\n2014::2014\n2013::2013"
+        },
+        "_sIndex": 1
+      },
+      "综艺": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar filters = params.filters || {};\nvar area = String(filters.area || '');\nvar year = String(filters.year || '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar typeId = 3;\nif (area || year) return host + '/vod-list-id-' + typeId + '-pg-' + page + '-order--by--class--year-' + encodeURIComponent(year) + '-letter--area-' + encodeURIComponent(area) + '-lang-.html';\nreturn host + '/vod-type-id-' + typeId + '-pg-' + page + '.html';",
+        "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+        "bookName": "./@title",
+        "detailUrl": "./@href",
+        "cover": "./@data-original",
+        "moreKeys": {
+          "pageSize": 48,
+          "requestFilters": "area\n全部::\n大陆::大陆\n香港::香港\n台湾::台湾\n美国::美国\n韩国::韩国\n日本::日本\n泰国::泰国\n新加坡::新加坡\n印度::印度\n英国::英国\n法国::法国\n加拿大::加拿大\n西班牙::西班牙\n俄罗斯::俄罗斯\n其它::其它\n\nyear\n全部::\n2025::2025\n2024::2024\n2023::2023\n2022::2022\n2021::2021\n2020::2020\n2019::2019\n2018::2018\n2017::2017\n2016::2016\n2015::2015\n2014::2014\n2013::2013"
+        },
+        "_sIndex": 2
+      },
+      "动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar filters = params.filters || {};\nvar area = String(filters.area || '');\nvar year = String(filters.year || '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar typeId = 4;\nif (area || year) return host + '/vod-list-id-' + typeId + '-pg-' + page + '-order--by--class--year-' + encodeURIComponent(year) + '-letter--area-' + encodeURIComponent(area) + '-lang-.html';\nreturn host + '/vod-type-id-' + typeId + '-pg-' + page + '.html';",
+        "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+        "bookName": "./@title",
+        "detailUrl": "./@href",
+        "cover": "./@data-original",
+        "moreKeys": {
+          "pageSize": 48,
+          "requestFilters": "area\n全部::\n大陆::大陆\n香港::香港\n台湾::台湾\n美国::美国\n韩国::韩国\n日本::日本\n泰国::泰国\n新加坡::新加坡\n印度::印度\n英国::英国\n法国::法国\n加拿大::加拿大\n西班牙::西班牙\n俄罗斯::俄罗斯\n其它::其它\n\nyear\n全部::\n2025::2025\n2024::2024\n2023::2023\n2022::2022\n2021::2021\n2020::2020\n2019::2019\n2018::2018\n2017::2017\n2016::2016\n2015::2015\n2014::2014\n2013::2013"
+        },
+        "_sIndex": 3
+      }
+    }
+  }
+}
