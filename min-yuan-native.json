@@ -1,6 +1,7 @@
 {
   "小原文学网（原生）": {
-    "sourceName": "小原文学网（原生）",
+    "sourceName": "小原文学网",
+    "_redjianDisplayFormat": "legado",
     "sourceGroup": "自制",
     "sourceType": "text",
     "sourceUrl": "https://www.min-yuan.com",
@@ -15,7 +16,7 @@
       "Referer": "https://www.min-yuan.com/"
     },
     "cacheTime": 0,
-    "sourceComment": "香色原生版。首页精选和八个分类。搜索结果不显示站点占位作者。",
+    "sourceComment": "首页精选和八个分类。搜索结果不显示站点占位作者。",
     "searchBook": {
       "actionID": "searchBook",
       "parserID": "DOM",
