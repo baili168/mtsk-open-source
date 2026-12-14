@@ -1,0 +1,54 @@
+[
+  {
+    "bookSourceName": "小原文学网",
+    "bookSourceGroup": "自制",
+    "bookSourceUrl": "https://www.min-yuan.com",
+    "bookSourceType": 0,
+    "bookUrlPattern": "https://(www\\.)?min-yuan\\.com/txt/.+",
+    "enabled": true,
+    "enabledExplore": true,
+    "enabledCookieJar": true,
+    "concurrentRate": "0",
+    "customOrder": 2,
+    "weight": 0,
+    "respondTime": 180000,
+    "bookSourceComment": "基于 Yiove c2d26fd3-b75d-4d45-90a3-2732f70cc79c（原作者姚浅书）修订。发现含首页精选及 8 个可翻页分类。搜索页作者可能是占位值，以详情页为准。",
+    "lastUpdateTime": 1797185699077,
+    "header": "{\n  \"User-Agent\": \"Mozilla/5.0 (Linux; Android 12; OXF-AN00 Build/HUAWEIOXF-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/114.0.5735.196 Mobile Safari/537.36\",\n  \"Accept-Language\": \"zh-CN,zh;q=0.9,en;q=0.8\",\n  \"Referer\": \"https://www.min-yuan.com/\"\n}",
+    "exploreUrl": "[{\"title\":\"精选\",\"url\":\"https://www.min-yuan.com/\"},{\"title\":\"玄幻\",\"url\":\"https://www.min-yuan.com/xuanhuan/{{page}}.html\"},{\"title\":\"武侠\",\"url\":\"https://www.min-yuan.com/wuxia/{{page}}.html\"},{\"title\":\"都市\",\"url\":\"https://www.min-yuan.com/dushi/{{page}}.html\"},{\"title\":\"历史\",\"url\":\"https://www.min-yuan.com/lishi/{{page}}.html\"},{\"title\":\"科幻\",\"url\":\"https://www.min-yuan.com/kehuan/{{page}}.html\"},{\"title\":\"游戏\",\"url\":\"https://www.min-yuan.com/youxi/{{page}}.html\"},{\"title\":\"女生\",\"url\":\"https://www.min-yuan.com/nvsheng/{{page}}.html\"},{\"title\":\"其他\",\"url\":\"https://www.min-yuan.com/qita/{{page}}.html\"}]",
+    "searchUrl": "@js:\nvar U = 'https://www.min-yuan.com';\nvar options = {\n    method: 'POST',\n    body: 'searchkey=' + java.encodeURI(key),\n    headers: {\n        'Content-Type': 'application/x-www-form-urlencoded',\n        'Referer': U + '/'\n    }\n};\nU + '/search/,' + JSON.stringify(options)",
+    "ruleSearch": {
+      "bookList": ".hotcontent .item",
+      "name": "a[title]@title||a[title]@text||h3@text||a@text",
+      "intro": "dd@text||p@text",
+      "bookUrl": "a[title]@href||a@href",
+      "coverUrl": "img@data-original||img@src"
+    },
+    "ruleExplore": {
+      "bookList": ".hotcontent .item",
+      "name": "tag.dt@tag.a@text",
+      "author": ".btm@ownText",
+      "intro": "dd@text",
+      "bookUrl": "tag.dt@tag.a@href",
+      "coverUrl": "img@data-original||img@src"
+    },
+    "ruleBookInfo": {
+      "name": "meta[property=\"og:novel:book_name\"]@content||#info h1@text||meta[property=\"og:title\"]@content",
+      "author": "meta[property=\"og:novel:author\"]@content||#info p.0@text##^作者[:：]\\s*|[，,]\\s*分类[:：].*$##",
+      "intro": "id.intro@text||meta[property=\"og:description\"]@content##<[^>]+>",
+      "kind": "meta[property=\"og:novel:category\"]@content||.con_top a.1@text",
+      "lastChapter": "meta[property=\"og:novel:latest_chapter_name\"]@content||.hidden-xs@text##最新章节：",
+      "coverUrl": "#fmimg img@data-original||meta[property=\"og:image\"]@content||#fmimg img@src"
+    },
+    "ruleToc": {
+      "chapterList": "id.newlist@tag.a",
+      "chapterName": "@title",
+      "chapterUrl": "href"
+    },
+    "ruleContent": {
+      "content": "id.booktxt@html",
+      "title": "class.con_top@tag.h1@text",
+      "nextContentUrl": "a[rel=\"next\"]@href##^(?!.+_\\d+\\.html$).*$##"
+    }
+  }
+]

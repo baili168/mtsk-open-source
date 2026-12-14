@@ -1,0 +1,55 @@
+name: Xiaoyuan native source on iOS 16.2
+on:
+  push:
+    branches: [test/min-yuan-ios16]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app/Contents/Developer
+      MTSK_SIM_RUNTIME: com.apple.CoreSimulator.SimRuntime.iOS-16-2
+      MTSK_SIM_DEVICE: Xiaoyuan iPhone 14
+      MTSK_LIVE_TEST_TARGET: mtskTests/MinYuanNativeSourceTests
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install iOS 16.2 and create iPhone 14
+        run: |
+          set -euo pipefail
+          sudo xcodebuild -runFirstLaunch
+          xcrun simctl list runtimes
+          xcodebuild -downloadPlatform iOS -buildVersion 16.2
+          xcrun simctl create "$MTSK_SIM_DEVICE" com.apple.CoreSimulator.SimDeviceType.iPhone-14 "$MTSK_SIM_RUNTIME"
+      - name: Exercise the imported source with fixture and live HTTP
+        run: |
+          set -euo pipefail
+          echo 'enabled' > mtskTests/MinYuanLiveEnabled.txt
+          bash tools/run_simulator_tests.sh live
+          grep -F 'testDiscoveryAndReading]' build/import.log | grep -F 'passed'
+          grep -F 'testLiveSource]' build/import.log | grep -F 'passed'
+      - name: Record results
+        if: always()
+        run: |
+          { grep -E 'Runtime=|MINYUAN |Test Case .*MinYuan|: error:|Executed [0-9]+ tests' build/simulator-environment.log build/import.log build/build-for-testing.log || true; } | tail -50 | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          from pathlib import Path
+          for name in ['import.log','build-for-testing.log']:
+              log = Path('build') / name
+              if not log.exists(): continue
+              for line in log.read_text(errors='replace').splitlines():
+                  if 'MINYUAN ' in line or ('MinYuanNativeSourceTests' in line and ('error:' in line or 'passed' in line)):
+                      print('::notice::' + line[:500].replace('%','%25'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minyuan-ios16-results
+          path: |
+            build/simulator-environment.log
+            build/import.log
+            build/build-for-testing.log
+          retention-days: 3
