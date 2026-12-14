@@ -1,0 +1,151 @@
+[
+  {
+    "bookSourceName": "Y5影院",
+    "bookSourceUrl": "https://m.jysct15.com",
+    "bookSourceType": 4,
+    "bookSourceGroup": "视频音频",
+    "bookUrlPattern": "https://m\\.jysct15\\.com/detail/\\d+",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledExplore": true,
+    "enabledCookieJar": false,
+    "respondTime": 180000,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8\",\"Accept-Language\":\"zh-CN,zh;q=0.9,en;q=0.8\",\"Referer\":\"https://m.jysct15.com/\"}",
+    "jsLib": "function jySha1(s) {\n  function rotl(n, c) { return (n << c) | (n >>> (32 - c)); }\n  var i, j, words = [], len = s.length * 8;\n  for (i = 0; i < s.length; i++) words[i >> 2] |= (s.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);\n  words[s.length >> 2] |= 0x80 << (24 - (s.length % 4) * 8);\n  var n = ((s.length + 8) >> 6) + 1;\n  words[n * 16 - 1] = len;\n  var H = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];\n  var W = new Array(80);\n  for (i = 0; i < n * 16; i += 16) {\n    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4];\n    for (j = 0; j < 80; j++) {\n      if (j < 16) W[j] = words[i + j] | 0;\n      else W[j] = rotl(W[j - 3] ^ W[j - 8] ^ W[j - 14] ^ W[j - 16], 1);\n      var f, k;\n      if (j < 20) { f = (b & c) | ((~b) & d); k = 0x5A827999; }\n      else if (j < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }\n      else if (j < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }\n      else { f = b ^ c ^ d; k = 0xCA62C1D6; }\n      var t = (rotl(a, 5) + f + e + k + W[j]) | 0;\n      e = d; d = c; c = rotl(b, 30); b = a; a = t;\n    }\n    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0;\n    H[3] = (H[3] + d) | 0; H[4] = (H[4] + e) | 0;\n  }\n  var hex = '';\n  for (i = 0; i < 5; i++) {\n    for (j = 3; j >= 0; j--) {\n      var by = (H[i] >> (j * 8)) & 0xff;\n      hex += (by < 16 ? '0' : '') + by.toString(16);\n    }\n  }\n  return hex;\n}\nfunction jyUtf8(s) {\n  var out = '', i, c;\n  for (i = 0; i < s.length; i++) {\n    c = s.charCodeAt(i);\n    if (c < 128) out += String.fromCharCode(c);\n    else if (c < 2048) out += String.fromCharCode(192 | (c >> 6), 128 | (c & 63));\n    else out += String.fromCharCode(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));\n  }\n  return out;\n}\nfunction jyMd5(msg) {\n  msg = jyUtf8(String(msg));\n  function add32(a, b) { return (a + b) & 0xFFFFFFFF; }\n  function cmn(q, a, b, x, s, t) { a = add32(add32(a, q), add32(x, t)); return add32((a << s) | (a >>> (32 - s)), b); }\n  function ff(a, b, c, d, x, s, t) { return cmn((b & c) | ((~b) & d), a, b, x, s, t); }\n  function gg(a, b, c, d, x, s, t) { return cmn((b & d) | (c & (~d)), a, b, x, s, t); }\n  function hh(a, b, c, d, x, s, t) { return cmn(b ^ c ^ d, a, b, x, s, t); }\n  function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | (~d)), a, b, x, s, t); }\n  function md5cycle(x, k) {\n    var a = x[0], b = x[1], c = x[2], d = x[3];\n    a = ff(a, b, c, d, k[0], 7, -680876936);\n    d = ff(d, a, b, c, k[1], 12, -389564586);\n    c = ff(c, d, a, b, k[2], 17, 606105819);\n    b = ff(b, c, d, a, k[3], 22, -1044525330);\n    a = ff(a, b, c, d, k[4], 7, -176418897);\n    d = ff(d, a, b, c, k[5], 12, 1200080426);\n    c = ff(c, d, a, b, k[6], 17, -1473231341);\n    b = ff(b, c, d, a, k[7], 22, -45705983);\n    a = ff(a, b, c, d, k[8], 7, 1770035416);\n    d = ff(d, a, b, c, k[9], 12, -1958414417);\n    c = ff(c, d, a, b, k[10], 17, -42063);\n    b = ff(b, c, d, a, k[11], 22, -1990404162);\n    a = ff(a, b, c, d, k[12], 7, 1804603682);\n    d = ff(d, a, b, c, k[13], 12, -40341101);\n    c = ff(c, d, a, b, k[14], 17, -1502002290);\n    b = ff(b, c, d, a, k[15], 22, 1236535329);\n    a = gg(a, b, c, d, k[1], 5, -165796510);\n    d = gg(d, a, b, c, k[6], 9, -1069501632);\n    c = gg(c, d, a, b, k[11], 14, 643717713);\n    b = gg(b, c, d, a, k[0], 20, -373897302);\n    a = gg(a, b, c, d, k[5], 5, -701558691);\n    d = gg(d, a, b, c, k[10], 9, 38016083);\n    c = gg(c, d, a, b, k[15], 14, -660478335);\n    b = gg(b, c, d, a, k[4], 20, -405537848);\n    a = gg(a, b, c, d, k[9], 5, 568446438);\n    d = gg(d, a, b, c, k[14], 9, -1019803690);\n    c = gg(c, d, a, b, k[3], 14, -187363961);\n    b = gg(b, c, d, a, k[8], 20, 1163531501);\n    a = gg(a, b, c, d, k[13], 5, -1444681467);\n    d = gg(d, a, b, c, k[2], 9, -51403784);\n    c = gg(c, d, a, b, k[7], 14, 1735328473);\n    b = gg(b, c, d, a, k[12], 20, -1926607734);\n    a = hh(a, b, c, d, k[5], 4, -378558);\n    d = hh(d, a, b, c, k[8], 11, -2022574463);\n    c = hh(c, d, a, b, k[11], 16, 1839030562);\n    b = hh(b, c, d, a, k[14], 23, -35309556);\n    a = hh(a, b, c, d, k[1], 4, -1530992060);\n    d = hh(d, a, b, c, k[4], 11, 1272893353);\n    c = hh(c, d, a, b, k[7], 16, -155497632);\n    b = hh(b, c, d, a, k[10], 23, -1094730640);\n    a = hh(a, b, c, d, k[13], 4, 681279174);\n    d = hh(d, a, b, c, k[0], 11, -358537222);\n    c = hh(c, d, a, b, k[3], 16, -722521979);\n    b = hh(b, c, d, a, k[6], 23, 76029189);\n    a = hh(a, b, c, d, k[9], 4, -640364487);\n    d = hh(d, a, b, c, k[12], 11, -421815835);\n    c = hh(c, d, a, b, k[15], 16, 530742520);\n    b = hh(b, c, d, a, k[2], 23, -995338651);\n    a = ii(a, b, c, d, k[0], 6, -198630844);\n    d = ii(d, a, b, c, k[7], 10, 1126891415);\n    c = ii(c, d, a, b, k[14], 15, -1416354905);\n    b = ii(b, c, d, a, k[5], 21, -57434055);\n    a = ii(a, b, c, d, k[12], 6, 1700485571);\n    d = ii(d, a, b, c, k[3], 10, -1894986606);\n    c = ii(c, d, a, b, k[10], 15, -1051523);\n    b = ii(b, c, d, a, k[1], 21, -2054922799);\n    a = ii(a, b, c, d, k[8], 6, 1873313359);\n    d = ii(d, a, b, c, k[15], 10, -30611744);\n    c = ii(c, d, a, b, k[6], 15, -1560198380);\n    b = ii(b, c, d, a, k[13], 21, 1309151649);\n    a = ii(a, b, c, d, k[4], 6, -145523070);\n    d = ii(d, a, b, c, k[11], 10, -1120210379);\n    c = ii(c, d, a, b, k[2], 15, 718787259);\n    b = ii(b, c, d, a, k[9], 21, -343485551);\n    x[0] = add32(a, x[0]); x[1] = add32(b, x[1]); x[2] = add32(c, x[2]); x[3] = add32(d, x[3]);\n  }\n  function md5blk(s) {\n    var md5blks = [], i;\n    for (i = 0; i < 64; i += 4) {\n      md5blks[i >> 2] = s.charCodeAt(i) + (s.charCodeAt(i + 1) << 8) + (s.charCodeAt(i + 2) << 16) + (s.charCodeAt(i + 3) << 24);\n    }\n    return md5blks;\n  }\n  function md51(s) {\n    var n = s.length, state = [1732584193, -271733879, -1732584194, 271733878], i;\n    for (i = 64; i <= s.length; i += 64) md5cycle(state, md5blk(s.substring(i - 64, i)));\n    s = s.substring(i - 64);\n    var tail = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];\n    for (i = 0; i < s.length; i++) tail[i >> 2] |= s.charCodeAt(i) << ((i % 4) << 3);\n    tail[i >> 2] |= 0x80 << ((i % 4) << 3);\n    if (i > 55) { md5cycle(state, tail); for (i = 0; i < 16; i++) tail[i] = 0; }\n    tail[14] = n * 8;\n    md5cycle(state, tail);\n    return state;\n  }\n  var hex = '0123456789abcdef';\n  function rhex(n) { var s = '', j; for (j = 0; j < 4; j++) s += hex.charAt((n >> (j * 8 + 4)) & 0x0F) + hex.charAt((n >> (j * 8)) & 0x0F); return s; }\n  var x = md51(msg), out = '', k;\n  for (k = 0; k < 4; k++) out += rhex(x[k]);\n  return out;\n}\nvar JY_KEY = 'cb808529bae6b6be45ecfab29a4889bc';\nvar JY_DEV = '3f2a1c9e8b7d4a6f9c0e1b2a3d4c5e6f';\nfunction jySorted(o) {\n  var ks = [];\n  for (var k in o) { if (o.hasOwnProperty(k)) ks.push(k); }\n  ks.sort();\n  var arr = [];\n  for (var i = 0; i < ks.length; i++) {\n    var v = o[ks[i]];\n    if (v === undefined || v === null || v === '') continue;\n    arr.push(ks[i] + '=' + v);\n  }\n  return arr.join('&');\n}\nfunction jySignHeaders(o) {\n  var t = String(new Date().getTime());\n  var raw = jySorted(o) + '&key=' + JY_KEY + '&t=' + t;\n  return { sign: jySha1(jyMd5(raw)), t: t, deviceId: JY_DEV, Referer: 'https://m.jysct15.com/' };\n}",
+    "searchUrl": "@js:\nvar p = String(page || 1);\nvar kw = String(key || '');\nvar o = { keyword: kw, pageNum: p, pageSize: '20' };\nvar h = jySignHeaders(o);\nvar q = 'keyword=' + encodeURIComponent(kw) + '&pageNum=' + p + '&pageSize=20';\n'https://m.jysct15.com/api/mw-movie/anonymous/video/searchByWord?' + q + ',' + JSON.stringify({ headers: h });\n",
+    "ruleSearch": {
+      "bookList": "$.data.result.list[*]",
+      "name": "$.vodName",
+      "author": "$.vodActor",
+      "intro": "$.vodBlurb",
+      "kind": "$.vodClass",
+      "lastChapter": "$.vodSerial",
+      "bookUrl": "$.vodId##(\\d+)##https://m.jysct15.com/detail/$1",
+      "coverUrl": "$.vodPic"
+    },
+    "ruleBookInfo": {
+      "name": "meta[property=og:title]@content##_.*##",
+      "author": "<js>var d=java.getString('meta[property=og:description]@content')||'';var m=String(d).match(/由([^，,]+?)导演/);String(m?m[1]:'Y5影院');</js>",
+      "kind": "meta[property=og:title]@content##^[^_]*_([^_]*).*$##$1",
+      "intro": "meta[property=og:description]@content",
+      "coverUrl": "meta[property=og:image]@content",
+      "tocUrl": ""
+    },
+    "ruleToc": {
+      "chapterList": "a[style^=\"order:\"]",
+      "chapterName": "@text##^\\s*(\\d+)\\s*$##第$1集",
+      "chapterUrl": "@href##/vod/play/(\\d+)/\\d+/(\\d+)##https://m.jysct15.com/api/mw-movie/anonymous/v2/video/episode/url?clientType=1&id=$1&nid=$2",
+      "nextTocUrl": ""
+    },
+    "ruleContent": {
+      "content": "<js>\nvar u = String(baseUrl || '');\nvar m = u.match(/\\/vod\\/play\\/(\\d+)\\/\\d+\\/(\\d+)/);\nvar id = m ? m[1] : '';\nvar nid = m ? m[2] : '';\nif (!nid) { var q = u.match(/[?&](?:eid|nid)=(\\d+)/); if (q) nid = q[1]; }\nif (!id) { var qi = u.match(/[?&]id=(\\d+)/); if (qi) id = qi[1]; }\nif (!id) {\n  var m2 = u.match(/\\/detail\\/(\\d+)/);\n  if (m2) id = m2[1];\n}\nvar out = '';\nif (id && nid) {\n  var o = { clientType: '1', id: id, nid: nid };\n  var h = jySignHeaders(o);\n  var api = 'https://m.jysct15.com/api/mw-movie/anonymous/v2/video/episode/url?clientType=1&id=' + id + '&nid=' + nid;\n  try {\n    var resp = java.ajax(api + ',' + JSON.stringify({ headers: h }));\n    var j = JSON.parse(String(resp || '{}'));\n    var list = (j.data && j.data.list) ? j.data.list : [];\n    for (var i = 0; i < list.length; i++) {\n      if (list[i] && list[i].needLogin === false && list[i].url) { out = list[i].url; break; }\n    }\n    if (!out && list.length && list[0].url) out = list[0].url;\n  } catch (e) {\n    out = '';\n  }\n}\nout;\n</js>",
+      "nextContentUrl": ""
+    },
+    "exploreUrl": "[{\"title\":\"电影\",\"url\":\"https://m.jysct15.com/vod/show/id/1/page/{{page}}\"},{\"title\":\"电视剧\",\"url\":\"https://m.jysct15.com/vod/show/id/2/page/{{page}}\"},{\"title\":\"综艺\",\"url\":\"https://m.jysct15.com/vod/show/id/3/page/{{page}}\"},{\"title\":\"动漫\",\"url\":\"https://m.jysct15.com/vod/show/id/4/page/{{page}}\"},{\"title\":\"短剧\",\"url\":\"https://m.jysct15.com/vod/show/id/88/page/{{page}}\"},{\"title\":\"排行榜\",\"url\":\"https://m.jysct15.com/rank\"}]",
+    "ruleExplore": {
+      "bookList": "div.movie-card",
+      "name": "img@alt",
+      "author": "<js>'Y5影院'</js>",
+      "intro": "<js>var n=String(java.getString('img@alt')||'');'视频作品：'+n;</js>",
+      "bookUrl": "<js>var h=String(java.getString('a@href')||'');var b='https://m.jysct15.com';h.indexOf('http')===0?h:(b+h);</js>",
+      "coverUrl": "img@src"
+    }
+  },
+  {
+    "bookSourceName": "八一视频",
+    "bookSourceUrl": "http://tv.81.cn",
+    "bookSourceType": 4,
+    "bookSourceGroup": "视频音频",
+    "bookUrlPattern": "http://tv\\.81\\.cn/[a-zA-Z0-9_]+/\\d+\\.html",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledExplore": true,
+    "enabledCookieJar": false,
+    "respondTime": 180000,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8\",\"Accept-Language\":\"zh-CN,zh;q=0.9,en;q=0.8\",\"Referer\":\"http://tv.81.cn/\"}",
+    "searchUrl": "https://mil-search.81.cn/api-surface/es/docSearchEasy?pageNumber={{page}}&pageSize=10&returnFields=&indexNames=manuscript&highlightType=2&title={{key}}&searchType=2&channelId=716",
+    "ruleSearch": {
+      "bookList": "$.data.resultList[*]",
+      "name": "$.title##<[^>]+>##",
+      "author": "$.author",
+      "intro": "$.desc##<[^>]+>##",
+      "kind": "$.manuscriptData.classify_name",
+      "bookUrl": "$.manuscriptData.url"
+    },
+    "ruleBookInfo": {
+      "name": "div.sm-title@text||div.title@text||h1@text||title@text",
+      "author": "<js>var h = result || ''; var m = h.match(/作者：([^<]+)</) || h.match(/<dt>作者<\\/dt>[\\s\\S]*?<dd>([^<]+)<\\/dd>/); m ? m[1].replace(/\\s+/g, ' ').trim() : '中国军网八一视频';</js>",
+      "kind": "<js>var h = result || ''; var m = h.match(/来源：([^<]+)</); m ? m[1].trim() : '中国军网八一视频';</js>",
+      "intro": "<js>var h = result || ''; var out = ''; var m = h.match(/来源：[\\s\\S]*?发布：[^<]*/); var a = h.match(/<div class=\"author-info\"[^>]*>([\\s\\S]*?)<\\/div>/); if (m) { out = m[0].replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim(); } else if (a) { out = a[1].replace(/<\\/dt>/g, '：').replace(/<\\/dd>/g, '\\n').replace(/<[^>]+>/g, '').replace(/[ \\t]*\\n[ \\t]*/g, '\\n').replace(/\\n{2,}/g, '\\n').trim(); } out;</js>",
+      "coverUrl": "video@poster||div.cover-image img@src||img.audio-box-image@src||img.image@src",
+      "tocUrl": ""
+    },
+    "ruleToc": {
+      "chapterList": "#cmplayer, #new_cmplayer, #player, audio",
+      "chapterName": "<js>'正片'</js>",
+      "chapterUrl": "<js>baseUrl</js>",
+      "nextTocUrl": ""
+    },
+    "ruleContent": {
+      "content": "<js>\nvar h = String(result || '');\nfunction pick(re){ var m = h.match(re); return m ? m[1] : ''; }\nfunction clean(u){\n  var s = String(u || '');\n  s = s.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&quot;/g, '\"').trim();\n  if (!s) return '';\n  if (s.indexOf('//') === 0) s = 'http:' + s;\n  if (s.charAt(0) === '/') s = 'http://tv.81.cn' + s;\n  return s;\n}\nvar media = pick(/id=\"cmplayer\"[^>]*data-media=\"([^\"]+)\"/)\n  || pick(/id=\"new_cmplayer\"[^>]*data-media=\"([^\"]+)\"/)\n  || pick(/data-media=\"([^\"]+)\"/)\n  || pick(/<audio[^>]*src=\"([^\"]+)\"/)\n  || pick(/<video[^>]*src=\"([^\"]+)\"/)\n  || pick(/<source[^>]*src=\"([^\"]+)\"/)\n  || pick(/data-name=\"record_url\"[\\s\\S]{0,200}?data-value=\"([^\"]+)\"/)\n  || pick(/data-name=\"hls_url\"[\\s\\S]{0,200}?data-value=\"([^\"]+)\"/);\nmedia = clean(media);\nif (!media) {\n  media = clean(pick(/((?:https?:)?\\/\\/[^\"'\\s<>]+\\.m3u8[^\"'\\s<>]*)/) || pick(/((?:https?:)?\\/\\/[^\"'\\s<>]+\\.mp4[^\"'\\s<>]*)/));\n}\nmedia;\n</js>",
+      "nextContentUrl": ""
+    },
+    "exploreUrl": "[{\"title\":\"八一竖品\",\"url\":\"http://tv.81.cn/bysp/index.html\"},{\"title\":\"要闻播报\",\"url\":\"http://tv.81.cn/bydssy/ywbb/index.html\"},{\"title\":\"嘉宾面对面\",\"url\":\"http://tv.81.cn/jbmdm/index.html\"},{\"title\":\"军报每天读\",\"url\":\"http://tv.81.cn/jbmtd_211970/index.html\"},{\"title\":\"八一电台\",\"url\":\"http://tv.81.cn/bydt/index.html\"}]",
+    "ruleExplore": {
+      "bookList": "#main-news-list li.content-box, #main-news-list div.img-article",
+      "name": "i.video-tit@text||a.title@text",
+      "author": "<js>'中国军网八一视频'</js>",
+      "intro": "<js>var d = (java.getString('div.video-des span@text') || '').trim(); d ? ('时长 ' + d) : '音频/视频作品';</js>",
+      "bookUrl": "a.video-pos@href||a.title@href",
+      "coverUrl": "img.image@src"
+    },
+    "lastUpdateTime": "1796933877410"
+  },
+  {
+    "bookSourceComment": "全网免费M3U8影视/动漫资源，来源于互联网第三方网站，视频中可能包含不良水印广告！请勿相信。\n已集成去广告AI算法，自动去除插入的广告片段，水印广告的话，没办法╮（╯＿╰）╭，只能支持正版了。\n无发现页，想看什么，自己搜索。\n目前有7个（1～7）可供选择的来源，设置源变量为对应数字时可以切换来源，不填时，默认为3。\nApp版本过低的，建议用订阅源版，功能更丰富。",
+    "bookSourceGroup": "🎬影视",
+    "bookSourceName": "全网高清影视（聚合版）",
+    "bookSourceType": 4,
+    "bookSourceUrl": "api.w-e.vip",
+    "customButton": false,
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": false,
+    "enabledExplore": true,
+    "eventListener": false,
+    "exploreUrl": "----------------长按搜索------------------::",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36\"}",
+    "lastUpdateTime": 1792468045208,
+    "respondTime": 180000,
+    "ruleBookInfo": {
+      "author": "$.data.director",
+      "coverUrl": "$.data.pic",
+      "init": "@js:var r=typeof result==='string'?JSON.parse(result):result;var t=(r.data&&r.data.update_time)?r.data.update_time:'';java.put('vt_'+book.bookUrl,t);JSON.stringify(r)",
+      "intro": "$.data.intro",
+      "kind": "$.data.type",
+      "lastChapter": "$.data.remarks",
+      "name": "$.data.name"
+    },
+    "ruleContent": {
+      "content": "{{chapter.url}}"
+    },
+    "ruleExplore": {},
+    "ruleSearch": {
+      "author": "$.director",
+      "bookList": "$.data.list[*]",
+      "bookUrl": "https://api.w-e.vip/api/m3u8?source={{java.get('sid')}}&msg={{java.encodeURI(java.get('sk'))}}&n={{$.n}}",
+      "coverUrl": "$.pic",
+      "intro": "$.content",
+      "kind": "$.type",
+      "lastChapter": "$.remarks",
+      "name": "$.name"
+    },
+    "ruleToc": {
+      "chapterList": "@js:\nvar r = typeof result === 'string' ? JSON.parse(result) : result;\nvar eps = (r.data && r.data.episodes) ? r.data.episodes : [];\nvar json = [];\nvar n = eps.length;\nvar vt = java.get('vt_' + book.bookUrl) || '';\n\nfunction fmtTime(s) {\n    if (!s) return '';\n    var d = new Date(String(s).replace(/-/g, '/'));\n    if (isNaN(d.getTime())) return '';\n    var diff = new Date() - d;\n    if (diff < 0) diff = 0;\n    if (diff > 86400000) {\n        var y = d.getFullYear(),\n            m = ('0' + (d.getMonth() + 1)).slice(-2),\n            dd = ('0' + d.getDate()).slice(-2);\n        return y + '-' + m + '-' + dd\n    }\n    var mi = Math.floor(diff / 60000);\n    if (mi < 1) return '刚刚';\n    if (mi < 60) return mi + '分钟前';\n    return Math.floor(mi / 60) + '小时前'\n}\nvar ts = fmtTime(vt);\nfor (var i = 0; i < n; i++) {\n    var e = eps[i];\n    var title = e.title || '';\n    if (n > 1 && i === n - 1 && ts) {\n        title += ' [' + ts + ']'\n    }\n    var playUrl = 'https://api.w-e.vip/play.m3u8?url=' + java.encodeURI(String(e.url));\n    json.push(JSON.stringify({\n        name: title,\n        url: playUrl\n    }))\n}\njson",
+      "chapterName": "$.name",
+      "chapterUrl": "$.url"
+    },
+    "searchUrl": "@js:\nv=String(source.getVariable())\nx=(v.match(/^\\d+$/) && parseInt(v)<'7') ? parseInt(v) : 3\njava.toast('正在搜索：'+key+'\\n当前来源：'+x)\njava.put('sid', x)\njava.put('sk', key); 'https://api.w-e.vip/api/m3u8?source='+x+'&msg=' + java.encodeURI(key)",
+    "weight": 0
+  }
+]
