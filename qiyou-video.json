@@ -1,6 +1,7 @@
 {
   "奇优影院": {
     "sourceName": "奇优影院",
+    "_redjianDisplayFormat": "legado",
     "sourceUrl": "https://www.qivod.com",
     "sourceGroup": "影视",
     "sourceType": "video",
