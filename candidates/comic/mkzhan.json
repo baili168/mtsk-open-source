@@ -1,0 +1,37 @@
+[
+  {
+    "bookSourceName": "漫客栈",
+    "bookSourceUrl": "https://www.mkzhan.com",
+    "bookSourceType": 2,
+    "bookSourceGroup": "候选／看漫画",
+    "bookSourceComment": "2026-12-16 独立编写的公开免费章节样本，默认禁用。仅列《非人哉》第1、2、646、1272话和《风起苍岚》第1话，目录不连续，排除VIP、锁定和抢先看，不提供搜索。五话共26页已下载、解码和目测。按接口页序读取，校验免费状态、已核样本页数、页ID和图片地址，使用HTTPS和章节页Referer，拒绝图片路径跳转段。保留版权标记与平台署名。不保存短期图片签名，不执行站点脚本。红笺实际阅读、更新和广告检查尚未完成。",
+    "enabled": false,
+    "enabledExplore": true,
+    "enabledCookieJar": false,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"}",
+    "exploreUrl": "[{\"title\":\"非人哉·第1、2、646、1272话样本\",\"url\":\"https://www.mkzhan.com/209405/,{\\\"retry\\\":0}\"},{\"title\":\"风起苍岚·免费首话样本\",\"url\":\"https://www.mkzhan.com/208670/,{\\\"retry\\\":0}\"}]",
+    "ruleExplore": {
+      "bookList": "//div[contains(concat(' ',normalize-space(@class),' '),' de-info__box ')]",
+      "name": "class.comic-title.0@text",
+      "author": "class.comic-author.0@class.name.0@text",
+      "intro": "class.intro-total.0@text",
+      "coverUrl": "class.de-info__cover.0@tag.img.0@data-src",
+      "bookUrl": "@js:\nvar clean = String(baseUrl || '').split(/\\s*,\\s*(?=\\{)/, 1)[0];\nif (!/^https:\\/\\/www\\.mkzhan\\.com\\/(209405|208670)\\/$/.test(clean)) throw new Error('仅限已抽样作品');\nclean;"
+    },
+    "ruleBookInfo": {
+      "name": "class.comic-title.0@text",
+      "author": "class.comic-author.0@class.name.0@text",
+      "intro": "class.intro-total.0@text",
+      "coverUrl": "class.de-info__cover.0@tag.img.0@data-src"
+    },
+    "ruleToc": {
+      "chapterList": "-//ul[contains(concat(' ',normalize-space(@class),' '),' chapter__list-box ')]/li[.//a[(@data-hreflink='/209405/499715.html' and @data-chapterid='499715') or (@data-hreflink='/209405/499736.html' and @data-chapterid='499736') or (@data-hreflink='/209405/936986.html' and @data-chapterid='936986') or (@data-hreflink='/209405/1071376.html' and @data-chapterid='1071376') or (@data-hreflink='/208670/486097.html' and @data-chapterid='486097')]][not(contains(concat(' ',normalize-space(@class),' '),' vip-tag ') or contains(concat(' ',normalize-space(@class),' '),' lock ') or contains(concat(' ',normalize-space(@class),' '),' first-read-mask ') or ancestor::*[contains(concat(' ',normalize-space(@class),' '),' vip-tag ') or contains(concat(' ',normalize-space(@class),' '),' lock ') or contains(concat(' ',normalize-space(@class),' '),' first-read-mask ')] or .//*[contains(concat(' ',normalize-space(@class),' '),' vip-tag ') or contains(concat(' ',normalize-space(@class),' '),' lock ') or contains(concat(' ',normalize-space(@class),' '),' first-read-mask ')])]",
+      "chapterName": "tag.a.0@text",
+      "chapterUrl": "@js:\nvar clean = String(baseUrl || '').split(/\\s*,\\s*(?=\\{)/, 1)[0];\nvar b = clean.match(/^https:\\/\\/www\\.mkzhan\\.com\\/(209405|208670)\\/$/);\nif (!b) throw new Error('仅限已抽样作品');\nvar allow = {'209405':{'499715':true,'499736':true,'936986':true,'1071376':true},'208670':{'486097':true}};\nvar cid = String(java.getString('tag.a.0@data-chapterid') || '').trim();\nvar href = String(java.getString('tag.a.0@data-hreflink') || '').trim();\nif (!allow[b[1]][cid] || href !== '/' + b[1] + '/' + cid + '.html') throw new Error('仅限已抽样免费章节');\nvar api = 'https://comic.mkzcdn.com/chapter/content/v1/?chapter_id=' + cid + '&comic_id=' + b[1] + '&format=1&quality=1&sign=0&type=1&uid=0';\napi + ',' + JSON.stringify({headers:{Referer:'https://www.mkzhan.com/' + b[1] + '/'},retry:0});"
+    },
+    "ruleContent": {
+      "content": "@js:\nvar clean = String(baseUrl || '').split(/\\s*,\\s*(?=\\{)/, 1)[0];\nvar m = clean.match(/^https:\\/\\/comic\\.mkzcdn\\.com\\/chapter\\/content\\/v1\\/\\?chapter_id=(499715|499736|936986|1071376|486097)&comic_id=(209405|208670)&format=1&quality=1&sign=0&type=1&uid=0$/);\nvar allow = {'209405':{'499715':true,'499736':true,'936986':true,'1071376':true},'208670':{'486097':true}};\nif (!m || !allow[m[2]] || !allow[m[2]][m[1]]) throw new Error('章节不在免费样本范围');\nvar obj = typeof result === 'string' ? JSON.parse(result) : result;\nif (!obj || String(obj.code) !== '200' || !obj.data || String(obj.data.buy_status) !== '0') throw new Error('章节不可公开读取');\nvar pages = obj.data.page;\nif (!Array.isArray(pages) || pages.length < 1 || pages.length > 1000) throw new Error('章节图片列表无效');\nvar expectedPageIDs = {'499715':['1200240','1200241','6393410','6393411'],'499736':['1200294','6393412','6393413','6393414'],'936986':['9991688','9991689','9991690','9991691'],'1071376':['14713096','14713097','14713098','14713099'],'486097':['968060','968061','968062','968063','968064','968065','968066','968067','6195288','6195289']};\nif (pages.length !== expectedPageIDs[m[1]].length) throw new Error('章节图片列表页数与已核样本不符');\nvar ids = {}, urls = {}, out = [];\nvar referer = 'https://www.mkzhan.com/' + m[2] + '/' + m[1] + '.html';\nfor (var i = 0; i < pages.length; i++) {\n  var p = pages[i] || {};\n  var id = String(p.page_id || '');\n  var u = String(p.image || '');\n  if (!/^[0-9]+$/.test(id) || ids[id]) throw new Error('章节图片页ID无效或重复');\n  if (id !== expectedPageIDs[m[1]][i]) throw new Error('章节图片页ID与已核样本不符');\n  if (!/^https?:\\/\\/content\\.mkzcdn\\.com\\/image\\/[A-Za-z0-9_\\/.!%\\-]+(?:\\?[^#\\s<>\"']*)?$/.test(u) || /[\\u0000-\\u001f\\u007f]/.test(u)) throw new Error('章节图片地址不在已核对CDN');\n  var pathOnly = u.split('?')[0];\n  try { pathOnly = decodeURIComponent(pathOnly); } catch (_) { throw new Error('图片路径编码无效'); }\n  if (/(?:^|\\/)\\.{1,2}(?:\\/|$)/.test(pathOnly) || /\\\\/.test(pathOnly)) throw new Error('图片路径包含目录跳转');\n  if (/%[0-9a-f]{2}/i.test(pathOnly)) throw new Error('图片路径包含多重编码');\n  u = u.replace(/^http:/,'https:');\n  if (urls[u]) throw new Error('章节图片地址重复');\n  ids[id] = true; urls[u] = true;\n  // This is Red Ink's image-reference syntax, consumed by its regex formatter.\n  // Single quotes delimit the attribute; URLs exclude quote/control characters.\n  // Keep URL query bytes intact and JSON options unescaped for the native parser.\n  var ref = u + ',' + JSON.stringify({headers:{Referer:referer}});\n  out.push(\"<img src='\" + ref + \"'>\");\n}\nout.join('\\n');",
+      "imageStyle": "FULL"
+    }
+  }
+]

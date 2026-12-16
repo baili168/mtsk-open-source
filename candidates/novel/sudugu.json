@@ -1,0 +1,61 @@
+[
+  {
+    "bookSourceComment": "候选，默认禁用，红笺运行和追更速度未验收。来源 XIU2/Yuedu 固定提交 426b24f59aa763ee0f2d9cc094612d2ef42c8293 的 shuyuan 第6条，原名速读谷；上游 GPL-3.0，许可证随目录保存。2026-12-15 本地适配：将基址 .co 改为 .cc，避免 POST 301 丢参数；目录解析公开 data-enc 导航属性，仅接受 HTTPS 同站同书章节；详情提取字数与站点自报更新时间，正文仅匹配同章连续下一页。抽查一部作品第1、214、428章，共12/12页正文非空；与QQ阅读的目录样本存在进度差异，不代表全站质量。来源：https://github.com/XIU2/Yuedu/blob/426b24f59aa763ee0f2d9cc094612d2ef42c8293/shuyuan",
+    "bookSourceName": "速读谷",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://www.sudugu.cc",
+    "customOrder": 9,
+    "enabled": false,
+    "enabledCookieJar": false,
+    "enabledExplore": true,
+    "exploreUrl": "最近更新::/top/lastupdate/{{page}}.html\n总排行榜::/top.html\n完本排行::/quanben/{{page}}.html\n玄幻小说::/fenlei/1/{{page}}/\n仙侠小说::/fenlei/2/{{page}}/\n都市小说::/fenlei/3/{{page}}/\n历史小说::/fenlei/4/{{page}}/\n军事小说::/fenlei/5/{{page}}/\n科幻小说::/fenlei/6/{{page}}/\n言情小说::/fenlei/7/{{page}}/\n轻小说::/fenlei/8/{{page}}/\n诸天无限::/fenlei/9/{{page}}/\n游戏小说::/fenlei/10/{{page}}/\n奇幻小说::/fenlei/11/{{page}}/\n悬疑小说::/fenlei/12/{{page}}/\n体育小说::/fenlei/13/{{page}}/\n官场小说::/fenlei/14/{{page}}/\n武侠小说::/fenlei/15/{{page}}/\n现实小说::/fenlei/16/{{page}}/",
+    "header": "",
+    "lastUpdateTime": 1786707016094,
+    "loginUrl": "",
+    "respondTime": 121069,
+    "ruleBookInfo": {
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##作者：",
+      "coverUrl": "tag.img.0@src",
+      "intro": "class.des.0@html",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text",
+      "name": "tag.img.0@alt",
+      "tocUrl": "",
+      "updateTime": "//h2[@id='dir']/span/text()##^更新时间：",
+      "wordCount": "//div[@class='itemtxt']/h1/i/script[starts-with(normalize-space(.),'towan(')]/text()##\\D"
+    },
+    "ruleContent": {
+      "content": "class.con.0@html",
+      "nextContentUrl": "@js:\nvar current = String(baseUrl || '').match(/^https:\\/\\/www\\.sudugu\\.cc(\\/[0-9]+\\/[0-9]+)(?:_([0-9]+))?\\.html$/);\nvar href = String(java.getString(\"//div[@class='prenext']/span/a[normalize-space(.)='下一页']/@href\") || '').trim();\nvar next = '';\nif (current && href) {\n  var path = current[1] + '_' + (Number(current[2] || 1) + 1) + '.html';\n  var expected = 'https://www.sudugu.cc' + path;\n  if (href === expected || href === path || href === path.split('/').pop()) next = expected;\n}\nnext;",
+      "replaceRegex": "##[\\(（]本章完[\\)）]$"
+    },
+    "ruleExplore": {
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##作者：",
+      "bookList": "class.item",
+      "bookUrl": "tag.a.0@href",
+      "coverUrl": "tag.img.0@src",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text",
+      "name": "tag.img.0@alt"
+    },
+    "ruleSearch": {
+      "author": "class.author.0@text##作者：",
+      "bookList": "class.bookbox",
+      "bookUrl": "tag.a.0@href",
+      "coverUrl": "tag.a.0@href@js:\nlet id = result.match(/\\d+/)[0], id_='0';\nif (id.length>3) {\nid_ = id.slice(0,-3)\n}\nbook.origin+'/files/article/image/'+id_+'/'+id+'/'+id+'s.jpg'",
+      "intro": "class.update.0@textNodes",
+      "kind": "",
+      "lastChapter": "class.cat.0@tag.a.0@text",
+      "name": "tag.a.0@text"
+    },
+    "ruleToc": {
+      "chapterList": "id.list.0@tag.a",
+      "chapterName": "text",
+      "chapterUrl": "@js:\nvar u = String(java.getString('@href') || '').trim();\nif (/^javascript:/i.test(u)) {\n  var enc = String(java.getString('@data-enc') || '').trim();\n  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(enc)) throw new Error('目录章节地址编码无效');\n  u = String(java.base64Decode(enc) || '').trim();\n}\nvar b = String(baseUrl || '').match(/^https:\\/\\/www\\.sudugu\\.cc\\/([0-9]+)\\//);\nvar c = u.match(/^https:\\/\\/www\\.sudugu\\.cc\\/([0-9]+)\\/[0-9]+(?:_[0-9]+)?\\.html$/);\nif (!b || !c || b[1] !== c[1]) throw new Error('目录章节地址超出本站本书范围');\nu;",
+      "nextTocUrl": "@js:\n(function() {\nvar base = String(baseUrl || '').match(/^https:\\/\\/www\\.sudugu\\.cc(\\/[^?#]*)$/i);\nif (!base) return [];\nvar basePath = base[1];\nvar book = basePath.match(/^\\/([0-9]+)\\//);\nif (!book) return [];\nvar prefix = '/' + book[1] + '/';\nfunction safePath(path, allowRoot) {\n  if (!path || path.indexOf(prefix) !== 0 || (!allowRoot && path === prefix) || path.indexOf('//') >= 0\n      || /[\\\\\\u0000-\\u001f\\u007f\\s]/.test(path)\n      || /(?:^|\\/)\\.{1,2}(?:\\/|$)/.test(path)\n      || /%(?:0[0-9a-f]|1[0-9a-f]|7f)/i.test(path) || /%(?:25|2e|2f|5c)/i.test(path) || /%(?![0-9a-f]{2})/i.test(path)) return false;\n  return true;\n}\nif (!safePath(basePath, true)) return [];\nvar anchors = java.getElements(\"#pages a.gr[href]:not([href='#'])\");\nvar output = [], seen = {};\nfor (var i = 0; i < anchors.size() && output.length < 32; i++) {\n  var href = String(anchors.get(i).attr('href') || '');\n  if (href.length > 2048) continue;\n  href = href.trim();\n  if (!href || href === '#' || /[?#\\\\\\u0000-\\u001f\\u007f\\s]/.test(href)) continue;\n  var path = '';\n  var absolute = href.match(/^https:\\/\\/www\\.sudugu\\.cc(\\/[^?#]*)$/i);\n  var protocolRelative = href.match(/^\\/\\/www\\.sudugu\\.cc(\\/[^?#]*)$/i);\n  if (absolute) path = absolute[1];\n  else if (protocolRelative) path = protocolRelative[1];\n  else if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.indexOf('//') === 0) continue;\n  else if (href.charAt(0) === '/') path = href;\n  else path = basePath.slice(0, basePath.lastIndexOf('/') + 1) + href;\n  if (!safePath(path, false)) continue;\n  var url = 'https://www.sudugu.cc' + path;\n  if (!seen[url]) { seen[url] = true; output.push(url); }\n}\nif (anchors.size() > 0 && output.length === 0) throw new Error('目录分页地址超出本站本书范围');\nreturn output;\n})()"
+    },
+    "searchUrl": "/modules/article/search.php,{'method':'post','body':'searchkey={{key}}&action=login&searchtype=all&submit='}",
+    "weight": 25,
+    "bookSourceGroup": "候选／看书"
+  }
+]

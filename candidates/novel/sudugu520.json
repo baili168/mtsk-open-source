@@ -1,0 +1,53 @@
+[
+  {
+    "bookSourceName": "速读谷520",
+    "bookSourceUrl": "https://www.sudugu520.com",
+    "bookSourceType": 0,
+    "bookSourceGroup": "试用／看书",
+    "bookSourceComment": "按速读谷520公开页面独立编写。支持搜索、最新更新、目录翻页和同章续页。2026-12-16 抽样《没钱修什么仙？》。红笺设备阅读待验证。",
+    "enabled": false,
+    "enabledExplore": true,
+    "enabledCookieJar": false,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"}",
+    "searchUrl": "/i/sor.aspx?key={{key}}&p={{page}},{\"charset\":\"UTF-8\",\"retry\":0}",
+    "exploreUrl": "最新更新::/zuixin/<,{{page}}.html>",
+    "ruleSearch": {
+      "bookList": "//div[@class='item'][div[@class='itemtxt']/h3/a[@href]]",
+      "name": "tag.h3.0@tag.a.0@text",
+      "bookUrl": "tag.h3.0@tag.a.0@href",
+      "coverUrl": "tag.img.0@src",
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##^作者：",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text"
+    },
+    "ruleExplore": {
+      "bookList": "//div[@class='item'][div[@class='itemtxt']/h3/a[@href]]",
+      "name": "tag.h3.0@tag.a.0@text",
+      "bookUrl": "tag.h3.0@tag.a.0@href",
+      "coverUrl": "tag.img.0@src",
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##^作者：",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text"
+    },
+    "ruleBookInfo": {
+      "name": "class.itemtxt.0@tag.h1.0@tag.a.0@text",
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##^作者：",
+      "intro": "class.des.0@tag.p.0@text",
+      "coverUrl": "class.item.0@tag.img.0@src",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "wordCount": "class.itemtxt.0@tag.h1.0@tag.i.0@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text",
+      "updateTime": "//h2[@id='dir']/span/text()##^更新时间："
+    },
+    "ruleToc": {
+      "chapterList": "//div[@id='list']/ul/li/a[@href]",
+      "chapterName": "text",
+      "chapterUrl": "@href",
+      "nextTocUrl": "@js:\n(function(){\n  var host = 'https://www.sudugu520.com';\n  var cur = String(baseUrl).match(/^https:[/][/]www[.]sudugu520[.]com([/][0-9]+[/])(?:p-([0-9]+)[.]html)?(?:#dir)?$/);\n  if (!cur) return [];\n  var href = String(java.getString(\"//div[@id='pages']/a[@class='gr' and normalize-space(.)='下一页']/@href\") || '').trim().replace(/#dir$/, '');\n  var page = Number(cur[2] || 1) + 1;\n  var file = 'p-' + page + '.html';\n  var path = cur[1] + file;\n  return page <= 32 && (href === file || href === path || href === host + path) ? [host + path] : [];\n})()"
+    },
+    "ruleContent": {
+      "content": "class.con.0@html##<p>，\\?\\?9</p>",
+      "nextContentUrl": "@js:\n(function(){\n  var host = 'https://www.sudugu520.com';\n  var cur = String(baseUrl).match(/^https:[/][/]www[.]sudugu520[.]com([/][0-9]+[/][0-9]+)(?:-([0-9]+))?[.]html$/);\n  if (!cur) return '';\n  var href = String(java.getString(\"//div[@class='prenext']//a[normalize-space(.)='下一页']/@href\") || '').trim();\n  var page = Number(cur[2] || 1) + 1;\n  var path = cur[1] + '-' + page + '.html';\n  return page <= 32 && (href === path || href === host + path || href === path.split('/').pop()) ? host + path : '';\n})()"
+    }
+  }
+]
