@@ -10,7 +10,7 @@
     "enabledCookieJar": false,
     "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"}",
     "searchUrl": "/i/sor.aspx?key={{key}}&p={{page}},{\"charset\":\"UTF-8\",\"retry\":0}",
-    "exploreUrl": "最新更新::/zuixin/<,{{page}}.html>\n玄幻::/xuanhuan/<,{{page}}.html>\n仙侠::/xianxia/<,{{page}}.html>\n都市::/dushi/<,{{page}}.html>\n完结::/wanjie/<,{{page}}.html>\n历史::/lishi/<,{{page}}.html>\n军事::/junshi/<,{{page}}.html>\n科幻::/kehuan/<,{{page}}.html>\n言情::/yanqing/<,{{page}}.html>",
+    "exploreUrl": "最新更新::/zuixin</,/{{page}}.html>\n玄幻::/xuanhuan</,/{{page}}.html>\n仙侠::/xianxia</,/{{page}}.html>\n都市::/dushi</,/{{page}}.html>\n完结::/wanjie</,/{{page}}.html>\n历史::/lishi</,/{{page}}.html>\n军事::/junshi</,/{{page}}.html>\n科幻::/kehuan</,/{{page}}.html>\n言情::/yanqing</,/{{page}}.html>",
     "ruleSearch": {
       "bookList": "//div[@class='item'][div[@class='itemtxt']/h3/a[@href]]",
       "name": "tag.h3.0@tag.a.0@text",

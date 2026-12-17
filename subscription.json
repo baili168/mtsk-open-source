@@ -1,0 +1,508 @@
+{
+  "小原文学网（原生）": {
+    "sourceName": "小原文学网",
+    "_redjianDisplayFormat": "legado",
+    "sourceGroup": "看书",
+    "sourceType": "text",
+    "sourceUrl": "https://www.min-yuan.com",
+    "parserType": "DOM",
+    "miniAppVersion": "2.56.1",
+    "enable": 1,
+    "weight": "100",
+    "lastModifyTime": "1797231152",
+    "httpHeaders": {
+      "User-Agent": "Mozilla/5.0 (Linux; Android 12; OXF-AN00 Build/HUAWEIOXF-AN00; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/114.0.5735.196 Mobile Safari/537.36",
+      "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+      "Referer": "https://www.min-yuan.com/"
+    },
+    "cacheTime": 0,
+    "sourceComment": "首页精选和八个分类。搜索结果不显示站点占位作者。",
+    "searchBook": {
+      "actionID": "searchBook",
+      "parserID": "DOM",
+      "validConfig": "1",
+      "responseFormatType": "html",
+      "requestInfo": "@js:return {url: config.host + '/search/', POST: true, httpParams: {searchkey: params.keyWord}};",
+      "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+      "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+      "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+      "cover": "//img/@data-original||//img/@src",
+      "desc": "//dd"
+    },
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "DOM",
+      "validConfig": "1",
+      "responseFormatType": "html",
+      "requestInfo": "%@result",
+      "desc": "//*[@id='intro']||//meta[@property='og:description']/@content",
+      "cover": "//*[@id='fmimg']//img/@data-original||//meta[@property='og:image']/@content",
+      "cat": "//meta[@property='og:novel:category']/@content",
+      "lastChapterTitle": "//meta[@property='og:novel:latest_chapter_name']/@content"
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "parserID": "DOM",
+      "validConfig": "1",
+      "responseFormatType": "html",
+      "requestInfo": "%@result",
+      "list": "//*[@id='newlist']//a[starts-with(@href,'/txt/')]",
+      "title": "//a/@title||//a",
+      "url": "//a/@href||https://www.min-yuan.com%@result"
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "parserID": "DOM",
+      "validConfig": "1",
+      "responseFormatType": "html",
+      "requestInfo": "%@result",
+      "content": "//*[@id='booktxt']",
+      "title": "//div[contains(@class,'con_top')]/h1",
+      "nextPageUrl": "(//a[@rel='next']/@href)[1]||@js:\nif (!result) return '';\nvar current = String(params.responseUrl).split(/[?#]/)[0];\nvar match = current.match(/^(https:\\/\\/www\\.min-yuan\\.com\\/txt\\/[^/]+\\/\\d+)(?:_(\\d+))?\\.html$/);\nif (!match) return '';\nvar expected = match[1] + '_' + (Number(match[2] || 1) + 1) + '.html';\nvar href = String(result).trim().split(/[?#]/)[0];\nreturn href === expected || config.host + href === expected || href === expected.split('/').pop() ? expected : '';",
+      "moreKeys": {
+        "maxPage": 5
+      }
+    },
+    "bookWorld": {
+      "精选": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/",
+        "_sIndex": 0,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      },
+      "玄幻": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/xuanhuan/%@pageIndex.html",
+        "_sIndex": 1,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      },
+      "武侠": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/wuxia/%@pageIndex.html",
+        "_sIndex": 2,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      },
+      "都市": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/dushi/%@pageIndex.html",
+        "_sIndex": 3,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      },
+      "历史": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/lishi/%@pageIndex.html",
+        "_sIndex": 4,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      },
+      "科幻": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/kehuan/%@pageIndex.html",
+        "_sIndex": 5,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      },
+      "游戏": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/youxi/%@pageIndex.html",
+        "_sIndex": 6,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      },
+      "女生": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/nvsheng/%@pageIndex.html",
+        "_sIndex": 7,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      },
+      "其他": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "validConfig": "1",
+        "responseFormatType": "html",
+        "requestInfo": "https://www.min-yuan.com/qita/%@pageIndex.html",
+        "_sIndex": 8,
+        "author": "//div[contains(concat(' ',normalize-space(@class),' '),' btm ')]/text()[normalize-space()]",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' hotcontent ')]//div[contains(concat(' ',normalize-space(@class),' '),' item ')]",
+        "bookName": "//dt/a/@title||//dt/a||//img/@alt",
+        "detailUrl": "//dt/a[starts-with(@href,'/txt/')]/@href||//a[starts-with(@href,'/txt/')][@title][1]/@href||https://www.min-yuan.com%@result",
+        "cover": "//img/@data-original||//img/@src",
+        "desc": "//dd"
+      }
+    }
+  },
+  "速读谷520": {
+    "bookSourceName": "速读谷520",
+    "bookSourceUrl": "https://www.sudugu520.com",
+    "bookSourceType": 0,
+    "bookSourceGroup": "看书",
+    "bookSourceComment": "按速读谷520公开页面独立编写。导入后手动启用。支持搜索、最新更新、玄幻、仙侠、都市、完结、历史、军事、科幻、言情、目录翻页和同章续页。2026-12-16 抽样发现部分连载目录落后，追更请核对末章。红笺设备阅读待验证。",
+    "enabled": false,
+    "enabledExplore": true,
+    "enabledCookieJar": false,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"}",
+    "searchUrl": "/i/sor.aspx?key={{key}}&p={{page}},{\"charset\":\"UTF-8\",\"retry\":0}",
+    "exploreUrl": "最新更新::/zuixin</,/{{page}}.html>\n玄幻::/xuanhuan</,/{{page}}.html>\n仙侠::/xianxia</,/{{page}}.html>\n都市::/dushi</,/{{page}}.html>\n完结::/wanjie</,/{{page}}.html>\n历史::/lishi</,/{{page}}.html>\n军事::/junshi</,/{{page}}.html>\n科幻::/kehuan</,/{{page}}.html>\n言情::/yanqing</,/{{page}}.html>",
+    "ruleSearch": {
+      "bookList": "//div[@class='item'][div[@class='itemtxt']/h3/a[@href]]",
+      "name": "tag.h3.0@tag.a.0@text",
+      "bookUrl": "tag.h3.0@tag.a.0@href",
+      "coverUrl": "tag.img.0@src",
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##^作者：",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text"
+    },
+    "ruleExplore": {
+      "bookList": "//div[@class='item'][div[@class='itemtxt']/h3/a[@href]]",
+      "name": "tag.h3.0@tag.a.0@text",
+      "bookUrl": "tag.h3.0@tag.a.0@href",
+      "coverUrl": "tag.img.0@src",
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##^作者：",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text"
+    },
+    "ruleBookInfo": {
+      "name": "class.itemtxt.0@tag.h1.0@tag.a.0@text",
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##^作者：",
+      "intro": "class.des.0@tag.p.0@text",
+      "coverUrl": "class.item.0@tag.img.0@src",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "wordCount": "class.itemtxt.0@tag.h1.0@tag.i.0@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text",
+      "updateTime": "//h2[@id='dir']/span/text()##^更新时间："
+    },
+    "ruleToc": {
+      "chapterList": "//div[@id='list']/ul/li/a[@href]",
+      "chapterName": "text",
+      "chapterUrl": "@href",
+      "nextTocUrl": "@js:\n(function(){\n  var host = 'https://www.sudugu520.com';\n  var cur = String(baseUrl).match(/^https:[/][/]www[.]sudugu520[.]com([/][0-9]+[/])(?:p-([0-9]+)[.]html)?(?:#dir)?$/);\n  if (!cur) return [];\n  var href = String(java.getString(\"//div[@id='pages']/a[@class='gr' and normalize-space(.)='下一页']/@href\") || '').trim().replace(/#dir$/, '');\n  var page = Number(cur[2] || 1) + 1;\n  var file = 'p-' + page + '.html';\n  var path = cur[1] + file;\n  return page <= 32 && (href === file || href === path || href === host + path) ? [host + path] : [];\n})()"
+    },
+    "ruleContent": {
+      "content": "class.con.0@html##<p>，\\?\\?9</p>",
+      "nextContentUrl": "@js:\n(function(){\n  var host = 'https://www.sudugu520.com';\n  var cur = String(baseUrl).match(/^https:[/][/]www[.]sudugu520[.]com([/][0-9]+[/][0-9]+)(?:-([0-9]+))?[.]html$/);\n  if (!cur) return '';\n  var href = String(java.getString(\"//div[@class='prenext']//a[normalize-space(.)='下一页']/@href\") || '').trim();\n  var page = Number(cur[2] || 1) + 1;\n  var path = cur[1] + '-' + page + '.html';\n  return page <= 32 && (href === path || href === host + path || href === path.split('/').pop()) ? host + path : '';\n})()"
+    }
+  },
+  "速读谷": {
+    "bookSourceComment": "候选，默认禁用，红笺运行和追更速度未验收。来源 XIU2/Yuedu 固定提交 426b24f59aa763ee0f2d9cc094612d2ef42c8293 的 shuyuan 第6条，原名速读谷；上游 GPL-3.0，许可证随目录保存。2026-12-15 本地适配：将基址 .co 改为 .cc，避免 POST 301 丢参数；目录解析公开 data-enc 导航属性，仅接受 HTTPS 同站同书章节；详情提取字数与站点自报更新时间，正文仅匹配同章连续下一页。抽查一部作品第1、214、428章，共12/12页正文非空；与QQ阅读的目录样本存在进度差异，不代表全站质量。来源：https://github.com/XIU2/Yuedu/blob/426b24f59aa763ee0f2d9cc094612d2ef42c8293/shuyuan",
+    "bookSourceName": "速读谷",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://www.sudugu.cc",
+    "customOrder": 9,
+    "enabled": false,
+    "enabledCookieJar": false,
+    "enabledExplore": true,
+    "exploreUrl": "最近更新::/top/lastupdate/{{page}}.html\n总排行榜::/top.html\n完本排行::/quanben/{{page}}.html\n玄幻小说::/fenlei/1/{{page}}/\n仙侠小说::/fenlei/2/{{page}}/\n都市小说::/fenlei/3/{{page}}/\n历史小说::/fenlei/4/{{page}}/\n军事小说::/fenlei/5/{{page}}/\n科幻小说::/fenlei/6/{{page}}/\n言情小说::/fenlei/7/{{page}}/\n轻小说::/fenlei/8/{{page}}/\n诸天无限::/fenlei/9/{{page}}/\n游戏小说::/fenlei/10/{{page}}/\n奇幻小说::/fenlei/11/{{page}}/\n悬疑小说::/fenlei/12/{{page}}/\n体育小说::/fenlei/13/{{page}}/\n官场小说::/fenlei/14/{{page}}/\n武侠小说::/fenlei/15/{{page}}/\n现实小说::/fenlei/16/{{page}}/",
+    "header": "",
+    "lastUpdateTime": 1786707016094,
+    "loginUrl": "",
+    "respondTime": 121069,
+    "ruleBookInfo": {
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##作者：",
+      "coverUrl": "tag.img.0@src",
+      "intro": "class.des.0@html",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text",
+      "name": "tag.img.0@alt",
+      "tocUrl": "",
+      "updateTime": "//h2[@id='dir']/span/text()##^更新时间：",
+      "wordCount": "//div[@class='itemtxt']/h1/i/script[starts-with(normalize-space(.),'towan(')]/text()##\\D"
+    },
+    "ruleContent": {
+      "content": "class.con.0@html",
+      "nextContentUrl": "@js:\nvar current = String(baseUrl || '').match(/^https:\\/\\/www\\.sudugu\\.cc(\\/[0-9]+\\/[0-9]+)(?:_([0-9]+))?\\.html$/);\nvar href = String(java.getString(\"//div[@class='prenext']/span/a[normalize-space(.)='下一页']/@href\") || '').trim();\nvar next = '';\nif (current && href) {\n  var path = current[1] + '_' + (Number(current[2] || 1) + 1) + '.html';\n  var expected = 'https://www.sudugu.cc' + path;\n  if (href === expected || href === path || href === path.split('/').pop()) next = expected;\n}\nnext;",
+      "replaceRegex": "##[\\(（]本章完[\\)）]$"
+    },
+    "ruleExplore": {
+      "author": "class.itemtxt.0@tag.p.1@tag.a.0@text##作者：",
+      "bookList": "class.item",
+      "bookUrl": "tag.a.0@href",
+      "coverUrl": "tag.img.0@src",
+      "kind": "class.itemtxt.0@tag.p.0@tag.span@text",
+      "lastChapter": "class.itemtxt.0@tag.li.0@tag.a.0@text",
+      "name": "tag.img.0@alt"
+    },
+    "ruleSearch": {
+      "author": "class.author.0@text##作者：",
+      "bookList": "class.bookbox",
+      "bookUrl": "tag.a.0@href",
+      "coverUrl": "tag.a.0@href@js:\nlet id = result.match(/\\d+/)[0], id_='0';\nif (id.length>3) {\nid_ = id.slice(0,-3)\n}\nbook.origin+'/files/article/image/'+id_+'/'+id+'/'+id+'s.jpg'",
+      "intro": "class.update.0@textNodes",
+      "kind": "",
+      "lastChapter": "class.cat.0@tag.a.0@text",
+      "name": "tag.a.0@text"
+    },
+    "ruleToc": {
+      "chapterList": "id.list.0@tag.a",
+      "chapterName": "text",
+      "chapterUrl": "@js:\nvar u = String(java.getString('@href') || '').trim();\nif (/^javascript:/i.test(u)) {\n  var enc = String(java.getString('@data-enc') || '').trim();\n  if (!/^[A-Za-z0-9+/]+={0,2}$/.test(enc)) throw new Error('目录章节地址编码无效');\n  u = String(java.base64Decode(enc) || '').trim();\n}\nvar b = String(baseUrl || '').match(/^https:\\/\\/www\\.sudugu\\.cc\\/([0-9]+)\\//);\nvar c = u.match(/^https:\\/\\/www\\.sudugu\\.cc\\/([0-9]+)\\/[0-9]+(?:_[0-9]+)?\\.html$/);\nif (!b || !c || b[1] !== c[1]) throw new Error('目录章节地址超出本站本书范围');\nu;",
+      "nextTocUrl": "@js:\n(function() {\nvar base = String(baseUrl || '').match(/^https:\\/\\/www\\.sudugu\\.cc(\\/[^?#]*)$/i);\nif (!base) return [];\nvar basePath = base[1];\nvar book = basePath.match(/^\\/([0-9]+)\\//);\nif (!book) return [];\nvar prefix = '/' + book[1] + '/';\nfunction safePath(path, allowRoot) {\n  if (!path || path.indexOf(prefix) !== 0 || (!allowRoot && path === prefix) || path.indexOf('//') >= 0\n      || /[\\\\\\u0000-\\u001f\\u007f\\s]/.test(path)\n      || /(?:^|\\/)\\.{1,2}(?:\\/|$)/.test(path)\n      || /%(?:0[0-9a-f]|1[0-9a-f]|7f)/i.test(path) || /%(?:25|2e|2f|5c)/i.test(path) || /%(?![0-9a-f]{2})/i.test(path)) return false;\n  return true;\n}\nif (!safePath(basePath, true)) return [];\nvar anchors = java.getElements(\"#pages a.gr[href]:not([href='#'])\");\nvar output = [], seen = {};\nfor (var i = 0; i < anchors.size() && output.length < 32; i++) {\n  var href = String(anchors.get(i).attr('href') || '');\n  if (href.length > 2048) continue;\n  href = href.trim();\n  if (!href || href === '#' || /[?#\\\\\\u0000-\\u001f\\u007f\\s]/.test(href)) continue;\n  var path = '';\n  var absolute = href.match(/^https:\\/\\/www\\.sudugu\\.cc(\\/[^?#]*)$/i);\n  var protocolRelative = href.match(/^\\/\\/www\\.sudugu\\.cc(\\/[^?#]*)$/i);\n  if (absolute) path = absolute[1];\n  else if (protocolRelative) path = protocolRelative[1];\n  else if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.indexOf('//') === 0) continue;\n  else if (href.charAt(0) === '/') path = href;\n  else path = basePath.slice(0, basePath.lastIndexOf('/') + 1) + href;\n  if (!safePath(path, false)) continue;\n  var url = 'https://www.sudugu.cc' + path;\n  if (!seen[url]) { seen[url] = true; output.push(url); }\n}\nif (anchors.size() > 0 && output.length === 0) throw new Error('目录分页地址超出本站本书范围');\nreturn output;\n})()"
+    },
+    "searchUrl": "/modules/article/search.php,{'method':'post','body':'searchkey={{key}}&action=login&searchtype=all&submit='}",
+    "weight": 25,
+    "bookSourceGroup": "看书"
+  },
+  "漫客栈": {
+    "bookSourceName": "漫客栈",
+    "bookSourceUrl": "https://www.mkzhan.com",
+    "bookSourceType": 2,
+    "bookSourceGroup": "看漫画",
+    "bookSourceComment": "漫客栈公开试读，手动启用后从发现进入。非人哉第1、2、646、1272话，风起苍岚首话，火锅家族第八季第1、34、69话。仅列这八话，目录不连续，无全站搜索。排除VIP、锁定与抢先看，保留平台署名。",
+    "enabled": false,
+    "enabledExplore": true,
+    "enabledCookieJar": false,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\"}",
+    "exploreUrl": "[{\"title\":\"非人哉·第1、2、646、1272话样本\",\"url\":\"https://www.mkzhan.com/209405/,{\\\"retry\\\":0}\"},{\"title\":\"风起苍岚·免费首话样本\",\"url\":\"https://www.mkzhan.com/208670/,{\\\"retry\\\":0}\"},{\"title\":\"火锅家族第八季·第1、34、69话试读\",\"url\":\"https://www.mkzhan.com/217056/,{\\\"retry\\\":0}\"}]",
+    "ruleExplore": {
+      "bookList": "//div[contains(concat(' ',normalize-space(@class),' '),' de-info__box ')]",
+      "name": "class.comic-title.0@text",
+      "author": "class.comic-author.0@class.name.0@text",
+      "intro": "class.intro-total.0@text",
+      "coverUrl": "class.de-info__cover.0@tag.img.0@data-src",
+      "bookUrl": "@js:\nvar clean = String(baseUrl || '').split(/\\s*,\\s*(?=\\{)/, 1)[0];\nif (!/^https:\\/\\/www\\.mkzhan\\.com\\/(209405|208670|217056)\\/$/.test(clean)) throw new Error('仅限已抽样作品');\nclean;"
+    },
+    "ruleBookInfo": {
+      "name": "class.comic-title.0@text",
+      "author": "class.comic-author.0@class.name.0@text",
+      "intro": "class.intro-total.0@text",
+      "coverUrl": "class.de-info__cover.0@tag.img.0@data-src"
+    },
+    "ruleToc": {
+      "chapterList": "-//ul[contains(concat(' ',normalize-space(@class),' '),' chapter__list-box ')]/li[.//a[(@data-hreflink='/209405/499715.html' and @data-chapterid='499715') or (@data-hreflink='/209405/499736.html' and @data-chapterid='499736') or (@data-hreflink='/209405/936986.html' and @data-chapterid='936986') or (@data-hreflink='/209405/1071376.html' and @data-chapterid='1071376') or (@data-hreflink='/208670/486097.html' and @data-chapterid='486097') or (@data-hreflink='/217056/1067377.html' and @data-chapterid='1067377') or (@data-hreflink='/217056/1068835.html' and @data-chapterid='1068835') or (@data-hreflink='/217056/1071178.html' and @data-chapterid='1071178')]][not(contains(concat(' ',normalize-space(@class),' '),' vip-tag ') or contains(concat(' ',normalize-space(@class),' '),' lock ') or contains(concat(' ',normalize-space(@class),' '),' first-read-mask ') or ancestor::*[contains(concat(' ',normalize-space(@class),' '),' vip-tag ') or contains(concat(' ',normalize-space(@class),' '),' lock ') or contains(concat(' ',normalize-space(@class),' '),' first-read-mask ')] or .//*[contains(concat(' ',normalize-space(@class),' '),' vip-tag ') or contains(concat(' ',normalize-space(@class),' '),' lock ') or contains(concat(' ',normalize-space(@class),' '),' first-read-mask ')])]",
+      "chapterName": "tag.a.0@text",
+      "chapterUrl": "@js:\nvar clean = String(baseUrl || '').split(/\\s*,\\s*(?=\\{)/, 1)[0];\nvar b = clean.match(/^https:\\/\\/www\\.mkzhan\\.com\\/(209405|208670|217056)\\/$/);\nif (!b) throw new Error('仅限已抽样作品');\nvar allow = {'209405':{'499715':true,'499736':true,'936986':true,'1071376':true},'208670':{'486097':true},'217056':{'1067377':true,'1068835':true,'1071178':true}};\nvar cid = String(java.getString('tag.a.0@data-chapterid') || '').trim();\nvar href = String(java.getString('tag.a.0@data-hreflink') || '').trim();\nif (!allow[b[1]][cid] || href !== '/' + b[1] + '/' + cid + '.html') throw new Error('仅限已抽样免费章节');\nvar api = 'https://comic.mkzcdn.com/chapter/content/v1/?chapter_id=' + cid + '&comic_id=' + b[1] + '&format=1&quality=1&sign=0&type=1&uid=0';\napi + ',' + JSON.stringify({headers:{Referer:'https://www.mkzhan.com/' + b[1] + '/'},retry:0});"
+    },
+    "ruleContent": {
+      "content": "@js:\nvar clean = String(baseUrl || '').split(/\\s*,\\s*(?=\\{)/, 1)[0];\nvar m = clean.match(/^https:\\/\\/comic\\.mkzcdn\\.com\\/chapter\\/content\\/v1\\/\\?chapter_id=(499715|499736|936986|1071376|486097|1067377|1068835|1071178)&comic_id=(209405|208670|217056)&format=1&quality=1&sign=0&type=1&uid=0$/);\nvar allow = {'209405':{'499715':true,'499736':true,'936986':true,'1071376':true},'208670':{'486097':true},'217056':{'1067377':true,'1068835':true,'1071178':true}};\nif (!m || !allow[m[2]] || !allow[m[2]][m[1]]) throw new Error('章节不在免费样本范围');\nvar obj = typeof result === 'string' ? JSON.parse(result) : result;\nif (!obj || String(obj.code) !== '200' || !obj.data || String(obj.data.buy_status) !== '0') throw new Error('章节不可公开读取');\nvar pages = obj.data.page;\nif (!Array.isArray(pages) || pages.length < 1 || pages.length > 1000) throw new Error('章节图片列表无效');\nvar expectedPageIDs = {'499715':['1200240','1200241','6393410','6393411'],'499736':['1200294','6393412','6393413','6393414'],'936986':['9991688','9991689','9991690','9991691'],'1071376':['14713096','14713097','14713098','14713099'],'486097':['968060','968061','968062','968063','968064','968065','968066','968067','6195288','6195289'],'1067377':['14627824','14627825','14627826','14627827','14627828','14627829','14627830','14627831','14627832'],'1068835':['14661852','14661853','14661854','14661855','14661856','14661857','14661858','14661859','14661860','14661861','14661862','14661863'],'1071178':['14708813','14708814','14708815','14708816','14708817','14708818','14708819','14708820']};\nif (pages.length !== expectedPageIDs[m[1]].length) throw new Error('章节图片列表页数与已核样本不符');\nvar ids = {}, urls = {}, out = [];\nvar referer = 'https://www.mkzhan.com/' + m[2] + '/' + m[1] + '.html';\nfor (var i = 0; i < pages.length; i++) {\n  var p = pages[i] || {};\n  var id = String(p.page_id || '');\n  var u = String(p.image || '');\n  if (!/^[0-9]+$/.test(id) || ids[id]) throw new Error('章节图片页ID无效或重复');\n  if (id !== expectedPageIDs[m[1]][i]) throw new Error('章节图片页ID与已核样本不符');\n  if (!/^https?:\\/\\/content\\.mkzcdn\\.com\\/(?:image|comic)\\/[A-Za-z0-9_\\/.!%\\-]+(?:\\?[^#\\s<>\"']*)?$/.test(u) || /[\\u0000-\\u001f\\u007f]/.test(u)) throw new Error('章节图片地址不在已核对CDN');\n  if (m[1] !== '1067377' && /^https?:\\/\\/content\\.mkzcdn\\.com\\/comic\\//.test(u)) throw new Error('本章图片路径不匹配');\n  var pathOnly = u.split('?')[0];\n  try { pathOnly = decodeURIComponent(pathOnly); } catch (_) { throw new Error('图片路径编码无效'); }\n  if (/(?:^|\\/)\\.{1,2}(?:\\/|$)/.test(pathOnly) || /\\\\/.test(pathOnly)) throw new Error('图片路径包含目录跳转');\n  if (/%[0-9a-f]{2}/i.test(pathOnly)) throw new Error('图片路径包含多重编码');\n  u = u.replace(/^http:/,'https:');\n  if (urls[u]) throw new Error('章节图片地址重复');\n  ids[id] = true; urls[u] = true;\n  // This is Red Ink's image-reference syntax, consumed by its regex formatter.\n  // Single quotes delimit the attribute; URLs exclude quote/control characters.\n  // Keep URL query bytes intact and JSON options unescaped for the native parser.\n  var ref = u + ',' + JSON.stringify({headers:{Referer:referer}});\n  out.push(\"<img src='\" + ref + \"'>\");\n}\nout.join('\\n');",
+      "imageStyle": "FULL"
+    }
+  },
+  "八一视频": {
+    "bookSourceName": "八一视频",
+    "bookSourceUrl": "http://tv.81.cn",
+    "bookSourceType": 4,
+    "bookSourceGroup": "看视频／新闻纪实",
+    "bookUrlPattern": "http://tv\\.81\\.cn/[a-zA-Z0-9_]+/\\d+\\.html",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledExplore": true,
+    "enabledCookieJar": false,
+    "respondTime": 180000,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8\",\"Accept-Language\":\"zh-CN,zh;q=0.9,en;q=0.8\",\"Referer\":\"http://tv.81.cn/\"}",
+    "searchUrl": "https://mil-search.81.cn/api-surface/es/docSearchEasy?pageNumber={{page}}&pageSize=10&returnFields=&indexNames=manuscript&highlightType=2&title={{key}}&searchType=2&channelId=716",
+    "ruleSearch": {
+      "bookList": "$.data.resultList[*]",
+      "name": "$.title##<[^>]+>##",
+      "author": "$.author",
+      "intro": "$.desc##<[^>]+>##",
+      "kind": "$.manuscriptData.classify_name",
+      "bookUrl": "$.manuscriptData.url"
+    },
+    "ruleBookInfo": {
+      "name": "div.sm-title@text||div.title@text||h1@text||title@text",
+      "author": "<js>var h = result || ''; var m = h.match(/作者：([^<]+)</) || h.match(/<dt>作者<\\/dt>[\\s\\S]*?<dd>([^<]+)<\\/dd>/); m ? m[1].replace(/\\s+/g, ' ').trim() : '中国军网八一视频';</js>",
+      "kind": "<js>var h = result || ''; var m = h.match(/来源：([^<]+)</); m ? m[1].trim() : '中国军网八一视频';</js>",
+      "intro": "<js>var h = result || ''; var out = ''; var m = h.match(/来源：[\\s\\S]*?发布：[^<]*/); var a = h.match(/<div class=\"author-info\"[^>]*>([\\s\\S]*?)<\\/div>/); if (m) { out = m[0].replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim(); } else if (a) { out = a[1].replace(/<\\/dt>/g, '：').replace(/<\\/dd>/g, '\\n').replace(/<[^>]+>/g, '').replace(/[ \\t]*\\n[ \\t]*/g, '\\n').replace(/\\n{2,}/g, '\\n').trim(); } out;</js>",
+      "coverUrl": "video@poster||div.cover-image img@src||img.audio-box-image@src||img.image@src",
+      "tocUrl": ""
+    },
+    "ruleToc": {
+      "chapterList": "#cmplayer, #new_cmplayer, #player, audio",
+      "chapterName": "<js>'正片'</js>",
+      "chapterUrl": "<js>baseUrl</js>",
+      "nextTocUrl": ""
+    },
+    "ruleContent": {
+      "content": "<js>\nvar h = String(result || '');\nfunction pick(re){ var m = h.match(re); return m ? m[1] : ''; }\nfunction clean(u){\n  var s = String(u || '');\n  s = s.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&quot;/g, '\"').trim();\n  if (!s) return '';\n  if (s.indexOf('//') === 0) s = 'http:' + s;\n  if (s.charAt(0) === '/') s = 'http://tv.81.cn' + s;\n  return s;\n}\nvar media = pick(/id=\"cmplayer\"[^>]*data-media=\"([^\"]+)\"/)\n  || pick(/id=\"new_cmplayer\"[^>]*data-media=\"([^\"]+)\"/)\n  || pick(/data-media=\"([^\"]+)\"/)\n  || pick(/<audio[^>]*src=\"([^\"]+)\"/)\n  || pick(/<video[^>]*src=\"([^\"]+)\"/)\n  || pick(/<source[^>]*src=\"([^\"]+)\"/)\n  || pick(/data-name=\"record_url\"[\\s\\S]{0,200}?data-value=\"([^\"]+)\"/)\n  || pick(/data-name=\"hls_url\"[\\s\\S]{0,200}?data-value=\"([^\"]+)\"/);\nmedia = clean(media);\nif (!media) {\n  media = clean(pick(/((?:https?:)?\\/\\/[^\"'\\s<>]+\\.m3u8[^\"'\\s<>]*)/) || pick(/((?:https?:)?\\/\\/[^\"'\\s<>]+\\.mp4[^\"'\\s<>]*)/));\n}\nmedia;\n</js>",
+      "nextContentUrl": ""
+    },
+    "exploreUrl": "[{\"title\":\"八一竖品\",\"url\":\"http://tv.81.cn/bysp/index.html\"},{\"title\":\"要闻播报\",\"url\":\"http://tv.81.cn/bydssy/ywbb/index.html\"},{\"title\":\"嘉宾面对面\",\"url\":\"http://tv.81.cn/jbmdm/index.html\"},{\"title\":\"军报每天读\",\"url\":\"http://tv.81.cn/jbmtd_211970/index.html\"},{\"title\":\"八一电台\",\"url\":\"http://tv.81.cn/bydt/index.html\"}]",
+    "ruleExplore": {
+      "bookList": "#main-news-list li.content-box, #main-news-list div.img-article",
+      "name": "i.video-tit@text||a.title@text",
+      "author": "<js>'中国军网八一视频'</js>",
+      "intro": "<js>var d = (java.getString('div.video-des span@text') || '').trim(); d ? ('时长 ' + d) : '音频/视频作品';</js>",
+      "bookUrl": "a.video-pos@href||a.title@href",
+      "coverUrl": "img.image@src"
+    },
+    "lastUpdateTime": "1796933877410"
+  },
+  "奇优影院": {
+    "sourceName": "奇优影院",
+    "_redjianDisplayFormat": "legado",
+    "sourceUrl": "https://www.qivod.com",
+    "sourceGroup": "看视频／影视观察",
+    "sourceType": "video",
+    "enable": 0,
+    "weight": "1",
+    "httpHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+      "Referer": "https://www.qivod.com/"
+    },
+    "searchBook": {
+      "actionID": "searchBook",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar keyword = encodeURIComponent(String(params.keyWord || ''));\nif (page <= 1) return host + '/index.php?m=vod-search&wd=' + keyword;\nreturn host + '/vod-search-pg-' + page + '-wd-' + keyword + '.html';",
+      "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+      "bookName": "//a/@title",
+      "detailUrl": "//a/@href",
+      "cover": "//a/@data-original",
+      "moreKeys": {
+        "pageSize": 48
+      }
+    },
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "bookName": "(//h3[@class='title'])[1]",
+      "cover": "(//a[contains(@class, 'stui-vodlist__thumb')]/@data-original)[1]",
+      "desc": "//span[contains(@class, 'detail-content')] || //span[contains(@class, 'detail-sketch')]",
+      "cat": "//p[contains(., '类型：')]/a[1]"
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('目录页面解析失败');\n  var panels = doc.queryWithXPath(\"//div[contains(@class, 'stui-pannel-bg')][.//ul[contains(@class, 'stui-content__playlist')]]\");\n  var list = [];\n  for (var i = 0; i < panels.length; i++) {\n    var panel = panels[i];\n    var sourceName = '线路' + (i + 1);\n    var headings = panel.queryWithXPath(\"//h3[@class='title']\");\n    if (headings.length) {\n      var label = String(headings[0].content()).replace(/\\s+/g, ' ').trim();\n      if (label) sourceName = label;\n    }\n    var links = panel.queryWithXPath(\"//ul[contains(@class, 'stui-content__playlist')]//a[contains(@href, '/vod-play-id-')]\");\n    for (var j = 0; j < links.length; j++) {\n      var attrs = links[j].attributes();\n      var url = String(attrs.href || '');\n      if (!url) continue;\n      var title = String(attrs.title || links[j].content() || ('第' + (j + 1) + '集')).trim();\n      list.push({ title: sourceName + ' · ' + title, url: url });\n    }\n  }\n  return { list: list };\n}"
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "parserID": "DOM",
+      "responseFormatType": "text",
+      "validConfig": "",
+      "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  if (!/mac_flag\\s*=\\s*['\"]play['\"]/.test(html)) throw new Error('播放页标记缺失');\n  var match = html.match(/mac_url\\w*\\s*=\\s*unescape\\((['\"])([\\s\\S]*?)\\1\\)/);\n  if (!match) throw new Error('未找到 mac_url 播放数据');\n  var data = unescape(match[2]);\n  var episodeURL = String((params.queryInfo && params.queryInfo.url) || '');\n  var route = episodeURL.match(/vod-play-id-(\\d+)-src-(\\d+)-num-(\\d+)/i);\n  var groups = data.split('$$$');\n  var sourceIndex = route ? parseInt(route[2], 10) - 1 : 0;\n  var episodeIndex = route ? parseInt(route[3], 10) - 1 : 0;\n  var group = (sourceIndex >= 0 && sourceIndex < groups.length) ? groups[sourceIndex] : '';\n  var rawEpisodes = group.split('#');\n  var episodes = [];\n  for (var i = 0; i < rawEpisodes.length; i++) if (rawEpisodes[i]) episodes.push(rawEpisodes[i]);\n  if (episodeIndex < 0 || episodeIndex >= episodes.length) episodeIndex = 0;\n  var episode = episodes[episodeIndex] || '';\n  var separator = episode.indexOf('$');\n  var mediaURL = (separator >= 0 ? episode.substring(separator + 1) : episode).trim();\n  if (mediaURL.indexOf('//') === 0) mediaURL = 'https:' + mediaURL;\n  if (!/^https?:\\/\\//i.test(mediaURL)) throw new Error('播放地址无效');\n  var host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\n  var sourceHeaders = config.httpHeaders || {};\n  var userAgent = sourceHeaders['User-Agent'] || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36';\n  return {\n    url: mediaURL,\n    httpHeaders: { 'User-Agent': userAgent, 'Referer': host + '/' }\n  };\n}"
+    },
+    "bookWorld": {
+      "电影": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar filters = params.filters || {};\nvar area = String(filters.area || '');\nvar year = String(filters.year || '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar typeId = 1;\nif (area || year) return host + '/vod-list-id-' + typeId + '-pg-' + page + '-order--by--class--year-' + encodeURIComponent(year) + '-letter--area-' + encodeURIComponent(area) + '-lang-.html';\nreturn host + '/vod-type-id-' + typeId + '-pg-' + page + '.html';",
+        "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+        "bookName": "//a/@title",
+        "detailUrl": "//a/@href",
+        "cover": "//a/@data-original",
+        "moreKeys": {
+          "pageSize": 48,
+          "requestFilters": "area\n全部::\n大陆::大陆\n香港::香港\n台湾::台湾\n美国::美国\n韩国::韩国\n日本::日本\n泰国::泰国\n新加坡::新加坡\n印度::印度\n英国::英国\n法国::法国\n加拿大::加拿大\n西班牙::西班牙\n俄罗斯::俄罗斯\n其它::其它\n\nyear\n全部::\n2025::2025\n2024::2024\n2023::2023\n2022::2022\n2021::2021\n2020::2020\n2019::2019\n2018::2018\n2017::2017\n2016::2016\n2015::2015\n2014::2014\n2013::2013"
+        },
+        "_sIndex": 0
+      },
+      "连续剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar filters = params.filters || {};\nvar area = String(filters.area || '');\nvar year = String(filters.year || '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar typeId = 2;\nif (area || year) return host + '/vod-list-id-' + typeId + '-pg-' + page + '-order--by--class--year-' + encodeURIComponent(year) + '-letter--area-' + encodeURIComponent(area) + '-lang-.html';\nreturn host + '/vod-type-id-' + typeId + '-pg-' + page + '.html';",
+        "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+        "bookName": "//a/@title",
+        "detailUrl": "//a/@href",
+        "cover": "//a/@data-original",
+        "moreKeys": {
+          "pageSize": 48,
+          "requestFilters": "area\n全部::\n大陆::大陆\n香港::香港\n台湾::台湾\n美国::美国\n韩国::韩国\n日本::日本\n泰国::泰国\n新加坡::新加坡\n印度::印度\n英国::英国\n法国::法国\n加拿大::加拿大\n西班牙::西班牙\n俄罗斯::俄罗斯\n其它::其它\n\nyear\n全部::\n2025::2025\n2024::2024\n2023::2023\n2022::2022\n2021::2021\n2020::2020\n2019::2019\n2018::2018\n2017::2017\n2016::2016\n2015::2015\n2014::2014\n2013::2013"
+        },
+        "_sIndex": 1
+      },
+      "综艺": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar filters = params.filters || {};\nvar area = String(filters.area || '');\nvar year = String(filters.year || '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar typeId = 3;\nif (area || year) return host + '/vod-list-id-' + typeId + '-pg-' + page + '-order--by--class--year-' + encodeURIComponent(year) + '-letter--area-' + encodeURIComponent(area) + '-lang-.html';\nreturn host + '/vod-type-id-' + typeId + '-pg-' + page + '.html';",
+        "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+        "bookName": "//a/@title",
+        "detailUrl": "//a/@href",
+        "cover": "//a/@data-original",
+        "moreKeys": {
+          "pageSize": 48,
+          "requestFilters": "area\n全部::\n大陆::大陆\n香港::香港\n台湾::台湾\n美国::美国\n韩国::韩国\n日本::日本\n泰国::泰国\n新加坡::新加坡\n印度::印度\n英国::英国\n法国::法国\n加拿大::加拿大\n西班牙::西班牙\n俄罗斯::俄罗斯\n其它::其它\n\nyear\n全部::\n2025::2025\n2024::2024\n2023::2023\n2022::2022\n2021::2021\n2020::2020\n2019::2019\n2018::2018\n2017::2017\n2016::2016\n2015::2015\n2014::2014\n2013::2013"
+        },
+        "_sIndex": 2
+      },
+      "动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host = String(config.host || 'https://www.qivod.com').replace(/\\/+$/, '');\nvar filters = params.filters || {};\nvar area = String(filters.area || '');\nvar year = String(filters.year || '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar typeId = 4;\nif (area || year) return host + '/vod-list-id-' + typeId + '-pg-' + page + '-order--by--class--year-' + encodeURIComponent(year) + '-letter--area-' + encodeURIComponent(area) + '-lang-.html';\nreturn host + '/vod-type-id-' + typeId + '-pg-' + page + '.html';",
+        "list": "//a[contains(@href, '/vod-detail-id-') and @title and @data-original]",
+        "bookName": "//a/@title",
+        "detailUrl": "//a/@href",
+        "cover": "//a/@data-original",
+        "moreKeys": {
+          "pageSize": 48,
+          "requestFilters": "area\n全部::\n大陆::大陆\n香港::香港\n台湾::台湾\n美国::美国\n韩国::韩国\n日本::日本\n泰国::泰国\n新加坡::新加坡\n印度::印度\n英国::英国\n法国::法国\n加拿大::加拿大\n西班牙::西班牙\n俄罗斯::俄罗斯\n其它::其它\n\nyear\n全部::\n2025::2025\n2024::2024\n2023::2023\n2022::2022\n2021::2021\n2020::2020\n2019::2019\n2018::2018\n2017::2017\n2016::2016\n2015::2015\n2014::2014\n2013::2013"
+        },
+        "_sIndex": 3
+      }
+    },
+    "sourceComment": "影视观察源，历史样本曾出现疑似博彩推广。默认关闭，按需启用。"
+  }
+}
