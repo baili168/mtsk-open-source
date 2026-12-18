@@ -5506,6 +5506,6 @@
     },
     "searchUrl": "@js:yuluBuildSearchUrl(java, source, key, 1)",
     "weight": 0,
-    "exploreUrl": "[{\"title\":\"热门\",\"url\":\"@js:yuluBuildSearchUrl(java, source, '热门', 1)\"}]"
+    "exploreUrl": "[{\"title\":\"热门\",\"url\":\"https://s.yutinglu.com/v4/1/lists.api?keyword=%E7%83%AD%E9%97%A8&form=1\"}]"
   }
 }
