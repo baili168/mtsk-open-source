@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SOURCES = ROOT / 'sources.json'
 OUTPUT = ROOT / 'subscription.json'
-GROUPS = {'小说', '漫画', '听书', '视频', '下载', '其他'}
+GROUPS = {'小说', '漫画', '听书', '视频'}
 SENSITIVE_ALLOWED = {'阅读助手', 'Y5影院', '看看鸭', 'STV文本', '松鹤阅读', '雨鹿小说'}
 
 
@@ -39,7 +39,8 @@ def build():
                 if not row.get(action):
                     raise ValueError(f'{alias}: missing native action {action}')
             row['enable'] = 1
-            row['sourceGroup'] = row.get('sourceGroup') if row.get('sourceGroup') in GROUPS else '其他'
+            if row.get('sourceGroup') not in GROUPS:
+                raise ValueError(f'{alias}: invalid sourceGroup {row.get("sourceGroup")!r}')
         else:
             if row.get('mainJs') and str(row.get('mainJs')).strip():
                 pass
@@ -47,8 +48,12 @@ def build():
                 for rule in ('ruleBookInfo', 'ruleToc', 'ruleContent'):
                     if not row.get(rule):
                         raise ValueError(f'{alias}: missing Legado rule {rule}')
+            for rule in ('ruleSearch', 'ruleExplore', 'ruleBookInfo', 'ruleToc', 'ruleContent'):
+                if rule in row and not isinstance(row[rule], dict):
+                    raise ValueError(f'{alias}: {rule} must be an object, not {type(row[rule]).__name__}')
             row['enabled'] = True
-            row['bookSourceGroup'] = row.get('bookSourceGroup') if row.get('bookSourceGroup') in GROUPS else '其他'
+            if row.get('bookSourceGroup') not in GROUPS:
+                raise ValueError(f'{alias}: invalid bookSourceGroup {row.get("bookSourceGroup")!r}')
         feed[alias] = row
 
     guard = re.compile(
