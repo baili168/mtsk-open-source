@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCES = ROOT / 'sources.json'
 OUTPUT = ROOT / 'subscription.json'
 GROUPS = {'看书', '看漫画', '看视频', '听书', '下载', '其他'}
-SENSITIVE_ALLOWED = {'阅读助手', 'Y5影院', '看看鸭', 'STV文本', '松鹤阅读'}
+SENSITIVE_ALLOWED = {'阅读助手', 'Y5影院', '看看鸭', 'STV文本', '松鹤阅读', '雨鹿小说'}
 
 
 def build():
