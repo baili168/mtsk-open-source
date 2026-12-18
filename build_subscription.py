@@ -51,6 +51,10 @@ def build():
     add('八一视频', news, 'http://tv.81.cn', 4, '看视频／新闻纪实')
     add('奇优影院', read('qiyou-video.json')['奇优影院'], 'https://www.qivod.com', 'video', '看视频／影视观察', native=True, disable=True)
     feed['奇优影院']['sourceComment'] = '影视观察源，历史样本曾出现疑似博彩推广。默认关闭，按需启用。'
+    add('泥视频原生', read('nivod-native.json')['泥视频原生'], 'https://www.nivod.cc', 'video', '看视频／试用', native=True)
+    feed['泥视频原生']['enable'] = 1
+    add('韩小圈', read('hanxiaoquan.json')['韩小圈'], 'https://www.jennyhow.com', 'video', '看视频／试用', native=True)
+    feed['韩小圈']['enable'] = 1
     text = json.dumps(feed, ensure_ascii=False, indent=2) + '\n'
     if re.search(r'JY_KEY|JY_DEV|deviceId|authorization|bearer\s|cookie\s*[:=]|(?:api[_-]?key|token|secret|password)["\s]*[:=]|Y5影院|全网高清影视', text, re.I):
         raise ValueError('Sensitive configuration or excluded record in feed')

@@ -1,0 +1,124 @@
+{
+  "泥视频原生": {
+    "sourceName": "泥视频",
+    "sourceUrl": "https://www.nivod.cc",
+    "sourceGroup": "试用／看视频",
+    "sourceType": "video",
+    "enable": 0,
+    "weight": "1",
+    "miniAppVersion": "2.56.1",
+    "lastModifyTime": "1797600000",
+    "httpHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+      "Referer": "https://www.nivod.cc/",
+      "Accept-Language": "zh-CN,zh;q=0.9"
+    },
+    "searchBook": {
+      "actionID": "searchBook",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "https://www.nivod.cc/search.html?keyword=%@keyWord&page=%@pageIndex",
+      "moreKeys": {
+        "pageSize": 48
+      },
+      "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('列表页面解析失败');\n  var cards = doc.queryWithXPath(\"//li[contains(concat(' ',normalize-space(@class),' '),' qy-mod-li ')]\");\n  var out = [];\n  for (var i = 0; i < cards.length; i++) {\n    var card = cards[i];\n    var links = card.queryWithXPath(\"//a[contains(@class,'qy-mod-link')]\");\n    if (!links.length) continue;\n    var attrs = links[0].attributes();\n    var href = String(attrs.href || '');\n    var names = card.queryWithXPath(\"//*[contains(@class,'link-txt')]//span\");\n    var name = names.length ? String(names[0].content()).trim() : '';\n    if (!name) name = String(attrs.title || '').trim();\n    if (!name) {\n      var alts = card.queryWithXPath(\"//img\");\n      if (alts.length) name = String(alts[0].attributes().alt || '').trim();\n    }\n    if (!href || !name) continue;\n    var cover = '';\n    var imgs = card.queryWithXPath(\"//img\");\n    for (var j = 0; j < imgs.length; j++) {\n      var ia = imgs[j].attributes();\n      var u = String(ia['data-original'] || ia.src || '');\n      if (u) { cover = u; break; }\n    }\n    if (!cover) {\n      var covers = card.queryWithXPath(\"//*[contains(@class,'qy-mod-cover')]\");\n      for (var k = 0; k < covers.length; k++) {\n        var style = String(covers[k].attributes().style || '');\n        var m = style.match(/url\\(([^)]+)\\)/);\n        if (m && m[1]) { cover = m[1].replace(/^['\"]|['\"]$/g, ''); break; }\n      }\n    }\n    if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n    else if (cover && !/^https?:\\/\\//i.test(cover) && cover.charAt(0) === '/') cover = 'https://www.nivod.cc' + cover;\n    var labels = card.queryWithXPath(\"//*[contains(@class,'qy-mod-label')]\");\n    var remark = labels.length ? String(labels[0].content()).trim() : '';\n    if (!remark) {\n      var full = String(card.content() || '').replace(/\\s+/g, ' ').trim();\n      var am = full.match(/主演[:：]\\s*(.+)$/);\n      if (am) remark = am[1].trim();\n    }\n    if (!remark) {\n      var ru = String((params && params.responseUrl) || '');\n      if (ru.indexOf('channel=movie') >= 0) remark = '电影';\n      else if (ru.indexOf('channel=tv') >= 0) remark = '电视剧';\n      else if (ru.indexOf('channel=show') >= 0) remark = '综艺';\n      else if (ru.indexOf('channel=anime') >= 0) remark = '动漫';\n    }\n    out.push({ bookName: name, detailUrl: href, cover: cover, author: remark, lastChapterTitle: remark });\n  }\n  return { list: out };\n}"
+    },
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('详情页面解析失败');\n  var titles = doc.queryWithXPath('//title');\n  var fullTitle = titles.length ? String(titles[0].content()).trim() : '';\n  var name = fullTitle.split('_')[0].trim() || fullTitle;\n  var imgs = doc.queryWithXPath(\"//img[starts-with(@src,'/imgs/')]\");\n  var cover = imgs.length ? String(imgs[0].attributes().src || '') : '';\n  if (cover && !/^https?:\\/\\//i.test(cover) && cover.charAt(0) === '/') cover = 'https://www.nivod.cc' + cover;\n  function text(id) {\n    var nodes = doc.queryWithXPath(\"//*[@id='\" + id + \"']\");\n    return nodes.length ? String(nodes[0].content()).replace(/\\s+/g, ' ').trim() : '';\n  }\n  var parts = [];\n  var types = text('types-label'); if (types) parts.push(types);\n  var year = text('postYear'); if (year) parts.push(year);\n  var region = text('region'); if (region) parts.push(region);\n  var actors = text('actors');\n  var descParts = [];\n  if (types) descParts.push('类型：' + types);\n  if (year) descParts.push('年份：' + year);\n  if (region) descParts.push('地区：' + region);\n  if (actors) descParts.push('主演：' + actors);\n  return { title: name, bookName: name, cover: cover, author: actors, cat: parts.join(' · '), desc: descParts.join(' · ') };\n}"
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('目录页面解析失败');\n  var links = doc.queryWithXPath(\"//*[@id='list-jj']//a[@href]\");\n  var list = [];\n  for (var i = 0; i < links.length; i++) {\n    var attrs = links[i].attributes();\n    var url = String(attrs.href || '');\n    var title = String(links[i].content() || '').replace(/\\s+/g, ' ').trim();\n    if (url && title) list.push({ title: title, url: url });\n  }\n  return { list: list };\n}"
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "parserID": "JSON",
+      "responseFormatType": "json",
+      "validConfig": "",
+      "httpHeaders": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Referer": "https://www.nivod.cc/",
+        "X-Requested-With": "XMLHttpRequest",
+        "Accept": "application/json, text/javascript, */*; q=0.01"
+      },
+      "moreKeys": {
+        "cacheTime": 600000
+      },
+      "requestInfo": "@js:\nvar u = String((params.queryInfo && params.queryInfo.url) || (typeof result !== 'undefined' ? result : '') || '');\nvar m = u.match(/\\/vodplay\\/(\\d+)\\/([A-Za-z0-9_-]+)/);\nif (!m) throw new Error('播放地址无效');\nvar api = 'https://www.nivod.cc/xhr_playinfo/' + m[1] + '-' + m[2];\nvar cfg = config.httpHeaders || {};\nreturn {\n  url: api,\n  httpHeaders: {\n    'User-Agent': cfg['User-Agent'] || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36',\n    'Referer': u,\n    'X-Requested-With': 'XMLHttpRequest',\n    'Accept': 'application/json, text/javascript, */*; q=0.01'\n  },\n  cacheTime: 600000,\n  responseFormatType: 'json'\n};",
+      "JSParser": "function functionName(config, params, result) {\n  var obj = typeof result === 'string' ? JSON.parse(result) : result;\n  var list = (obj && obj.pdatas) || [];\n  var out = '';\n  for (var i = 0; i < list.length; i++) {\n    var u = String((list[i] && list[i].playurl) || '');\n    if (/^https?:\\/\\//i.test(u)) { out = u; break; }\n  }\n  if (!out) throw new Error('没有播放地址');\n  var headers = config.httpHeaders || {};\n  return { url: out, httpHeaders: { 'User-Agent': headers['User-Agent'] || 'Mozilla/5.0', 'Referer': 'https://www.nivod.cc/' } };\n}"
+    },
+    "bookWorld": {
+      "首页": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "https://www.nivod.cc/",
+        "moreKeys": {
+          "pageSize": 72,
+          "maxPage": 1
+        },
+        "_sIndex": 0,
+        "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('列表页面解析失败');\n  var cards = doc.queryWithXPath(\"//li[contains(concat(' ',normalize-space(@class),' '),' qy-mod-li ')]\");\n  var out = [];\n  for (var i = 0; i < cards.length; i++) {\n    var card = cards[i];\n    var links = card.queryWithXPath(\"//a[contains(@class,'qy-mod-link')]\");\n    if (!links.length) continue;\n    var attrs = links[0].attributes();\n    var href = String(attrs.href || '');\n    var names = card.queryWithXPath(\"//*[contains(@class,'link-txt')]//span\");\n    var name = names.length ? String(names[0].content()).trim() : '';\n    if (!name) name = String(attrs.title || '').trim();\n    if (!name) {\n      var alts = card.queryWithXPath(\"//img\");\n      if (alts.length) name = String(alts[0].attributes().alt || '').trim();\n    }\n    if (!href || !name) continue;\n    var cover = '';\n    var imgs = card.queryWithXPath(\"//img\");\n    for (var j = 0; j < imgs.length; j++) {\n      var ia = imgs[j].attributes();\n      var u = String(ia['data-original'] || ia.src || '');\n      if (u) { cover = u; break; }\n    }\n    if (!cover) {\n      var covers = card.queryWithXPath(\"//*[contains(@class,'qy-mod-cover')]\");\n      for (var k = 0; k < covers.length; k++) {\n        var style = String(covers[k].attributes().style || '');\n        var m = style.match(/url\\(([^)]+)\\)/);\n        if (m && m[1]) { cover = m[1].replace(/^['\"]|['\"]$/g, ''); break; }\n      }\n    }\n    if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n    else if (cover && !/^https?:\\/\\//i.test(cover) && cover.charAt(0) === '/') cover = 'https://www.nivod.cc' + cover;\n    var labels = card.queryWithXPath(\"//*[contains(@class,'qy-mod-label')]\");\n    var remark = labels.length ? String(labels[0].content()).trim() : '';\n    if (!remark) {\n      var full = String(card.content() || '').replace(/\\s+/g, ' ').trim();\n      var am = full.match(/主演[:：]\\s*(.+)$/);\n      if (am) remark = am[1].trim();\n    }\n    if (!remark) {\n      var ru = String((params && params.responseUrl) || '');\n      if (ru.indexOf('channel=movie') >= 0) remark = '电影';\n      else if (ru.indexOf('channel=tv') >= 0) remark = '电视剧';\n      else if (ru.indexOf('channel=show') >= 0) remark = '综艺';\n      else if (ru.indexOf('channel=anime') >= 0) remark = '动漫';\n    }\n    out.push({ bookName: name, detailUrl: href, cover: cover, author: remark, lastChapterTitle: remark });\n  }\n  return { list: out };\n}"
+      },
+      "电影": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "https://www.nivod.cc/filter.html?channel=movie&page=%@pageIndex",
+        "moreKeys": {
+          "pageSize": 48
+        },
+        "_sIndex": 1,
+        "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('列表页面解析失败');\n  var cards = doc.queryWithXPath(\"//li[contains(concat(' ',normalize-space(@class),' '),' qy-mod-li ')]\");\n  var out = [];\n  for (var i = 0; i < cards.length; i++) {\n    var card = cards[i];\n    var links = card.queryWithXPath(\"//a[contains(@class,'qy-mod-link')]\");\n    if (!links.length) continue;\n    var attrs = links[0].attributes();\n    var href = String(attrs.href || '');\n    var names = card.queryWithXPath(\"//*[contains(@class,'link-txt')]//span\");\n    var name = names.length ? String(names[0].content()).trim() : '';\n    if (!name) name = String(attrs.title || '').trim();\n    if (!name) {\n      var alts = card.queryWithXPath(\"//img\");\n      if (alts.length) name = String(alts[0].attributes().alt || '').trim();\n    }\n    if (!href || !name) continue;\n    var cover = '';\n    var imgs = card.queryWithXPath(\"//img\");\n    for (var j = 0; j < imgs.length; j++) {\n      var ia = imgs[j].attributes();\n      var u = String(ia['data-original'] || ia.src || '');\n      if (u) { cover = u; break; }\n    }\n    if (!cover) {\n      var covers = card.queryWithXPath(\"//*[contains(@class,'qy-mod-cover')]\");\n      for (var k = 0; k < covers.length; k++) {\n        var style = String(covers[k].attributes().style || '');\n        var m = style.match(/url\\(([^)]+)\\)/);\n        if (m && m[1]) { cover = m[1].replace(/^['\"]|['\"]$/g, ''); break; }\n      }\n    }\n    if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n    else if (cover && !/^https?:\\/\\//i.test(cover) && cover.charAt(0) === '/') cover = 'https://www.nivod.cc' + cover;\n    var labels = card.queryWithXPath(\"//*[contains(@class,'qy-mod-label')]\");\n    var remark = labels.length ? String(labels[0].content()).trim() : '';\n    if (!remark) {\n      var full = String(card.content() || '').replace(/\\s+/g, ' ').trim();\n      var am = full.match(/主演[:：]\\s*(.+)$/);\n      if (am) remark = am[1].trim();\n    }\n    if (!remark) {\n      var ru = String((params && params.responseUrl) || '');\n      if (ru.indexOf('channel=movie') >= 0) remark = '电影';\n      else if (ru.indexOf('channel=tv') >= 0) remark = '电视剧';\n      else if (ru.indexOf('channel=show') >= 0) remark = '综艺';\n      else if (ru.indexOf('channel=anime') >= 0) remark = '动漫';\n    }\n    out.push({ bookName: name, detailUrl: href, cover: cover, author: remark, lastChapterTitle: remark });\n  }\n  return { list: out };\n}"
+      },
+      "电视剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "https://www.nivod.cc/filter.html?channel=tv&page=%@pageIndex",
+        "moreKeys": {
+          "pageSize": 48
+        },
+        "_sIndex": 2,
+        "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('列表页面解析失败');\n  var cards = doc.queryWithXPath(\"//li[contains(concat(' ',normalize-space(@class),' '),' qy-mod-li ')]\");\n  var out = [];\n  for (var i = 0; i < cards.length; i++) {\n    var card = cards[i];\n    var links = card.queryWithXPath(\"//a[contains(@class,'qy-mod-link')]\");\n    if (!links.length) continue;\n    var attrs = links[0].attributes();\n    var href = String(attrs.href || '');\n    var names = card.queryWithXPath(\"//*[contains(@class,'link-txt')]//span\");\n    var name = names.length ? String(names[0].content()).trim() : '';\n    if (!name) name = String(attrs.title || '').trim();\n    if (!name) {\n      var alts = card.queryWithXPath(\"//img\");\n      if (alts.length) name = String(alts[0].attributes().alt || '').trim();\n    }\n    if (!href || !name) continue;\n    var cover = '';\n    var imgs = card.queryWithXPath(\"//img\");\n    for (var j = 0; j < imgs.length; j++) {\n      var ia = imgs[j].attributes();\n      var u = String(ia['data-original'] || ia.src || '');\n      if (u) { cover = u; break; }\n    }\n    if (!cover) {\n      var covers = card.queryWithXPath(\"//*[contains(@class,'qy-mod-cover')]\");\n      for (var k = 0; k < covers.length; k++) {\n        var style = String(covers[k].attributes().style || '');\n        var m = style.match(/url\\(([^)]+)\\)/);\n        if (m && m[1]) { cover = m[1].replace(/^['\"]|['\"]$/g, ''); break; }\n      }\n    }\n    if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n    else if (cover && !/^https?:\\/\\//i.test(cover) && cover.charAt(0) === '/') cover = 'https://www.nivod.cc' + cover;\n    var labels = card.queryWithXPath(\"//*[contains(@class,'qy-mod-label')]\");\n    var remark = labels.length ? String(labels[0].content()).trim() : '';\n    if (!remark) {\n      var full = String(card.content() || '').replace(/\\s+/g, ' ').trim();\n      var am = full.match(/主演[:：]\\s*(.+)$/);\n      if (am) remark = am[1].trim();\n    }\n    if (!remark) {\n      var ru = String((params && params.responseUrl) || '');\n      if (ru.indexOf('channel=movie') >= 0) remark = '电影';\n      else if (ru.indexOf('channel=tv') >= 0) remark = '电视剧';\n      else if (ru.indexOf('channel=show') >= 0) remark = '综艺';\n      else if (ru.indexOf('channel=anime') >= 0) remark = '动漫';\n    }\n    out.push({ bookName: name, detailUrl: href, cover: cover, author: remark, lastChapterTitle: remark });\n  }\n  return { list: out };\n}"
+      },
+      "综艺": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "https://www.nivod.cc/filter.html?channel=show&page=%@pageIndex",
+        "moreKeys": {
+          "pageSize": 48
+        },
+        "_sIndex": 3,
+        "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('列表页面解析失败');\n  var cards = doc.queryWithXPath(\"//li[contains(concat(' ',normalize-space(@class),' '),' qy-mod-li ')]\");\n  var out = [];\n  for (var i = 0; i < cards.length; i++) {\n    var card = cards[i];\n    var links = card.queryWithXPath(\"//a[contains(@class,'qy-mod-link')]\");\n    if (!links.length) continue;\n    var attrs = links[0].attributes();\n    var href = String(attrs.href || '');\n    var names = card.queryWithXPath(\"//*[contains(@class,'link-txt')]//span\");\n    var name = names.length ? String(names[0].content()).trim() : '';\n    if (!name) name = String(attrs.title || '').trim();\n    if (!name) {\n      var alts = card.queryWithXPath(\"//img\");\n      if (alts.length) name = String(alts[0].attributes().alt || '').trim();\n    }\n    if (!href || !name) continue;\n    var cover = '';\n    var imgs = card.queryWithXPath(\"//img\");\n    for (var j = 0; j < imgs.length; j++) {\n      var ia = imgs[j].attributes();\n      var u = String(ia['data-original'] || ia.src || '');\n      if (u) { cover = u; break; }\n    }\n    if (!cover) {\n      var covers = card.queryWithXPath(\"//*[contains(@class,'qy-mod-cover')]\");\n      for (var k = 0; k < covers.length; k++) {\n        var style = String(covers[k].attributes().style || '');\n        var m = style.match(/url\\(([^)]+)\\)/);\n        if (m && m[1]) { cover = m[1].replace(/^['\"]|['\"]$/g, ''); break; }\n      }\n    }\n    if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n    else if (cover && !/^https?:\\/\\//i.test(cover) && cover.charAt(0) === '/') cover = 'https://www.nivod.cc' + cover;\n    var labels = card.queryWithXPath(\"//*[contains(@class,'qy-mod-label')]\");\n    var remark = labels.length ? String(labels[0].content()).trim() : '';\n    if (!remark) {\n      var full = String(card.content() || '').replace(/\\s+/g, ' ').trim();\n      var am = full.match(/主演[:：]\\s*(.+)$/);\n      if (am) remark = am[1].trim();\n    }\n    if (!remark) {\n      var ru = String((params && params.responseUrl) || '');\n      if (ru.indexOf('channel=movie') >= 0) remark = '电影';\n      else if (ru.indexOf('channel=tv') >= 0) remark = '电视剧';\n      else if (ru.indexOf('channel=show') >= 0) remark = '综艺';\n      else if (ru.indexOf('channel=anime') >= 0) remark = '动漫';\n    }\n    out.push({ bookName: name, detailUrl: href, cover: cover, author: remark, lastChapterTitle: remark });\n  }\n  return { list: out };\n}"
+      },
+      "动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "https://www.nivod.cc/filter.html?channel=anime&page=%@pageIndex",
+        "moreKeys": {
+          "pageSize": 48
+        },
+        "_sIndex": 4,
+        "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('列表页面解析失败');\n  var cards = doc.queryWithXPath(\"//li[contains(concat(' ',normalize-space(@class),' '),' qy-mod-li ')]\");\n  var out = [];\n  for (var i = 0; i < cards.length; i++) {\n    var card = cards[i];\n    var links = card.queryWithXPath(\"//a[contains(@class,'qy-mod-link')]\");\n    if (!links.length) continue;\n    var attrs = links[0].attributes();\n    var href = String(attrs.href || '');\n    var names = card.queryWithXPath(\"//*[contains(@class,'link-txt')]//span\");\n    var name = names.length ? String(names[0].content()).trim() : '';\n    if (!name) name = String(attrs.title || '').trim();\n    if (!name) {\n      var alts = card.queryWithXPath(\"//img\");\n      if (alts.length) name = String(alts[0].attributes().alt || '').trim();\n    }\n    if (!href || !name) continue;\n    var cover = '';\n    var imgs = card.queryWithXPath(\"//img\");\n    for (var j = 0; j < imgs.length; j++) {\n      var ia = imgs[j].attributes();\n      var u = String(ia['data-original'] || ia.src || '');\n      if (u) { cover = u; break; }\n    }\n    if (!cover) {\n      var covers = card.queryWithXPath(\"//*[contains(@class,'qy-mod-cover')]\");\n      for (var k = 0; k < covers.length; k++) {\n        var style = String(covers[k].attributes().style || '');\n        var m = style.match(/url\\(([^)]+)\\)/);\n        if (m && m[1]) { cover = m[1].replace(/^['\"]|['\"]$/g, ''); break; }\n      }\n    }\n    if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n    else if (cover && !/^https?:\\/\\//i.test(cover) && cover.charAt(0) === '/') cover = 'https://www.nivod.cc' + cover;\n    var labels = card.queryWithXPath(\"//*[contains(@class,'qy-mod-label')]\");\n    var remark = labels.length ? String(labels[0].content()).trim() : '';\n    if (!remark) {\n      var full = String(card.content() || '').replace(/\\s+/g, ' ').trim();\n      var am = full.match(/主演[:：]\\s*(.+)$/);\n      if (am) remark = am[1].trim();\n    }\n    if (!remark) {\n      var ru = String((params && params.responseUrl) || '');\n      if (ru.indexOf('channel=movie') >= 0) remark = '电影';\n      else if (ru.indexOf('channel=tv') >= 0) remark = '电视剧';\n      else if (ru.indexOf('channel=show') >= 0) remark = '综艺';\n      else if (ru.indexOf('channel=anime') >= 0) remark = '动漫';\n    }\n    out.push({ bookName: name, detailUrl: href, cover: cover, author: remark, lastChapterTitle: remark });\n  }\n  return { list: out };\n}"
+      }
+    }
+  }
+}
