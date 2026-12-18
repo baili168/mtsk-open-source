@@ -67,7 +67,6 @@ def build():
     add('哈密瓜动漫', read('hmgdm.json'), 'https://hmgdm.com', 4, '看视频／试用')
     add('威视TV', read('weishi.json'), 'https://weishitv.xyz', 4, '看视频／试用')
     add('555影视', read('555.json'), 'https://555dy3.com', 4, '看视频／试用')
-    add('河马短剧（5集/无搜索）', read('hemma.json'), 'https://www.kuaikaw.cn', 4, '看视频／试用')
     text = json.dumps(feed, ensure_ascii=False, indent=2) + '\n'
     if re.search(r'JY_KEY|JY_DEV|deviceId|authorization|bearer\s|cookie\s*[:=]|(?:api[_-]?key|secret|password)["\s]*[:=]|(?:^|[^&?\w])token["\s]*[:=]|Y5影院|全网高清影视', text, re.I):
         raise ValueError('Sensitive configuration or excluded record in feed')
