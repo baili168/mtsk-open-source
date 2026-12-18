@@ -5359,7 +5359,7 @@
     },
     "chapterContent": {
       "actionID": "chapterContent",
-      "content": "data/Content[1]/Content|@js:\nreturn Array.isArray(result) ? result.join('\\n') : String(result || '')",
+      "content": "@js:\nvar j = result;\nif (typeof j === 'string') { try { j = JSON.parse(j); } catch (e) { j = null; } }\nvar data = (j && j.data) ? j.data : j;\nvar items = data && data.Content ? data.Content : null;\nvar list = (items && typeof items.length === 'number') ? items : ((items && items.item) ? items.item : []);\nvar out = [];\nfor (var i = 0; i < list.length; i += 1) {\n  var item = list[i] || {};\n  var c = item.Content;\n  if (c && typeof c.length === 'number') {\n    for (var k = 0; k < c.length; k += 1) { if (c[k]) out.push(String(c[k])); }\n  } else if (typeof c === 'string' && c) {\n    out.push(c);\n  }\n}\nreturn out.join('\\n');",
       "host": "https://novel.html5.qq.com",
       "httpHeaders": {
         "Content-Type": "application/json",
