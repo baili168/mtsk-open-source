@@ -816,7 +816,7 @@
     "enabledCookieJar": false,
     "enabledExplore": true,
     "eventListener": false,
-    "exploreUrl": "----------------长按搜索------------------::",
+    "exploreUrl": "[{\"title\":\"全部\",\"url\":\"https://api.w-e.vip/api/m3u8?source=3&msg=%25\"}]",
     "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 12) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36\"}",
     "lastUpdateTime": 1792468045208,
     "respondTime": 180000,
@@ -832,7 +832,16 @@
     "ruleContent": {
       "content": "{{chapter.url}}"
     },
-    "ruleExplore": {},
+    "ruleExplore": {
+      "bookList": "$.data.list[*]",
+      "name": "$.name",
+      "author": "$.director",
+      "intro": "$.content",
+      "coverUrl": "$.pic",
+      "kind": "$.type",
+      "lastChapter": "$.remarks",
+      "bookUrl": "https://api.w-e.vip/api/m3u8?source=3&msg=%25&n={{$.n}}"
+    },
     "ruleSearch": {
       "author": "$.director",
       "bookList": "$.data.list[*]",
@@ -4611,5 +4620,791 @@
     "weight": "9999",
     "sourceGroup": "看书",
     "sourceType": "text"
+  },
+  "阅读助手": {
+    "bookSourceGroup": "看书",
+    "bookSourceName": "阅读助手",
+    "bookSourceType": 0,
+    "bookSourceUrl": "https://api-bc.wtzw.com",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": true,
+    "exploreUrl": "[{\"title\":\"男生\",\"url\":\"\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":1}},\n{\"title\":\"历史\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=56&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"游戏\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=75&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"科幻\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=64&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"体育\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=206&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"影视\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=539&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"穿越\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=373&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"鉴宝\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=47&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"重生\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=779&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"血脉\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=426&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"签到\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=565&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"复仇\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=790&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"丹药\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=428&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"医生\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=156&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"战神\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=527&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"女婿\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=36&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"皇帝\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=62&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"弃少\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=525&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"热血\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=1&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"爽文\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=570&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"现实\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=12&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"悬疑流\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=27&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"女总裁\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=89&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"二次元\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=207&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"无限流\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=557&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"强者回归\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=402&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"都市人生\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=203&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"异术超能\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=219&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"玄幻奇幻\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=202&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"武侠仙侠\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=205&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"奇闻异事\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=204&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"女生\",\"url\":\"\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":1}},\n{\"title\":\"短篇\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=541&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"重生\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=779&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"女强\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=620&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"年下\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=631&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"空间\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=345&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"穿越\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=373&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"隐婚\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=481&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"系统\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=782&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"快穿\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=335&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"虐渣\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=739&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n\n{\"title\":\"皇后\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=106&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"王爷\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=125&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"学霸\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=781&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"毒妃\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=109&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"校草\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=701&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"女配\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=191&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"甜宠\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=21&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"搞笑\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=788&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"虐恋\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=16&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"治愈\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=17&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.2}},\n{\"title\":\"现代言情\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=1&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"总裁豪门\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=8&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"古代言情\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=2&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"种田经商\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=16&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"宫闱宅斗\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=209&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"幻想言情\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=4&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"奇闻异事\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=204&need_filters=1&page={{page}}&need_category=1\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"日久生情\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=700&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"影视原著\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=539&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"出版图书\",\"url\":\"\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":1}},\n{\"title\":\"现代言情\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=260&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"古代言情\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=259&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"青春文学\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=265&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"影视原著\",\"url\":\"https://www.baidu.com/tag/need_filters=1&tag_id=539&gender=2&page={{page}}\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"悬疑推理\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=262&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"武侠小说\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=289&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"科幻未来\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=261&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"历史小说\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=264&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"仙侠奇缘\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=276&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"仙侠玄幻\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=288&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"现实小说\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=266&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"现代军旅\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=290&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"文学艺术\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=240&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"人物传记\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=247&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"人文科社\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=241&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"少儿教育\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=258&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"经管励志\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=242&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}},\n{\"title\":\"经典文学\",\"url\":\"https://www.baidu.com/category/gender=2&category_id=243&need_filters=1&page={{page}}&need_category=0\",\"style\":{\"layout_flexGrow\":1,\"layout_flexBasisPercent\":0.25}}]",
+    "lastUpdateTime": 1759580775838,
+    "respondTime": 3037,
+    "ruleBookInfo": {
+      "author": "author",
+      "coverUrl": "image_link",
+      "init": "data.book",
+      "intro": "🏷️   标签：{{$.book_tag_list[*].title##\\s##,}}{{'\\n'+'​'}}\n🔖   简介：{{$.intro}}##(^|[。！？]+[”」）】]?)##$1<br>",
+      "kind": "{{java.timeFormat(java.getString('$.update_time')*1000)}}##\\s.*",
+      "lastChapter": "latest_chapter_title",
+      "name": "title@put:{bid:id}",
+      "tocUrl": "@js:\nsign_key='d3dGiJc651gSQ8w1'\n\nparams={'id':{{$.id}}}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }  \n  }  \n  return paramStr;  \n};\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nparams['sign']=paramSign\n\"https://api-ks.wtzw.com/api/v1/chapter/chapter-list?\"+urlEncode(params)+\",\"+java.get(\"headers\")",
+      "wordCount": "words_num"
+    },
+    "ruleContent": {
+      "content": "@js:\nvar javaImport = new JavaImporter();\njavaImport.importPackage(\n    Packages.java.lang,\n    Packages.javax.crypto.spec,\n    Packages.javax.crypto,\n    Packages.java.util\n);\nwith(javaImport) {\n    function decode(content) {\n        var ivEncData = Base64.getDecoder().decode(String(content));\n        var key = SecretKeySpec(String(\"242ccb8230d709e1\").getBytes(), \"AES\");\n        var iv = IvParameterSpec(Arrays.copyOfRange(ivEncData, 0, 16));\n        var chipher = Cipher.getInstance(\"AES/CBC/PKCS5Padding\");\n        chipher.init(2, key, iv);\n        return String(chipher.doFinal(Arrays.copyOfRange(ivEncData, 16, ivEncData.length)));\n    }\n}\n\n\nsign_key='d3dGiJc651gSQ8w1'\n\nparams={'id':String(java.get('bid')),'chapterId':String(baseUrl.split(\"/\").pop())}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }\n  }\n  return paramStr;\n};\n\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nparams['sign']=paramSign\nurl=\"https://api-ks.wtzw.com/api/v1/chapter/content?\"+urlEncode(params)\ndecode(JSON.parse(java.ajax(url+','+java.get(\"headers\"))).data.content)\n\n"
+    },
+    "ruleExplore": {
+      "author": "$.author",
+      "bookList": "<js>\ngender=baseUrl.match(/gender=(\\d+)/)?baseUrl.match(/gender=(\\d+)/)[1]:\"\"\ncategory_id=baseUrl.match(/category_id=(\\d+)/)?baseUrl.match(/category_id=(\\d+)/)[1]:\"\"\nneed_filters=baseUrl.match(/need_filters=(\\d+)/)?baseUrl.match(/need_filters=(\\d+)/)[1]:\"\"\npage=baseUrl.match(/page=(\\d+)/)?baseUrl.match(/page=(\\d+)/)[1]:\"\"\nneed_category=baseUrl.match(/need_category=(\\d+)/)?baseUrl.match(/need_category=(\\d+)/)[1]:\"\"\ntag_id=baseUrl.match(/tag_id=(\\d+)/)?baseUrl.match(/tag_id=(\\d+)/)[1]:\"\"\nsign_key='d3dGiJc651gSQ8w1'\nheaders={'app-version':'51110','platform':'android','reg':'0','AUTHORIZATION':'','application-id':'com.****.reader','net-env':'1','channel':'unknown','qm-params':''}\nheaders['sign']=String(java.md5Encode(Object.keys(headers).sort().reduce((pre,n)=>pre+n+'='+headers[n],'')+sign_key))\n\n\nvar urlEncode = function (param, key, encode) {\n  if(param==null) return '';\n  var paramStr = '';\n  var t = typeof (param);\n  if (t == 'string' || t == 'number' || t == 'boolean') {\n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);\n  } else {\n    for (var i in param) {\n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);\n      paramStr += urlEncode(param[i], k, encode);\n    }\n  }\n  return paramStr;\n};\n\nvar category = function () {\n  params={'gender':gender,'category_id':category_id,'need_filters':need_filters,'page':page,'need_category':need_category}\n  params['sign']=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\n  url=\"https://api-bc.wtzw.com/api/v4/category/get-list?\"+urlEncode(params)\n  return java.ajax(url+','+java.put(\"headers\",JSON.stringify({\"headers\":headers})))\n};\n\nvar tag = function () {\n  params={'gender':gender,'need_filters':need_filters,'page':page,'tag_id':tag_id}\n  params['sign']=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\n  url=\"https://api-bc.wtzw.com/api/v4/tag/index?\"+urlEncode(params)\n  return java.ajax(url+','+java.put(\"headers\",JSON.stringify({\"headers\":headers})))\n};\n\n\nif(baseUrl.match(/category/)){\n  category()\n}else {\n  tag()\n}\n</js>\n$.data.books",
+      "bookUrl": "@js:\nsign_key='d3dGiJc651gSQ8w1'\n\nparams={'id':{{$.id}},'imei_ip':'2937357107','teeny_mode':0}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }  \n  }  \n  return paramStr;  \n};\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nparams['sign']=paramSign\n\"https://api-bc.wtzw.com/api/v4/book/detail?\"+urlEncode(params)+\",\"+java.get(\"headers\")",
+      "coverUrl": "$.image_link",
+      "intro": "🏷️   标签：{{$.ptags}}\n🔖   简介：{{$.intro}}",
+      "name": "$.title",
+      "wordCount": "$.words_num"
+    },
+    "ruleSearch": {
+      "author": "original_author",
+      "bookList": "data.books",
+      "bookUrl": "@js:\nsign_key='d3dGiJc651gSQ8w1'\n\nparams={'id':{{$.id}},'imei_ip':'2937357107','teeny_mode':0}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }  \n  }  \n  return paramStr;  \n};\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nparams['sign']=paramSign\n\"/api/v4/book/detail?\"+urlEncode(params)+\",\"+java.get(\"headers\")",
+      "coverUrl": "image_link",
+      "intro": "🏷️   标签：{{$.ptags}}\n🔖   简介：{{$.intro}}",
+      "name": "original_title",
+      "wordCount": "words_num"
+    },
+    "ruleToc": {
+      "chapterList": "data.chapter_lists",
+      "chapterName": "title",
+      "chapterUrl": "id",
+      "updateTime": "{{$.words}} 字"
+    },
+    "searchUrl": "@js:\nsign_key='d3dGiJc651gSQ8w1'\n\nheaders={'app-version':'51110','platform':'android','reg':'0','AUTHORIZATION':'','application-id':'com.****.reader','net-env':'1','channel':'unknown','qm-params':''}\n\nparams={'gender':'3','imei_ip':'2937357107','page':page,'wd':key}\n\nvar urlEncode = function (param, key, encode) {  \n  if(param==null) return '';  \n  var paramStr = '';  \n  var t = typeof (param);  \n  if (t == 'string' || t == 'number' || t == 'boolean') {  \n    paramStr += '&' + key + '=' + ((encode==null||encode) ? encodeURIComponent(param) : param);  \n  } else {  \n    for (var i in param) {  \n      var k = key == null ? i : key + (param instanceof Array ? '[' + i + ']' : '.' + i);  \n      paramStr += urlEncode(param[i], k, encode);  \n    }  \n  }  \n  return paramStr;  \n};\n\nheaderSign=String(java.md5Encode(Object.keys(headers).sort().reduce((pre,n)=>pre+n+'='+headers[n],'')+sign_key))\nparamSign=String(java.md5Encode(Object.keys(params).sort().reduce((pre,n)=>pre+n+'='+params[n],'')+sign_key))\nheaders['sign']=headerSign\nparams['sign']=paramSign\nbody=urlEncode(params)\n\n\"/api/v5/search/words?\" +body+\",\"+java.put(\"headers\",JSON.stringify({\"headers\":headers}))",
+    "weight": "0"
+  },
+  "Y5影院": {
+    "bookSourceGroup": "看视频",
+    "bookSourceName": "Y5影院",
+    "bookSourceType": 4,
+    "bookSourceUrl": "https://m.jysct15.com",
+    "bookUrlPattern": "https://m\\.jysct15\\.com/detail/\\d+",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": false,
+    "enabledExplore": true,
+    "exploreUrl": "[{\"title\":\"电影\",\"url\":\"https://m.jysct15.com/vod/show/id/1/page/{{page}}\"},{\"title\":\"电视剧\",\"url\":\"https://m.jysct15.com/vod/show/id/2/page/{{page}}\"},{\"title\":\"综艺\",\"url\":\"https://m.jysct15.com/vod/show/id/3/page/{{page}}\"},{\"title\":\"动漫\",\"url\":\"https://m.jysct15.com/vod/show/id/4/page/{{page}}\"},{\"title\":\"短剧\",\"url\":\"https://m.jysct15.com/vod/show/id/88/page/{{page}}\"},{\"title\":\"排行榜\",\"url\":\"https://m.jysct15.com/rank\"}]",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8\",\"Accept-Language\":\"zh-CN,zh;q=0.9,en;q=0.8\",\"Referer\":\"https://m.jysct15.com/\"}",
+    "jsLib": "function jySha1(s) {\n  function rotl(n, c) { return (n << c) | (n >>> (32 - c)); }\n  var i, j, words = [], len = s.length * 8;\n  for (i = 0; i < s.length; i++) words[i >> 2] |= (s.charCodeAt(i) & 0xff) << (24 - (i % 4) * 8);\n  words[s.length >> 2] |= 0x80 << (24 - (s.length % 4) * 8);\n  var n = ((s.length + 8) >> 6) + 1;\n  words[n * 16 - 1] = len;\n  var H = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];\n  var W = new Array(80);\n  for (i = 0; i < n * 16; i += 16) {\n    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4];\n    for (j = 0; j < 80; j++) {\n      if (j < 16) W[j] = words[i + j] | 0;\n      else W[j] = rotl(W[j - 3] ^ W[j - 8] ^ W[j - 14] ^ W[j - 16], 1);\n      var f, k;\n      if (j < 20) { f = (b & c) | ((~b) & d); k = 0x5A827999; }\n      else if (j < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }\n      else if (j < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }\n      else { f = b ^ c ^ d; k = 0xCA62C1D6; }\n      var t = (rotl(a, 5) + f + e + k + W[j]) | 0;\n      e = d; d = c; c = rotl(b, 30); b = a; a = t;\n    }\n    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0;\n    H[3] = (H[3] + d) | 0; H[4] = (H[4] + e) | 0;\n  }\n  var hex = '';\n  for (i = 0; i < 5; i++) {\n    for (j = 3; j >= 0; j--) {\n      var by = (H[i] >> (j * 8)) & 0xff;\n      hex += (by < 16 ? '0' : '') + by.toString(16);\n    }\n  }\n  return hex;\n}\nfunction jyUtf8(s) {\n  var out = '', i, c;\n  for (i = 0; i < s.length; i++) {\n    c = s.charCodeAt(i);\n    if (c < 128) out += String.fromCharCode(c);\n    else if (c < 2048) out += String.fromCharCode(192 | (c >> 6), 128 | (c & 63));\n    else out += String.fromCharCode(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));\n  }\n  return out;\n}\nfunction jyMd5(msg) {\n  msg = jyUtf8(String(msg));\n  function add32(a, b) { return (a + b) & 0xFFFFFFFF; }\n  function cmn(q, a, b, x, s, t) { a = add32(add32(a, q), add32(x, t)); return add32((a << s) | (a >>> (32 - s)), b); }\n  function ff(a, b, c, d, x, s, t) { return cmn((b & c) | ((~b) & d), a, b, x, s, t); }\n  function gg(a, b, c, d, x, s, t) { return cmn((b & d) | (c & (~d)), a, b, x, s, t); }\n  function hh(a, b, c, d, x, s, t) { return cmn(b ^ c ^ d, a, b, x, s, t); }\n  function ii(a, b, c, d, x, s, t) { return cmn(c ^ (b | (~d)), a, b, x, s, t); }\n  function md5cycle(x, k) {\n    var a = x[0], b = x[1], c = x[2], d = x[3];\n    a = ff(a, b, c, d, k[0], 7, -680876936);\n    d = ff(d, a, b, c, k[1], 12, -389564586);\n    c = ff(c, d, a, b, k[2], 17, 606105819);\n    b = ff(b, c, d, a, k[3], 22, -1044525330);\n    a = ff(a, b, c, d, k[4], 7, -176418897);\n    d = ff(d, a, b, c, k[5], 12, 1200080426);\n    c = ff(c, d, a, b, k[6], 17, -1473231341);\n    b = ff(b, c, d, a, k[7], 22, -45705983);\n    a = ff(a, b, c, d, k[8], 7, 1770035416);\n    d = ff(d, a, b, c, k[9], 12, -1958414417);\n    c = ff(c, d, a, b, k[10], 17, -42063);\n    b = ff(b, c, d, a, k[11], 22, -1990404162);\n    a = ff(a, b, c, d, k[12], 7, 1804603682);\n    d = ff(d, a, b, c, k[13], 12, -40341101);\n    c = ff(c, d, a, b, k[14], 17, -1502002290);\n    b = ff(b, c, d, a, k[15], 22, 1236535329);\n    a = gg(a, b, c, d, k[1], 5, -165796510);\n    d = gg(d, a, b, c, k[6], 9, -1069501632);\n    c = gg(c, d, a, b, k[11], 14, 643717713);\n    b = gg(b, c, d, a, k[0], 20, -373897302);\n    a = gg(a, b, c, d, k[5], 5, -701558691);\n    d = gg(d, a, b, c, k[10], 9, 38016083);\n    c = gg(c, d, a, b, k[15], 14, -660478335);\n    b = gg(b, c, d, a, k[4], 20, -405537848);\n    a = gg(a, b, c, d, k[9], 5, 568446438);\n    d = gg(d, a, b, c, k[14], 9, -1019803690);\n    c = gg(c, d, a, b, k[3], 14, -187363961);\n    b = gg(b, c, d, a, k[8], 20, 1163531501);\n    a = gg(a, b, c, d, k[13], 5, -1444681467);\n    d = gg(d, a, b, c, k[2], 9, -51403784);\n    c = gg(c, d, a, b, k[7], 14, 1735328473);\n    b = gg(b, c, d, a, k[12], 20, -1926607734);\n    a = hh(a, b, c, d, k[5], 4, -378558);\n    d = hh(d, a, b, c, k[8], 11, -2022574463);\n    c = hh(c, d, a, b, k[11], 16, 1839030562);\n    b = hh(b, c, d, a, k[14], 23, -35309556);\n    a = hh(a, b, c, d, k[1], 4, -1530992060);\n    d = hh(d, a, b, c, k[4], 11, 1272893353);\n    c = hh(c, d, a, b, k[7], 16, -155497632);\n    b = hh(b, c, d, a, k[10], 23, -1094730640);\n    a = hh(a, b, c, d, k[13], 4, 681279174);\n    d = hh(d, a, b, c, k[0], 11, -358537222);\n    c = hh(c, d, a, b, k[3], 16, -722521979);\n    b = hh(b, c, d, a, k[6], 23, 76029189);\n    a = hh(a, b, c, d, k[9], 4, -640364487);\n    d = hh(d, a, b, c, k[12], 11, -421815835);\n    c = hh(c, d, a, b, k[15], 16, 530742520);\n    b = hh(b, c, d, a, k[2], 23, -995338651);\n    a = ii(a, b, c, d, k[0], 6, -198630844);\n    d = ii(d, a, b, c, k[7], 10, 1126891415);\n    c = ii(c, d, a, b, k[14], 15, -1416354905);\n    b = ii(b, c, d, a, k[5], 21, -57434055);\n    a = ii(a, b, c, d, k[12], 6, 1700485571);\n    d = ii(d, a, b, c, k[3], 10, -1894986606);\n    c = ii(c, d, a, b, k[10], 15, -1051523);\n    b = ii(b, c, d, a, k[1], 21, -2054922799);\n    a = ii(a, b, c, d, k[8], 6, 1873313359);\n    d = ii(d, a, b, c, k[15], 10, -30611744);\n    c = ii(c, d, a, b, k[6], 15, -1560198380);\n    b = ii(b, c, d, a, k[13], 21, 1309151649);\n    a = ii(a, b, c, d, k[4], 6, -145523070);\n    d = ii(d, a, b, c, k[11], 10, -1120210379);\n    c = ii(c, d, a, b, k[2], 15, 718787259);\n    b = ii(b, c, d, a, k[9], 21, -343485551);\n    x[0] = add32(a, x[0]); x[1] = add32(b, x[1]); x[2] = add32(c, x[2]); x[3] = add32(d, x[3]);\n  }\n  function md5blk(s) {\n    var md5blks = [], i;\n    for (i = 0; i < 64; i += 4) {\n      md5blks[i >> 2] = s.charCodeAt(i) + (s.charCodeAt(i + 1) << 8) + (s.charCodeAt(i + 2) << 16) + (s.charCodeAt(i + 3) << 24);\n    }\n    return md5blks;\n  }\n  function md51(s) {\n    var n = s.length, state = [1732584193, -271733879, -1732584194, 271733878], i;\n    for (i = 64; i <= s.length; i += 64) md5cycle(state, md5blk(s.substring(i - 64, i)));\n    s = s.substring(i - 64);\n    var tail = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];\n    for (i = 0; i < s.length; i++) tail[i >> 2] |= s.charCodeAt(i) << ((i % 4) << 3);\n    tail[i >> 2] |= 0x80 << ((i % 4) << 3);\n    if (i > 55) { md5cycle(state, tail); for (i = 0; i < 16; i++) tail[i] = 0; }\n    tail[14] = n * 8;\n    md5cycle(state, tail);\n    return state;\n  }\n  var hex = '0123456789abcdef';\n  function rhex(n) { var s = '', j; for (j = 0; j < 4; j++) s += hex.charAt((n >> (j * 8 + 4)) & 0x0F) + hex.charAt((n >> (j * 8)) & 0x0F); return s; }\n  var x = md51(msg), out = '', k;\n  for (k = 0; k < 4; k++) out += rhex(x[k]);\n  return out;\n}\nvar JY_KEY = 'cb808529bae6b6be45ecfab29a4889bc';\nvar JY_DEV = '3f2a1c9e8b7d4a6f9c0e1b2a3d4c5e6f';\nfunction jySorted(o) {\n  var ks = [];\n  for (var k in o) { if (o.hasOwnProperty(k)) ks.push(k); }\n  ks.sort();\n  var arr = [];\n  for (var i = 0; i < ks.length; i++) {\n    var v = o[ks[i]];\n    if (v === undefined || v === null || v === '') continue;\n    arr.push(ks[i] + '=' + v);\n  }\n  return arr.join('&');\n}\nfunction jySignHeaders(o) {\n  var t = String(new Date().getTime());\n  var raw = jySorted(o) + '&key=' + JY_KEY + '&t=' + t;\n  return { sign: jySha1(jyMd5(raw)), t: t, deviceId: JY_DEV, Referer: 'https://m.jysct15.com/' };\n}",
+    "respondTime": 180000,
+    "ruleBookInfo": {
+      "author": "<js>var d=java.getString('meta[property=og:description]@content')||'';var m=String(d).match(/由([^，,]+?)导演/);String(m?m[1]:'Y5影院');</js>",
+      "coverUrl": "meta[property=og:image]@content",
+      "intro": "meta[property=og:description]@content",
+      "kind": "meta[property=og:title]@content##^[^_]*_([^_]*).*$##$1",
+      "name": "meta[property=og:title]@content##_.*##",
+      "tocUrl": ""
+    },
+    "ruleContent": {
+      "content": "<js>\nvar u = String(baseUrl || '');\nvar m = u.match(/\\/vod\\/play\\/(\\d+)\\/\\d+\\/(\\d+)/);\nvar id = m ? m[1] : '';\nvar nid = m ? m[2] : '';\nif (!nid) { var q = u.match(/[?&](?:eid|nid)=(\\d+)/); if (q) nid = q[1]; }\nif (!id) { var qi = u.match(/[?&]id=(\\d+)/); if (qi) id = qi[1]; }\nif (!id) {\n  var m2 = u.match(/\\/detail\\/(\\d+)/);\n  if (m2) id = m2[1];\n}\nvar out = '';\nif (id && nid) {\n  var o = { clientType: '1', id: id, nid: nid };\n  var h = jySignHeaders(o);\n  var api = 'https://m.jysct15.com/api/mw-movie/anonymous/v2/video/episode/url?clientType=1&id=' + id + '&nid=' + nid;\n  try {\n    var resp = java.ajax(api + ',' + JSON.stringify({ headers: h }));\n    var j = JSON.parse(String(resp || '{}'));\n    var list = (j.data && j.data.list) ? j.data.list : [];\n    for (var i = 0; i < list.length; i++) {\n      if (list[i] && list[i].needLogin === false && list[i].url) { out = list[i].url; break; }\n    }\n    if (!out && list.length && list[0].url) out = list[0].url;\n  } catch (e) {\n    out = '';\n  }\n}\nout;\n</js>",
+      "nextContentUrl": ""
+    },
+    "ruleExplore": {
+      "author": "<js>'Y5影院'</js>",
+      "bookList": "div.movie-card",
+      "bookUrl": "<js>var h=String(java.getString('a@href')||'');var b='https://m.jysct15.com';h.indexOf('http')===0?h:(b+h);</js>",
+      "coverUrl": "img@src",
+      "intro": "<js>var n=String(java.getString('img@alt')||'');'视频作品：'+n;</js>",
+      "name": "img@alt"
+    },
+    "ruleSearch": {
+      "author": "$.vodActor",
+      "bookList": "$.data.result.list[*]",
+      "bookUrl": "$.vodId##(\\d+)##https://m.jysct15.com/detail/$1",
+      "coverUrl": "$.vodPic",
+      "intro": "$.vodBlurb",
+      "kind": "$.vodClass",
+      "lastChapter": "$.vodSerial",
+      "name": "$.vodName"
+    },
+    "ruleToc": {
+      "chapterList": "a[style^=\"order:\"]",
+      "chapterName": "@text##^\\s*(\\d+)\\s*$##第$1集",
+      "chapterUrl": "@href##/vod/play/(\\d+)/\\d+/(\\d+)##https://m.jysct15.com/api/mw-movie/anonymous/v2/video/episode/url?clientType=1&id=$1&nid=$2",
+      "nextTocUrl": ""
+    },
+    "searchUrl": "@js:\nvar p = String(page || 1);\nvar kw = String(key || '');\nvar o = { keyword: kw, pageNum: p, pageSize: '20' };\nvar h = jySignHeaders(o);\nvar q = 'keyword=' + encodeURIComponent(kw) + '&pageNum=' + p + '&pageSize=20';\n'https://m.jysct15.com/api/mw-movie/anonymous/video/searchByWord?' + q + ',' + JSON.stringify({ headers: h });\n"
+  },
+  "看看鸭": {
+    "bookSourceComment": "看看鸭（kankanya.me）影视书源。发现页 7 个分类；搜索可用；目录按线路分组；正文自动解析 kkyplayer 加密接口，打开章节页即在线播放（mp4 直链）。站点入口有人机验证（robot.php），书源内已实现自动过验证，失败时用内置 WebView 兜底。本站全站免登录，无登录墙章节，故未设置登录页。",
+    "bookSourceGroup": "看视频",
+    "bookSourceName": "看看鸭",
+    "bookSourceType": 4,
+    "bookSourceUrl": "https://www.kankanya.me",
+    "bookUrlPattern": "https?://(?:www\\.)?kankanya\\.(?:me|vip)/detail/[A-Za-z0-9]+\\.html",
+    "concurrentRate": "",
+    "coverDecodeJs": "",
+    "customButton": "",
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": true,
+    "eventListener": false,
+    "exploreScreen": "",
+    "exploreUrl": "[{\"title\":\"今日更新\",\"url\":\"@js:(function(){try{KKY.verify();}catch(e){}return 'https://www.kankanya.me/label/new.html';})()\"},{\"title\":\"热榜\",\"url\":\"@js:(function(){try{KKY.verify();}catch(e){}return 'https://www.kankanya.me/label/hot.html';})()\"},{\"title\":\"电影\",\"url\":\"@js:(function(){try{KKY.verify();}catch(e){}return 'https://www.kankanya.me/type/dianying.html';})()\"},{\"title\":\"剧集\",\"url\":\"@js:(function(){try{KKY.verify();}catch(e){}return 'https://www.kankanya.me/type/juji.html';})()\"},{\"title\":\"综艺\",\"url\":\"@js:(function(){try{KKY.verify();}catch(e){}return 'https://www.kankanya.me/type/zongyi.html';})()\"},{\"title\":\"动漫\",\"url\":\"@js:(function(){try{KKY.verify();}catch(e){}return 'https://www.kankanya.me/type/dongman.html';})()\"},{\"title\":\"首页推荐\",\"url\":\"@js:(function(){try{KKY.verify();}catch(e){}return 'https://www.kankanya.me/';})()\"}]",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8\",\"Accept-Language\":\"zh-CN,zh;q=0.9,en;q=0.8\",\"Referer\":\"https://www.kankanya.me/\"}",
+    "jsLib": "var KKY = {\n  B: 'https://www.kankanya.me',\n  T: 'PXhw7UT1B0a9kQDKZsjIASmOezxYG4CHo5Jyfg2b8FLpEvRr3WtVnlqMidu6cN',\n  A: 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/',\n\n  b64e: function (str) {\n    var s = String(str), out = '', i = 0;\n    while (i < s.length) {\n      var c1 = s.charCodeAt(i++);\n      var c2 = i < s.length ? s.charCodeAt(i++) : -1;\n      var c3 = i < s.length ? s.charCodeAt(i++) : -1;\n      var e1 = c1 >> 2;\n      var e2 = ((c1 & 3) << 4) | (c2 < 0 ? 0 : (c2 >> 4));\n      var e3 = c2 < 0 ? 64 : (((c2 & 15) << 2) | (c3 < 0 ? 0 : (c3 >> 6)));\n      var e4 = c3 < 0 ? 64 : (c3 & 63);\n      out += this.A.charAt(e1) + this.A.charAt(e2) +\n        (e3 === 64 ? '=' : this.A.charAt(e3)) +\n        (e4 === 64 ? '=' : this.A.charAt(e4));\n    }\n    return out;\n  },\n\n  b64d: function (str) {\n    var s = String(str).replace(/[^A-Za-z0-9\\+\\/\\=]/g, ''), out = '', i = 0;\n    while (i < s.length) {\n      var e1 = this.A.indexOf(s.charAt(i++));\n      var e2 = this.A.indexOf(s.charAt(i++));\n      var e3 = this.A.indexOf(s.charAt(i++));\n      var e4 = this.A.indexOf(s.charAt(i++));\n      if (e1 < 0 || e2 < 0) break;\n      out += String.fromCharCode((e1 << 2) | (e2 >> 4));\n      if (e3 >= 0) out += String.fromCharCode(((e2 & 15) << 4) | (e3 >> 2));\n      if (e4 >= 0) out += String.fromCharCode(((e3 & 3) << 6) | e4);\n    }\n    return out;\n  },\n\n  enc: function (s) {\n    var t = '', i, ch, j;\n    for (i = 0; i < s.length; i++) {\n      ch = s.charAt(i);\n      j = this.T.indexOf(ch);\n      t += j >= 0 ? this.T.charAt((j + 3) % 62) : ch;\n    }\n    var r = '', k;\n    for (k = 0; k < t.length; k++) {\n      r += this.T.charAt(Math.floor(Math.random() * 62)) + t.charAt(k) + this.T.charAt(Math.floor(Math.random() * 62));\n    }\n    return this.b64e(r);\n  },\n\n  dec: function (b64) {\n    var raw = this.b64d(b64), o = '', i, c, j;\n    for (i = 0; i + 2 < raw.length; i += 3) {\n      c = raw.charAt(i + 1);\n      j = this.T.indexOf(c);\n      o += j < 0 ? c : this.T.charAt((j - 3 + 62) % 62);\n    }\n    return o;\n  },\n\n  blocked: function (h) {\n    h = String(h || '');\n    if (!h) return true;\n    if (h.indexOf('robot.php') >= 0 || h.indexOf('人机验证') >= 0) return true;\n    if (h.length < 6000 && h.indexOf('module-') < 0) return true;\n    return false;\n  },\n\n  verify: function () {\n    var h = '';\n    try { h = String(java.ajax(this.B + '/')); } catch (e) { h = ''; }\n    if (!this.blocked(h)) return true;\n    var m = h.match(/var token = encrypt\\(\"([^\"]+)\"\\)/);\n    if (m) {\n      var body = 'value=' + encodeURIComponent(this.enc(this.B + '/')) +\n        '&token=' + encodeURIComponent(this.enc(m[1]));\n      try { java.post(this.B + '/robot.php', body); } catch (e2) { }\n      try { h = String(java.ajax(this.B + '/')); } catch (e3) { h = ''; }\n      if (!this.blocked(h)) return true;\n    }\n    try {\n      var ck = String(java.webView(null, this.B + '/', 'document.cookie') || '');\n      var mm = ck.match(/PHPSESSID=([^;\\s]+)/);\n      if (mm) { java.setCookie(this.B, 'PHPSESSID=' + mm[1]); }\n    } catch (e4) { }\n    return true;\n  },\n\n  get: function (url) {\n    var h = '';\n    try { h = String(java.ajax(url)); } catch (e) { h = ''; }\n    try {\n      var cnt = (h.match(/module-item/g) || []).length;\n      java.log('KKYGET url=' + url + ' len=' + h.length + ' mi=' + cnt + ' head=' + h.substring(0, 160));\n    } catch (el) { }\n    if (this.blocked(h)) {\n      this.verify();\n      try { h = String(java.ajax(url)); } catch (e2) { }\n    }\n    return h;\n  },\n\n  obj: function (s, start) {\n    var d = 0, i;\n    if (start < 0) return '';\n    for (i = start; i < s.length; i++) {\n      if (s.charAt(i) === '{') d++;\n      else if (s.charAt(i) === '}') {\n        d--;\n        if (d === 0) return s.substring(start, i + 1);\n      }\n    }\n    return '';\n  },\n\n  list: function (h) {\n    h = String(h || '');\n    var B = this.B, out = [], seen = {}, self = this, i;\n    function abs(u) {\n      if (!u) return '';\n      if (u.indexOf('http') === 0) return u;\n      return B + (u.charAt(0) === '/' ? '' : '/') + u;\n    }\n    var re = /<a href=\"(\\/detail\\/[^\"]+)\"([^>]*)class=\"module-poster-item[^\"]*\"([^>]*)>([\\s\\S]*?)<\\/a>/g, m;\n    while ((m = re.exec(h)) !== null) {\n      var u = m[1], body = m[4], n = '';\n      var tm = (m[2] + ' ' + m[3]).match(/title=\"([^\"]*)\"/);\n      if (tm) n = tm[1];\n      if (!n) {\n        var nm = body.match(/module-poster-item-title\">([\\s\\S]*?)</);\n        if (nm) n = nm[1];\n      }\n      if (seen[u]) continue;\n      seen[u] = 1;\n      var cv = '', cm = body.match(/data-original=\"([^\"]+)\"/);\n      if (cm) cv = cm[1];\n      var nt = '', ntm = body.match(/module-item-note\">([^<]*)</);\n      if (ntm) nt = self.txt(ntm[1]);\n      out.push({ name: self.txt(n), bookUrl: abs(u), coverUrl: cv, kind: '', intro: '', author: '', lastChapter: nt });\n    }\n    var parts = h.split('class=\"module-card-item module-item\"');\n    for (i = 1; i < parts.length; i++) {\n      var b = parts[i].substring(0, 5000);\n      var um = b.match(/<a href=\"(\\/detail\\/[^\"]+)\"/);\n      if (!um) continue;\n      var cu = um[1];\n      if (seen[cu]) continue;\n      seen[cu] = 1;\n      var cn = '', sn = b.match(/<strong>([\\s\\S]*?)<\\/strong>/);\n      if (sn) cn = sn[1];\n      if (!cn) {\n        var at = b.match(/alt=\"([^\"]*)\"/);\n        if (at) cn = at[1];\n      }\n      var ccv = '', ccm = b.match(/data-original=\"([^\"]+)\"/);\n      if (ccm) ccv = ccm[1];\n      var ck = '', ckm = b.match(/module-card-item-class\">([^<]*)</);\n      if (ckm) ck = self.txt(ckm[1]);\n      var cnt = '', cnm = b.match(/module-item-note\">([^<]*)</);\n      if (cnm) cnt = self.txt(cnm[1]);\n      out.push({ name: self.txt(cn), bookUrl: abs(cu), coverUrl: ccv, kind: ck, intro: '', author: '', lastChapter: cnt });\n    }\n    return out;\n  },\n\n  play: function (pageUrl, pageHtml) {\n    var B = this.B;\n    var ph = String(pageHtml || '');\n    var i = ph.indexOf('player_aaaa');\n    if (i < 0) {\n      ph = this.get(pageUrl);\n      i = ph.indexOf('player_aaaa');\n    }\n    if (i < 0) return '';\n    var objStr = this.obj(ph, ph.indexOf('{', i));\n    if (!objStr) return '';\n    var pj = null;\n    try { pj = JSON.parse(objStr); } catch (e) { return ''; }\n    if (!pj || !pj.url) return '';\n    var r = '';\n    try { r = String(java.post(B + '/kkyplayer/api.php', 'vid=' + encodeURIComponent(pj.url))); } catch (e2) { r = ''; }\n    if (!r) return '';\n    var j = null;\n    try { j = JSON.parse(r); } catch (e3) { return ''; }\n    if (!j || !j.data || !j.data.url) return '';\n    return this.dec(String(j.data.url));\n  },\n\n  bookInfo: function (h) {\n    h = String(h || '');\n    var o = { name: '', author: '', kind: '', intro: '', coverUrl: '', lastChapter: '' }, m;\n    m = h.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);\n    if (m) o.name = this.txt(m[1]);\n    m = h.match(/module-info-poster[\\s\\S]{0,500}?data-original=\"([^\"]+)\"/i);\n    if (m) o.coverUrl = m[1];\n    var ks = [], kr = /module-info-tag-link[^>]*>\\s*<a[^>]*>([^<]*)<\\/a>/g, km;\n    while ((km = kr.exec(h)) !== null) {\n      var s = this.txt(km[1]);\n      if (s) ks.push(s);\n    }\n    o.kind = ks.join(' / ');\n    m = h.match(/module-info-introduction-content[^>]*>([\\s\\S]*?)<\\/div>/i);\n    if (m) o.intro = this.txt(m[1]);\n    var ps = [], pr = /module-info-item-title\">([^<]*)<\\/span>\\s*<div class=\"module-info-item-content\">([\\s\\S]*?)<\\/div>/g, pm;\n    while ((pm = pr.exec(h)) !== null) {\n      var t = this.txt(pm[1]).replace(/[：:]\\s*$/, '');\n      var v = this.txt(pm[2]);\n      if (t && v) ps.push(t + '：' + v);\n    }\n    o.author = ps.join('　');\n    m = h.match(/module-item-note\">([^<]*)</i);\n    if (m) o.lastChapter = this.txt(m[1]);\n    return JSON.stringify(o);\n  },\n\n  tocList: function (h) {\n    h = String(h || '');\n    var names = [], nr = /class=\"module-tab-item tab-item\"[^>]*data-dropdown-value=\"([^\"]*)\"/g, nm;\n    while ((nm = nr.exec(h)) !== null) names.push(nm[1]);\n    var parts = h.split('class=\"module-play-list\"');\n    var out = [], seen = {}, i;\n    for (i = 1; i < parts.length; i++) {\n      var blk = parts[i];\n      var line = names[i - 1] ? names[i - 1] : ('线路' + i);\n      var ar = /<a[^>]+href=\"(\\/play\\/[^\"]+\\.html)\"[^>]*>([\\s\\S]*?)<\\/a>/g, am;\n      while ((am = ar.exec(blk)) !== null) {\n        var u = am[1], n = this.txt(am[2]) || '正片';\n        if (seen[u]) continue;\n        seen[u] = 1;\n        out.push(JSON.stringify({ name: line + '·' + n, url: this.B + u }));\n      }\n    }\n    return out;\n  },\n\n  txt: function (s) {    return String(s || '')\n      .replace(/<script[\\s\\S]*?<\\/script>/gi, '')\n      .replace(/<style[\\s\\S]*?<\\/style>/gi, '')\n      .replace(/<br\\s*\\/?>/gi, '\\n')\n      .replace(/<[^>]+>/g, '')\n      .replace(/&nbsp;/g, ' ')\n      .replace(/&amp;/g, '&')\n      .replace(/&quot;/g, '\"')\n      .replace(/&#39;/g, \"'\")\n      .replace(/&lt;/g, '<')\n      .replace(/&gt;/g, '>')\n      .replace(/[ \\t]+/g, ' ')\n      .replace(/\\n{2,}/g, '\\n')\n      .trim();\n  }\n};\n",
+    "lastUpdateTime": 0,
+    "loginCheckJs": "",
+    "loginUi": "",
+    "loginUrl": "",
+    "mainJs": "",
+    "respondTime": 180000,
+    "ruleBookInfo": "{\"name\":\"@js:(function(){var h=KKY.get(String(baseUrl||''));try{java.put('kky_html',h);}catch(e){}var m=h.match(/<h1[^>]*>([\\\\s\\\\S]*?)<\\\\/h1>/i);return m?KKY.txt(m[1]):'';})()\",\"author\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h||h.indexOf('module-info-item')<0){h=KKY.get(String(baseUrl||''));try{java.put('kky_html',h);}catch(e){}}var o=JSON.parse(KKY.bookInfo(h));return o.author;})()\",\"kind\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).kind;})()\",\"intro\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).intro;})()\",\"coverUrl\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).coverUrl;})()\",\"lastChapter\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).lastChapter;})()\",\"tocUrl\":\"\"}",
+    "ruleContent": "{\"content\":\"@js:(function(){var u=KKY.play(String(baseUrl||''),String(result||''));if(u&&u.length>20){return u+'#看看鸭在线播放：本集为 mp4 直链，打开章节页即由阅读 App 内置播放器自动在线播放；若卡顿或黑屏，请返回目录切换其它线路的同一集再试。';}return '本集暂未取到播放地址（解析失败或该线路已失效）。请返回目录切换其它线路的同一集重试。#看看鸭：播放地址解析失败。';})()\",\"nextContentUrl\":\"\"}",
+    "ruleExplore": "{\"bookList\":\".module-item\",\"name\":\"div.module-poster-item-title@text||div.module-card-item-title a@text\",\"author\":\"div.module-info-item-content@text\",\"kind\":\"div.module-card-item-class@text\",\"intro\":\"\",\"lastChapter\":\"div.module-item-note@text\",\"coverUrl\":\"img@data-original\",\"bookUrl\":\"a@href||@href\"}",
+    "ruleReview": "",
+    "ruleSearch": "{\"bookList\":\"div.module-card-item\",\"name\":\"div.module-card-item-title a@text\",\"author\":\"div.module-item-note@text\",\"kind\":\"div.module-card-item-class@text\",\"intro\":\"div.module-info-item-content@text\",\"lastChapter\":\"div.module-item-note@text\",\"coverUrl\":\"img@data-original\",\"bookUrl\":\"a.module-card-item-poster@href\"}",
+    "ruleToc": "{\"chapterList\":\"@js:(function(){var h=String(result||'');if(h.indexOf('module-play-list')<0){h=KKY.get(String(baseUrl||''));}return KKY.tocList(h);})()\",\"chapterName\":\"$.name\",\"chapterUrl\":\"$.url\",\"nextTocUrl\":\"\"}",
+    "searchUrl": "@js:(function(){\nvar B='https://www.kankanya.me';\ntry{ KKY.verify(); }catch(e){}\nreturn B+'/search/-------------.html?wd='+encodeURIComponent(key);\n})()",
+    "variableComment": "",
+    "weight": "0"
+  },
+  "STV文本": {
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "author": "//meta[@property=\"og:novel:author\"]/@content||@js:\nif (typeof result !== 'string') return '';\nvar t = result.trim();\nif (!t) { var q = params.queryInfo; t = (q && q.author) ? String(q.author).trim() : ''; }\nreturn t;",
+      "bookId": "//link[@rel=\"canonical\"]/@href||@js:\nif (typeof result !== 'string') return '';\nvar m = result.match(/\\/truyen\\/([a-zA-Z0-9_]+)\\/1\\/(\\d+)\\//);\nreturn m ? m[2] : '';",
+      "cat": "//meta[@property=\"og:novel:category\"]/@content||@js:\nif (typeof result !== 'string') return '';\nreturn result.replace(/\\s+/g, ' ').trim();",
+      "cover": "//meta[@property=\"og:image\"]/@content||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+      "desc": "//meta[@property=\"og:description\"]/@content||@js:\nvar t = (typeof result === 'string') ? result : '';\nif (t.length > 2000 && t.indexOf('chapterlist') >= 0) t = '';\nt = t.replace(/<br\\s*\\/?>/gi, '\\n').replace(/<[^>]+>/g, '');\nt = t.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\");\nt = t.replace(/[ \\t]+/g, ' ').replace(/ ?\\n ?/g, '\\n').replace(/\\n{3,}/g, '\\n\\n').trim();\nif (!t) { var q = params.queryInfo || {}; t = String(q.desc || '').trim(); }\nreturn t;",
+      "detailUrl": "//link[@rel=\"canonical\"]/@href||@js:\nif (typeof result !== 'string') return '';\nvar m = result.match(/\\/truyen\\/([a-zA-Z0-9_]+)\\/1\\/(\\d+)\\//);\nreturn m ? (m[1] + ':' + m[2]) : '';",
+      "host": "https://sangtacviet.com",
+      "httpHeaders": {
+        "Accept-Language": "zh-Hans-CN;q=1",
+        "Referer": "https://sangtacviet.com/app.v2.php",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+        "x-requested-with": "com.sangtacviet.mobilereader",
+        "x-stv-transport": "app"
+      },
+      "parserID": "DOM",
+      "requestInfo": "@js:\nvar q = (params && params.queryInfo) || {};\nvar raw = String(q.detailUrl || q.bookId || q.url || result || \"\").trim();\nvar h = \"\";\nvar id = \"\";\nvar cm = raw.match(/^([a-zA-Z0-9_]+):(\\d+)$/);\nif (cm) { h = cm[1]; id = cm[2]; }\nif (!id) {\n  var t = raw;\n  if (t.indexOf(\"/\") >= 0 || t.indexOf(\"http\") === 0) {\n    var bm = t.match(/bookid=(\\d+)/);\n    var hm = t.match(/[?&]h=([a-zA-Z0-9_]+)/);\n    var tm = t.match(/\\/truyen\\/([a-zA-Z0-9_]+)\\/1\\/(\\d+)\\//);\n    if (tm) { h = tm[1]; id = tm[2]; }\n    else { if (bm) id = bm[1]; if (hm) h = hm[1]; if (!id && /^\\d+$/.test(t)) id = t; }\n  } else { id = t; }\n}\nif (!h) h = String(q.host || q.cat || \"\");\nif (!h) {\n  var ru = String((params && params.responseUrl) || \"\");\n  var hm2 = ru.match(/[?&]h=([a-zA-Z0-9_]+)/);\n  if (hm2) h = hm2[1];\n}\nif (!h) h = \"jjwxc\";\nreturn \"https://sangtacviet.com/truyen/\" + h + \"/1/\" + id + \"/\";",
+      "responseFormatType": "html",
+      "status": "//meta[@property=\"og:novel:status\"]/@content||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var st = (typeof result === 'string') ? result : '';\nvar q = params.queryInfo || {};\nvar raw = String(q.detailUrl || q.bookId || q.url || '');\nvar m = raw.match(/^([a-zA-Z0-9_]+):(\\d+)$/);\nvar nm = m ? siteName(m[1]) : '';\nvar sp = stepName(st);\nif (!nm) return sp;\nreturn sp ? (nm + '·' + sp) : nm;",
+      "title": "//span[@id=\"oriname\"]/text()||@js:\nif (typeof result !== 'string') return '';\nvar t = result.trim();\nif (!t) { var q = params.queryInfo; t = (q && (q.bookName || q.name)) ? String(q.bookName || q.name).trim() : ''; }\nreturn t;",
+      "url": "//link[@rel=\"canonical\"]/@href||@js:\nif (typeof result !== 'string') return '';\nvar m = result.match(/\\/truyen\\/([a-zA-Z0-9_]+)\\/1\\/(\\d+)\\//);\nreturn m ? ('https://sangtacviet.com/index.php?ngmar=chapterlist&h=' + m[1] + '&bookid=' + m[2] + '&sajax=getchapterlist&force=true') : '';",
+      "validConfig": "",
+      "wordCount": "//title/text()||@js:\nif (typeof result !== 'string') return '';\nvar m = result.match(/(\\d[\\d,\\.]*)\\s*(?:chương|Chương|章|话|話)/);\nreturn m ? m[1].replace(/[,\\.]/g, '') : '';"
+    },
+    "bookWorld": {
+      "历史": {
+        "_sIndex": 6,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'ls';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "同人": {
+        "_sIndex": 7,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'dn';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "异能": {
+        "_sIndex": 8,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'dna';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "晋江": {
+        "_sIndex": 12,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\ntag\n全部::\n原创::原创\n纯爱::纯爱\n星际::星际\n美食::美食\n经营::经营\n位面::位面\n卡牌::卡牌\n民国::民国\n娱乐圈::娱乐圈\n无限流::无限流\n年代文::年代文\n历史衍生::历史衍生\n原创言情::原创言情\n原创纯爱::原创纯爱\n原创无cp::原创无cp\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || 'jjwxc';\nvar cat = f.category || '';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + encodeURIComponent(tag) + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "来源榜": {
+        "_sIndex": 11,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nhost\n69书吧::69shu\n顶点小说::ddxs\n飘天文学::ptwxz\n全本小说网::quanben5\n笔下文学::bxwxorg\n新笔趣阁::xbiquge\n同人小说网::trxs\n飞卢小说::faloo\n番茄小说::fanqie\n起点中文网::qidian\n晋江文学城::jjwxc\n刺猬猫::ciweimao\nSF轻小说::sfacg\n纵横中文网::zongheng\n七猫小说::qimao\n塔读文学::tadu\n酷匠网::kujiang\n轻之文库::wenku8\nUU看书::uukanshu\n悠悠看书::youyoukanshu\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || '';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "灵异": {
+        "_sIndex": 9,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'ld';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "玄幻": {
+        "_sIndex": 1,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'hh';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "科幻": {
+        "_sIndex": 5,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'kh';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "网游": {
+        "_sIndex": 4,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'vd';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "言情": {
+        "_sIndex": 3,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'nt';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "轻小说": {
+        "_sIndex": 10,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'ln';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      },
+      "都市": {
+        "_sIndex": 2,
+        "actionID": "bookWorld",
+        "author": "author",
+        "bookId": "id",
+        "bookName": "name",
+        "cat": "category",
+        "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+        "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+        "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+        "host": "https://sangtacviet.com",
+        "httpHeaders": {
+          "Accept-Language": "zh-Hans-CN;q=1",
+          "Referer": "https://sangtacviet.com/app.v2.php",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+          "x-requested-with": "com.sangtacviet.mobilereader",
+          "x-stv-transport": "app"
+        },
+        "list": "$.list",
+        "moreKeys": {
+          "maxPage": 5,
+          "pageSize": 48,
+          "requestFilters": "sort\n更新::update\n喜欢::like\n关注::following\n书架::bookmarked\n提名::auto\n总浏览::view\n周阅读::viewweek\n日阅读::viewday\n新品上架::new\nstep\n全部::\n连载::1\n完结::3\n暂停::2\nminc\n不限::0\n50章+::50\n200章+::200\n500章+::500\n"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar f = (params && params.filters) || {};\nvar sort = f.sort || 'update';\nvar step = f.step || '';\nvar minc = f.minc || '0';\nvar host = f.host || '';\nvar cat = f.category || 'dt';\nvar tag = f.tag || '';\nvar url = 'https://sangtacviet.com/io/searchtp/searchBooks?find=&host=' + host + '&minc=' + minc + '&category=' + cat + '&find=&sort=' + sort + '&tag=' + '&step=' + step + '&p=' + (page - 1);\nreturn url;",
+        "responseFormatType": "json",
+        "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+        "validConfig": "",
+        "wordCount": "chaptercount"
+      }
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "content": "//text()",
+      "host": "https://sangtacviet.com",
+      "httpHeaders": {
+        "Accept-Language": "zh-Hans-CN;q=1",
+        "Referer": "https://sangtacviet.com/app.v2.php",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+        "x-requested-with": "com.sangtacviet.mobilereader",
+        "x-stv-transport": "app"
+      },
+      "parserID": "DOM",
+      "requestInfo": "@js:\nvar host = 'https://sangtacviet.com';\nvar u = '';\nif (params && params.queryInfo) u = params.queryInfo.url || params.queryInfo.detailUrl || '';\nif (!u && typeof result === 'string') u = result;\nif (!u && result && result.url) u = result.url;\nif (!u && result && result.detailUrl) u = result.detailUrl;\nif (!u && params && params.responseUrl) u = params.responseUrl;\nu = String(u).trim().split(/\\s+/)[0] || '';\nif (u && u.indexOf('http') !== 0) u = host + u;\nif (u.indexOf('/index.php?sajax=readchapter') >= 0) {\n    var bm = u.match(/bookid=(\\d+)/);\n    var cm = u.match(/[?&]c=(\\d+)/);\n    var hm = u.match(/[?&]h=([a-zA-Z0-9_]+)/);\n    if (bm) u = host + '/truyen/' + (hm ? hm[1] : 'jjwxc') + '/1/' + bm[1] + '/' + (cm ? cm[1] : '1') + '/';\n}\nreturn {'url': u, 'httpHeaders': {'User-Agent': 'Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36', 'x-requested-with': 'com.sangtacviet.mobilereader', 'x-stv-transport': 'app', 'Referer': host + '/app.v2.php'}, 'webView': true, 'cacheTime': 600, 'tryCount': 2, 'webViewJsDelay': 3, 'webViewJs': \"(function(){function g(f){try{var v=f();return (v===undefined||v===null)?'null':String(v);}catch(e){return 'ERR:'+e;}}function diag(tag){var o=[];o.push('STV_WEBVIEW_PROBE '+tag+' '+g(function(){return new Date().toISOString();}));o.push('url='+g(function(){return location.href;}));o.push('ready='+g(function(){return document.readyState;}));o.push('htmlLen='+g(function(){return document.documentElement.outerHTML.length;}));o.push('title='+g(function(){return document.title;}));o.push('state='+g(function(){var m=document.documentElement.innerHTML.match(/var state = \\\"([^\\\"]*)\\\"/);return m?m[1]:'none';}));o.push('hiddenid='+g(function(){var e=document.getElementById('hiddenid');return e?e.textContent:'none';}));o.push('cookies='+g(function(){var c=document.cookie;if(!c)return 'EMPTY';return c.split(';').map(function(p){var q=p.trim().split('=');return q[0]+'['+q.slice(1).join('=').length+']';}).join(',');}));o.push('ua='+g(function(){return navigator.userAgent;}));o.push('referrer='+g(function(){return document.referrer||'none';}));o.push('android='+g(function(){return typeof window.Android;})+' webkit='+g(function(){return typeof window.webkit;})+' java='+g(function(){return typeof window.java;}));o.push('xhrSend='+g(function(){var s=String(XMLHttpRequest.prototype.send);return s.length+(s.indexOf('void')>=0?':HOOKED':':native');}));o.push('main='+g(function(){var e=document.getElementById('content-container')||document.getElementById('maincontent');if(!e)return 'none';var t=(e.textContent||'').replace(/\\\\s+/g,' ').trim();return t.length+':'+t.slice(0,80);}));o.push('login='+(typeof loginState==='undefined'?'?':loginState));o.push('iframeXhr='+g(function(){var f=document.createElement('iframe');f.style.display='none';document.body.appendChild(f);var k=typeof f.contentWindow.XMLHttpRequest;document.body.removeChild(f);return k;}));return o.join('\\\\n');}function postClean(t){t=String(t||'');t=t.replace(/B\\u1ea1n \\u0111ang xem v\\u0103n b\\u1ea3n g\\u1ed1c ch\\u01b0a d\\u1ecbch[^\\\\n]*/g,'');t=t.replace(/\\\\(\\u672c\\u7ae0\\u5b8c\\\\)/g,'').replace(/\\uff08\\u672c\\u7ae0\\u5b8c\\uff09/g,'');t=t.replace(/\\\\([a-zA-Z]{4}\\\\)/g,'');t=t.replace(/Ng\\u01b0\\u1eddi mua[^\\\\n]*/g,'');t=t.replace(/\\u0110\\u00e2y l\\u00e0 ch\\u01b0\\u01a1ng vip qidian n\\u00ean web kh\\u00f4ng th\\u1ec3 t\\u1ea3i ch\\u01b0\\u01a1ng\\\\./g,'\\u8fd9\\u662f\\u8d77\\u70b9\\u7684VIP\\u7ae0\\u8282\\uff0c\\u6240\\u4ee5\\u7f51\\u7edc\\u65e0\\u6cd5\\u4e0b\\u8f7d\\u3002');t=t.replace(/Kh\\u1edfi \\u0111\\u1ed9ng l\\u1ea1i \\u1ee9ng d\\u1ee5ng \\u0111\\u1ec3 t\\u1ef1 c\\u1eadp nh\\u1eadt\\\\./g,'\\u91cd\\u65b0\\u542f\\u52a8\\u5e94\\u7528\\u7a0b\\u5e8f\\u8fdb\\u884c\\u81ea\\u6211\\u66f4\\u65b0\\u3002');t=t.replace(/\\\\n{3,}/g,'\\\\n\\\\n');t=t.replace(/^[\\\\s\\\\n]+/,'');t=t.replace(/[\\\\s\\\\n]+$/,'');return t;}function cleanZh(h){var t=String(h||'');t=t.replace(/\\\\{!--[\\\\s\\\\S]*?--\\\\}/g,'');t=t.replace(/<script[\\\\s\\\\S]*?<\\\\/script>/gi,'').replace(/<style[\\\\s\\\\S]*?<\\\\/style>/gi,'');t=t.replace(/<\\\\/p>\\\\s*<p[^>]*>/ig,'\\\\n').replace(/<br\\\\s*\\\\/?\\\\s*>/ig,'\\\\n');t=t.replace(/<[^>]*>/g,'');t=t.replace(/&emsp;|&ensp;|&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\\\"').replace(/&#39;/g,\\\"'\\\");t=t.replace(/@B\\u1ea1n \\u0111ang \\u0111\\u1ecdc b\\u1ea3n l\\u01b0u trong h\\u1ec7 th\\u1ed1ng/g,'').replace(/B\\u1ea1n \\u0111ang xem v\\u0103n b\\u1ea3n g\\u1ed1c ch\\u01b0a d\\u1ecbch[^\\\\n]*/g,'');t=t.replace(/\\\\r\\\\n/g,'\\\\n').replace(/\\\\r/g,'\\\\n');var ls=t.split('\\\\n'),o=[];for(var i=0;i<ls.length;i++){var l=ls[i].replace(/^[ \\\\t\\\\u3000\\\\u00a0]+/,'').replace(/[ \\\\t\\\\u3000\\\\u00a0]+$/,'');if(!l){if(o.length&&o[o.length-1]!=='')o.push('');}else{o.push(l);}}while(o.length&&o[o.length-1]==='')o.pop();return o.join('\\\\n\\\\n');}function cnRatio(s){s=String(s||'');var n=0,tot=0;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(c===32||c===10||c===9)continue;tot++;if(c>=0x4e00&&c<=0x9fff)n++;}return tot?n/tot:0;}var __H={ptwxz:'\\u98d8\\u5929\\u6587\\u5b66',jjwxc:'\\u664b\\u6c5f\\u6587\\u5b66\\u57ce',qidian:'\\u8d77\\u70b9\\u4e2d\\u6587\\u7f51',fanqie:'\\u756a\\u8304\\u5c0f\\u8bf4',faloo:'\\u98de\\u5362\\u5c0f\\u8bf4',ciweimao:'\\u523a\\u732c\\u732b',sfacg:'SF\\u8f7b\\u5c0f\\u8bf4',zongheng:'\\u7eb5\\u6a2a\\u4e2d\\u6587\\u7f51',qimao:'\\u4e03\\u732b\\u5c0f\\u8bf4',tadu:'\\u5854\\u8bfb\\u6587\\u5b66',kujiang:'\\u9177\\u5320\\u7f51','69shu':'69\\u4e66\\u5427','69shuorg':'69\\u4e66\\u5427(org)',ddxs:'\\u9876\\u70b9\\u5c0f\\u8bf4',bxwxorg:'\\u7b14\\u4e0b\\u6587\\u5b66',quanben5:'\\u5168\\u672c\\u5c0f\\u8bf4\\u7f51',trxs:'\\u540c\\u4eba\\u5c0f\\u8bf4\\u7f51',wenku8:'\\u8f7b\\u4e4b\\u6587\\u5e93',linovel:'\\u8f7b\\u6587\\u8f7b\\u5c0f\\u8bf4',uukanshu:'UU\\u770b\\u4e66',xbiquge:'\\u65b0\\u7b14\\u8da3\\u9601',biquge:'\\u7b14\\u8da3\\u9601',youyoukanshu:'\\u60a0\\u60a0\\u770b\\u4e66',shumilou:'\\u4e66\\u8ff7\\u697c',shumiloutw:'\\u4e66\\u8ff7\\u697c(tw)',biqugeinfo:'\\u7b14\\u8da3\\u9601info',biqugexs:'\\u7b14\\u8da3\\u9601xs',biqugese:'\\u7b14\\u8da3\\u9601se',biqugebz:'\\u7b14\\u8da3\\u9601bz',biquge5200:'\\u7b14\\u8da3\\u96015200',biqugecom:'\\u7b14\\u8da3\\u9601com',biqubu:'\\u7b14\\u8da3\\u90e8',biqubao:'\\u7b14\\u8da3\\u5b9d',biqugele:'\\u7b14\\u8da3\\u9601',xsbiquge:'\\u65b0\\u7b14\\u8da3\\u9601xs',sangtac:'STV\\u8d8a\\u5357\\u539f\\u521b',dich:'STV\\u8d8a\\u8bd1'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('\\u6f2b\\u753b\\u00b7'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '\\u8fde\\u8f7d';if(s=='2')return '\\u6682\\u505c';if(s=='3')return '\\u5b8c\\u7ed3';if(s.indexOf('C\\u00f2n ti\\u1ebfp')>=0)return '\\u8fde\\u8f7d';if(s.indexOf('T\\u1ea1m ng\\u01b0ng')>=0)return '\\u6682\\u505c';if(s.indexOf('Ho\\u00e0n th\\u00e0nh')>=0)return '\\u5b8c\\u7ed3';return s;}function main(){var loginState='skip';if(document.cookie.indexOf('access=')<0){loginState='try';try{var lf=document.createElement('iframe');lf.style.display='none';document.body.appendChild(lf);var lx=lf.contentWindow.XMLHttpRequest();lx.open('POST','/index.php',false);lx.setRequestHeader('Content-type','application/x-www-form-urlencoded');lx.setRequestHeader('X-Requested-With','com.sangtacviet.mobilereader');lx.send('ajax=login&ngmar=lgin&username=stvgood&psw=Stv1314520');var lr=String(lx.responseText||'');document.body.removeChild(lf);loginState=(lr.indexOf('success')>=0)?'ok':('fail:'+lr.slice(0,20));}catch(e){loginState='err:'+e;}}function vpExtract(html){ var t = String(html || ''); t = t.replace(/<\\\\/p>\\\\s*<p[^>]*>/ig, '\\\\n').replace(/<\\\\/div>\\\\s*<div[^>]*>/ig, '\\\\n'); t = t.replace(/<br\\\\s*\\\\/?\\\\s*>/ig, '\\\\n').replace(/\\\\s*<p[^>]*>/ig, '\\\\n').replace(/\\\\s*<div[^>]*>/ig, '\\\\n'); t = t.replace(/\\\\r\\\\n/g, '\\\\n').replace(/\\\\r/g, '\\\\n'); t = t.replace(/<i\\\\b[^>]*\\\\bt\\\\s*=\\\\s*['\\\\u0022]([^'\\\\u0022]*)['\\\\u0022][^>]*>[\\\\s\\\\S]*?<\\\\/i>/ig, '$1'); t = t.replace(/<[^>]*>/g, ''); t = t.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\\\"').replace(/&#39;/g, \\\"'\\\"); var out = '', prevCjk = false; for (var i = 0; i < t.length; i++) { var ch = t.charAt(i); var isSp = (ch === ' ' || ch === '\\\\t'); if (isSp && prevCjk) { continue; } out += ch; prevCjk = /[\\\\u4e00-\\\\u9fff]/.test(ch); } t = out.replace(/\\\\.{3}/g, '\\u2026').replace(/\\\\./g, '\\u3002').replace(/,/g, '\\uff0c').replace(/\\\\?/g, '\\uff1f').replace(/!/g, '\\uff01').replace(/:/g, '\\uff1a').replace(/;/g, '\\uff1b'); t = t.replace(/@B\\u1ea1n \\u0111ang \\u0111\\u1ecdc b\\u1ea3n l\\u01b0u trong h\\u1ec7 th\\u1ed1ng/g, '').replace(/ /g, ''); var ls = t.split('\\\\n'), pr = []; for (var q = 0; q < ls.length; q++) { var l = ls[q].trim(); if (!l) { if (pr.length && pr[pr.length - 1] !== '') pr.push(''); } else { pr.push(l); } } while (pr.length && pr[pr.length - 1] === '') pr.pop(); return pr.join('\\\\n\\\\n'); } var m=document.documentElement.innerHTML.match(/var state = \\\"([^\\\"]*)\\\"/);var st = m ? m[1] : \\\"0\\\";var um=location.pathname.match(/\\\\/(\\\\d+)\\\\/$/); var cid=um?um[1]:\\\"1\\\";var bm=document.documentElement.innerHTML.match(/hiddenid[^>]*>(\\\\d+);/); var bid=bm?bm[1]:\\\"0\\\";var hm=location.pathname.match(/\\\\/truyen\\\\/([a-zA-Z0-9_]+)\\\\/1\\\\/(\\\\d+)\\\\//);var hh=hm?hm[1]:\\\"jjwxc\\\";var url='/index.php?bookid='+bid+'&h='+hh+'&c='+cid+'&ngmar=readc&sajax=readchapter&sty=1&exts=';function sx(body,xrw){var f=document.createElement('iframe');f.style.display='none';document.body.appendChild(f);var x=new f.contentWindow.XMLHttpRequest();x.open('POST',url,false);x.setRequestHeader('Content-type','application/x-www-form-urlencoded');if(xrw)x.setRequestHeader('X-Requested-With','XmlHttpRequest');x.send(body);var r=x.responseText;document.body.removeChild(f);return r;}function raw(body,useIframe,xrw){var x;if(useIframe){var f=document.createElement('iframe');f.style.display='none';document.body.appendChild(f);x=new f.contentWindow.XMLHttpRequest();}else{x=new XMLHttpRequest();}x.open('POST',url,false);x.setRequestHeader('Content-type','application/x-www-form-urlencoded');if(xrw)x.setRequestHeader('X-Requested-With','XmlHttpRequest');x.send(body);var r=x.responseText;if(useIframe){document.body.removeChild(f);}return r;}function gx(u){var f=document.createElement('iframe');f.style.display='none';document.body.appendChild(f);var x=new f.contentWindow.XMLHttpRequest();x.open('GET',u,false);x.send(null);var r=x.responseText;document.body.removeChild(f);return r;}if(document.cookie.indexOf('_ac=')<0){try{gx(location.href);}catch(e){}}function setMode(m){try{document.cookie='transmode='+m+'; path=/';}catch(e){}}var lastRaw='',actResp='';function readOnce(useIframe){var r='';try{r=raw(st,useIframe,false);}catch(e){}r=String(r||'').replace(/^\\\\uFEFF/,'');if(r.charAt(0)!=='{'&&r.indexOf('{')>=0){r=r.slice(r.indexOf('{'));}lastRaw=String(r).slice(0,160);try{return JSON.parse(r);}catch(e){return null;}}function fetchMode(m){setMode(m);var j=readOnce(true),j2=null;if(!j||j.code!='0'){j2=readOnce(false);}if(!j){j=j2;}else if(j.code!='0'&&j2&&(j2.code=='0'||j2.origin)){j=j2;}return j;}function vpCoverage(d){var tags=String(d||'').match(/<i\\\\b[^>]*>[\\\\s\\\\S]*?<\\\\/i>/g)||[];var good=0;for(var i=0;i<tags.length;i++){if(/t='[^']*[\\u4e00-\\u9fff]/.test(tags[i]))good++;}var out=String(d||'').replace(/<i\\\\b[^>]*>[\\\\s\\\\S]*?<\\\\/i>/g,' ').replace(/<[^>]*>/g,' ');var ws=out.split(/[^A-Za-z\\u00c0-\\u1ef9]+/),n=0;for(var k=0;k<ws.length;k++){if(ws[k].length>1)n++;}var t=tags.length+n;return t?good/t:0;}function gxJson(u){var f=document.createElement('iframe');f.style.display='none';document.body.appendChild(f);var x=new f.contentWindow.XMLHttpRequest();x.open('GET',u,false);x.setRequestHeader('X-Requested-With','com.sangtacviet.mobilereader');x.setRequestHeader('x-stv-transport','app');x.send(null);var r=x.responseText;document.body.removeChild(f);return r;}function bookInfo(bid,host){try{var u='/mobile/bookinfo.php?hid='+encodeURIComponent(bid)+'&host='+encodeURIComponent(host);var r=String(gxJson(u)||'').replace(/^\\\\uFEFF/,'');var j=JSON.parse(r);var b=j.book||{};return {name:String(b.name||'').trim(),count:parseInt(b.chaptercount||'0',10)||0};}catch(e){return {name:'',count:0};}}function norm(x){return String(x||'').toLowerCase().replace(/\\\\s+/g,'').trim();}function otherSources(bn,cur,minCount){var out=[],seen={};var comics=['acqq','cocomanga','colamanga','kanman','kankeo'];try{var q='/io/searchtp/searchBooks?findinname='+encodeURIComponent(bn)+'&minc=0&category=&find=&sort=update&host=&tag=&step=&p=0';var r=String(gxJson(q)||'').replace(/^\\ufeff/,'');var j=JSON.parse(r);var lst=j.list||[];for(var i=0;i<lst.length&&out.length<4;i++){var it=lst[i];var nm=String(it.name||'').trim(),tn=String(it.tname||'').trim(),hn=String(it.hname||'').trim();var nb=norm(bn),a=norm(nm),b=norm(tn),c2=norm(hn);var hit=!!nb&&(a===nb||b===nb||c2===nb||a.indexOf(nb)>=0||b.indexOf(nb)>=0||nb.indexOf(a)>=0);var h=String(it.host||'');var cc=parseInt(it.chaptercount||'0',10)||0;if(!hit||!h||h===cur||seen[h]||comics.indexOf(h)>=0||(minCount&&cc<minCount))continue;seen[h]=1;out.push(siteName(h));}}catch(e){}return out;}function warnLine(bn,cur,cov,noOrig,minCount){var c=otherSources(bn,cur,minCount);var s='\\u3010\\u672c\\u7ae0\\u4e3a\\u9010\\u8bcd\\u5bf9\\u7167';s+=(noOrig?'\\uff08\\u672c\\u7ad9\\u672a\\u63d0\\u4f9b\\u8be5\\u6765\\u6e90\\u7684\\u4e2d\\u6587\\u539f\\u6587\\uff09':'\\uff08\\u5b8c\\u6574\\u5ea6\\u7ea6'+Math.round((cov||0)*100)+'%\\uff09')+',\\u53ef\\u80fd\\u6709\\u7f3a\\u5b57\\u3011';if(c.length)s+=' \\u540c\\u4e66\\u5728 '+c.join('\\u3001')+' \\u7b49\\u6765\\u6e90\\u6709\\u5b8c\\u6574\\u539f\\u6587,\\u53ef\\u7528\\u9605\\u8bfb\\u5668\\u300c\\u6362\\u6e90\\u300d\\u5207\\u6362\\u3002';else s+=' \\u53ef\\u7528\\u9605\\u8bfb\\u5668\\u300c\\u6362\\u6e90\\u300d\\u8bd5\\u5176\\u5b83\\u6765\\u6e90\\u3002';return s+'\\\\n\\\\n';}function why(j){var e=String((j&&(j.err||j.info))||''),c=String(j?j.code:'');if(c=='12'||c=='13'){return '\\u3010\\u6b64\\u7ae0\\u9700\\u8981\\u767b\\u5f55\\uff08VIP \\u6216\\u767b\\u5f55\\u540e\\u624d\\u80fd\\u8bfb\\uff09\\u3011';}if(c=='21'){return '\\u3010\\u7ad9\\u70b9\\u8981\\u6c42\\u9a8c\\u8bc1\\u7801\\uff1a\\u8bf7\\u5728\\u4e66\\u6e90\\u767b\\u5f55\\u9875\\u6253\\u5f00\\u4e00\\u6b21\\u5b98\\u7f51\\u540e\\u91cd\\u8bd5\\u3011';}if(e.indexOf('Ngu\\u1ed3n \\u0111\\u00e3 ch\\u1ebft')>=0){return '\\u3010\\u8be5\\u6765\\u6e90\\u5df2\\u5931\\u6548\\uff0c\\u8bf7\\u6362\\u5176\\u5b83\\u6765\\u6e90\\u3011';}if(e.indexOf('kh\\u00f4ng t\\u1ed3n t\\u1ea1i')>=0){return '\\u3010\\u672c\\u4e66\\u5728\\u8be5\\u6765\\u6e90\\u4e0d\\u5b58\\u5728\\uff0c\\u8bf7\\u6362\\u5176\\u5b83\\u6765\\u6e90\\u3011';}if(e.indexOf('T\\u1ea3i ch\\u01b0\\u01a1ng th\\u1ea5t b\\u1ea1i')>=0){return '\\u3010\\u8be5\\u7ae0\\u7ad9\\u70b9\\u6293\\u53d6\\u5931\\u8d25\\uff0c\\u53ef\\u7a0d\\u540e\\u91cd\\u8bd5\\u6216\\u6362\\u6765\\u6e90\\u3011';}if(e.indexOf('L\\u1ed7i k\\u1ebft n\\u1ed1i')>=0){return '\\u3010\\u6e90\\u7ad9\\u8fde\\u63a5\\u5931\\u8d25\\uff0c\\u8bf7\\u7a0d\\u540e\\u91cd\\u8bd5\\u6216\\u6362\\u6765\\u6e90\\u3011';}if(e.indexOf('JJMoney')>=0){return '\\u3010\\u8d26\\u53f7\\u4f59\\u989d\\u4e0d\\u8db3\\uff0c\\u65e0\\u6cd5\\u89e3\\u9501\\u672c\\u7ae0\\u3011';}if(e.indexOf('vip qidian')>=0){return '\\u3010\\u8d77\\u70b9 VIP \\u7ae0\\u7f51\\u9875\\u7aef\\u65e0\\u6cd5\\u52a0\\u8f7d\\u3011';}if(c=='5'){return '\\u3010\\u672a\\u6fc0\\u6d3b/\\u4f1a\\u8bdd\\u5f02\\u5e38\\uff0c\\u8bf7\\u91cd\\u8bd5\\u4e00\\u6b21\\u3011';}if(c&&c!='0'){return '\\u3010\\u8bfb\\u53d6\\u5931\\u8d25 code='+c+'\\u3011'+e;}return '\\u3010\\u8bfb\\u53d6\\u5931\\u8d25\\u3011'+e;}var mode='chinese',ra='';try{ra=raw(st,true,true);}catch(e){mode='iframe-err:'+e;}if(!ra||String(ra).length<8){try{ra=raw(st,false,true);mode+='+page';}catch(e){mode+='+page-err:'+e;}}var j=fetchMode('chinese');if(j&&(j.origin=='comic'||(j.target&&!j.data))){setMode('chinese');return '\\u3010\\u8fd9\\u662f\\u6f2b\\u753b\\u6765\\u6e90\\uff0c\\u672c\\u6587\\u5b57\\u4e66\\u6e90\\u4e0d\\u63d0\\u4f9b\\u6f2b\\u753b\\u5185\\u5bb9\\uff0c\\u8bf7\\u6362\\u5176\\u5b83\\u6765\\u6e90\\u3011\\\\n'+diag('v4.0 comic origin='+String(j.origin));}if(!j||j.code!='0'){try{gx(location.href);}catch(e){}var __t0=Date.now();while(Date.now()-__t0<900){}try{actResp=raw(st,true,true);}catch(e){try{actResp=raw(st,false,true);}catch(e2){}}j=fetchMode('chinese');}if(!j||j.code!='0'){setMode('chinese');return why(j)+'\\\\n'+diag('v4.0 '+((j&&j.code)||'noresp')+' mode='+mode+' raw='+lastRaw+' act='+String(actResp).slice(0,40));}var zh=postClean(cleanZh(j.data));var ratio=cnRatio(zh);if(ratio>=0.40){return zh;}var j2=fetchMode('vp');if(j2&&j2.code=='0'){var vp=postClean(vpExtract(j2.data));if(cnRatio(vp)>=0.40){var cov=vpCoverage(j2.data);var noOrig=(String(j.data||'').indexOf('kh\\u00f4ng h\\u1ed7 tr\\u1ee3 xem v\\u0103n b\\u1ea3n g\\u1ed1c')>=0);var bi=bookInfo(String(j.bookid||bid),String(j.bookhost||hh));var bn=bi.name||String(j.bookname||'').trim();var mc=bi.count?Math.floor(bi.count*0.5):0;if(noOrig||cov<0.85){return warnLine(bn,String(j.bookhost||''),cov,noOrig,mc)+vp;}return vp;}}setMode('chinese');return '\\u3010\\u8be5\\u6765\\u6e90\\u6ca1\\u6709\\u4e2d\\u6587\\u539f\\u6587\\uff08\\u7ad9\\u70b9\\u4ec5\\u6709\\u8d8a\\u5357\\u8bed\\u7ffb\\u8bd1\\uff09\\uff0c\\u8bf7\\u6362\\u5176\\u5b83\\u6765\\u6e90\\u3011\\\\n'+diag('v4.0 no-chinese ratio='+ratio.toFixed(2)+' mode='+mode+' len='+String(j.data||'').length);}try{return main();}catch(e){return 'STV_WEBVIEW_PROBE v4.0 exception='+e;}})()\"};",
+      "responseFormatType": "html",
+      "validConfig": ""
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "host": "https://sangtacviet.com",
+      "httpHeaders": {
+        "Accept-Language": "zh-Hans-CN;q=1",
+        "Referer": "https://sangtacviet.com/app.v2.php",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+        "x-requested-with": "com.sangtacviet.mobilereader",
+        "x-stv-transport": "app"
+      },
+      "JSParser": "function functionName(config, params, result) {\n    var data = {};\n    try { data = JSON.parse(String(result || '')); } catch (e) { return { list: [] }; }\n    var q = (params && params.queryInfo) || {};\n    var ru = String(q.responseUrl || params.responseUrl || '');\n    var draw = String(q.detailUrl || q.bookId || q.url || '');\n    var dcm = draw.match(/^([a-zA-Z0-9_]+):(\\d+)$/);\n    var dtm = draw.match(/\\/truyen\\/([a-zA-Z0-9_]+)\\/1\\/(\\d+)\\//);\n    var bm = ru.match(/bookid=(\\d+)/);\n    var hm = ru.match(/[?&]h=([a-zA-Z0-9_]+)/);\n    var bookid = bm ? bm[1] : (dcm ? dcm[2] : (dtm ? dtm[2] : (/^\\d+$/.test(draw) ? draw : '0')));\n    var bhost = hm ? hm[1] : (dcm ? dcm[1] : (dtm ? dtm[1] : String(q.host || q.cat || 'jjwxc')));\n    // 站点 unlocked：已解锁章 cid 映射\n    var unlocked = data.unlocked || {};\n    function isUnlocked(cid) {\n        try {\n            var v = unlocked[cid];\n            return v === true || String(v) === '1' || String(v) === 'true';\n        } catch (e) { return false; }\n    }\n    // 目录串格式：{列表类型}-/-{cid}-/-{标题}[-/-(vip|unvip)]-//-...\n    function parse(raw) {\n        var arr = [];\n        var re = /(\\d+)-\\/-(-?\\d+)-\\/-([\\s\\S]+?)(?=(?:-\\/-(?:vip|unvip))|-\\/\\/-|$)(?:-\\/-(vip|unvip))?/g;\n        var m;\n        while ((m = re.exec(String(raw || ''))) !== null) {\n            arr.push({ type: m[1], cid: m[2], title: m[3], flag: m[4] || '' });\n        }\n        return arr;\n    }\n    var cnArr = parse(data.oridata);\n    var viArr = parse(data.data);\n    // 以越南语目录（更全）为骨架合并中文标题；保持去重\n    var map = {}, order = [];\n    for (var i = 0; i < viArr.length; i++) {\n        var c = viArr[i].cid;\n        if (!map[c]) { map[c] = { vi: viArr[i], cn: null }; order.push(c); }\n    }\n    for (var j = 0; j < cnArr.length; j++) {\n        var d = cnArr[j].cid;\n        if (map[d]) { if (!map[d].cn) map[d].cn = cnArr[j]; }\n        else { map[d] = { vi: null, cn: cnArr[j] }; order.push(d); }\n    }\n    // 全数字 cid → 数值升序（修正整表倒序的来源，如 uukanshu）；否则保持站点顺序\n    var allNum = true;\n    for (var k = 0; k < order.length; k++) {\n        if (!/^-?\\d+$/.test(order[k])) { allNum = false; break; }\n    }\n    if (allNum) { order.sort(function (a, b) { return parseInt(a, 10) - parseInt(b, 10); }); }\n    var out = [];\n    for (var n = 0; n < order.length; n++) {\n        var cid = order[n];\n        if (!/^\\d+$/.test(String(cid)) || parseInt(cid, 10) <= 0) { continue; }   // 过滤哨兵/非法章节 id\n        var pair = map[cid], cn = pair.cn, vi = pair.vi;\n        var title = (cn && cn.title) ? cn.title : (vi ? vi.title : '');\n        var flag = (cn && cn.flag) ? cn.flag : (vi ? vi.flag : '');\n        var type = (vi && vi.type) ? vi.type : ((cn && cn.type) ? cn.type : '1');\n        var isExtra = /\\[\\d+\\]\\s*[^:：]*[:：]\\s*$/.test(title);\n        title = title.replace(/^\\[\\d+\\]\\s*/, '').replace(/[:：。]\\s*$/, '').replace(/\\s+/g, ' ').trim();\n        var lock = (flag === 'vip' && !isUnlocked(cid)) ? '🔒' : '';\n        out.push({\n            title: (isExtra ? '【番外】' : '') + lock + title,\n            url: 'https://sangtacviet.com/truyen/' + bhost + '/' + type + '/' + bookid + '/' + cid + '/'\n        });\n    }\n    return { list: out };\n}\n",
+      "moreKeys": {
+        "removeHtmlKeys": [
+          "title"
+        ]
+      },
+      "parserID": "DOM",
+      "requestInfo": "@js:\nvar q = (params && params.queryInfo) || {};\nvar raw = String(q.detailUrl || q.bookId || q.url || result || \"\").trim();\nvar h = \"\";\nvar id = \"\";\nvar cm = raw.match(/^([a-zA-Z0-9_]+):(\\d+)$/);\nif (cm) { h = cm[1]; id = cm[2]; }\nif (!id) {\n  var t = raw;\n  if (t.indexOf(\"/\") >= 0 || t.indexOf(\"http\") === 0) {\n    var bm = t.match(/bookid=(\\d+)/);\n    var hm = t.match(/[?&]h=([a-zA-Z0-9_]+)/);\n    var tm = t.match(/\\/truyen\\/([a-zA-Z0-9_]+)\\/1\\/(\\d+)\\//);\n    if (tm) { h = tm[1]; id = tm[2]; }\n    else { if (bm) id = bm[1]; if (hm) h = hm[1]; if (!id && /^\\d+$/.test(t)) id = t; }\n  } else { id = t; }\n}\nif (!h) h = String(q.host || q.cat || \"\");\nif (!h) {\n  var ru = String((params && params.responseUrl) || \"\");\n  var hm2 = ru.match(/[?&]h=([a-zA-Z0-9_]+)/);\n  if (hm2) h = hm2[1];\n}\nif (!h) h = \"jjwxc\";\nreturn \"https://sangtacviet.com/index.php?ngmar=chapterlist&h=\" + h + \"&bookid=\" + id + \"&sajax=getchapterlist&force=true\";",
+      "validConfig": ""
+    },
+    "desc": "STV(sangtacviet.com) 越南中文聚合站·文本书源：搜索 / 详情 / 目录 / 正文 / 发现（10 分类 × 9 排序入口矩阵 + 来源榜 + 晋江标签）。登录：书源详情点「登录」打开官网，在网页里登录你自己的账号即可（VIP 章需要；cookie 自动共享给请求）；未登录时正文步用内置公共号自动兜底（走官方 App 身份头，不弹验证码）。正文优先取站点中文原文（transmode=chinese），无中文时自动退回逐词对照并提示换来源；漫画来源、无中文来源、已失效来源都会给出中文提示。目录优先显示中文章节名（站点 oridata），VIP 章标 🔒。搜索列表与详情页的「站点」列显示中文站名与连载状态。",
+    "enable": 1,
+    "httpHeaders": {
+      "Accept-Language": "zh-Hans-CN;q=1",
+      "Referer": "https://sangtacviet.com/app.v2.php",
+      "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+      "x-requested-with": "com.sangtacviet.mobilereader",
+      "x-stv-transport": "app"
+    },
+    "lastModifyTime": 1789034755.798205,
+    "loginUrl": "https://sangtacviet.com/",
+    "miniAppVersion": "2.53.2",
+    "searchBook": {
+      "actionID": "searchBook",
+      "author": "author",
+      "bookId": "id",
+      "bookName": "name",
+      "cat": "category",
+      "cover": "thumb||@js:\nif (typeof result !== 'string') return '';\nvar u = result.trim();\nvar i = u.lastIndexOf('http');\nif (i > 0) u = u.slice(i);\nreturn u;",
+      "desc": "info||@js:\nif (typeof result !== 'string') return '';\nvar t = result;\nt = t.replace(/\\r\\n/g, '\\n').replace(/\\r/g, '\\n');\nvar n = 0, out = '';\nfor (var i = 0; i < t.length; i++) { var ch = t.charAt(i);\n  if (ch === '\"') { out += (n % 2 === 0) ? '“' : '”'; n++; }\n  else { out += ch; } }\nt = out.replace(/&nbsp;/gi, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');\nt = t.replace(/\\s+/g, ' ').trim();\nreturn t;",
+      "detailUrl": "||@js:\nvar it = result;\nif (!it || typeof it !== 'object') return '';\nvar h = String(it.host || '');\nif (!h && it.status && !/^\\d+$/.test(String(it.status))) h = String(it.status);\nvar id = String(it.id || it.detailUrl || '');\nif (!id) return '';\nreturn h ? (h + ':' + id) : id;",
+      "host": "https://sangtacviet.com",
+      "httpHeaders": {
+        "Accept-Language": "zh-Hans-CN;q=1",
+        "Referer": "https://sangtacviet.com/app.v2.php",
+        "User-Agent": "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.91 Mobile Safari/537.36",
+        "x-requested-with": "com.sangtacviet.mobilereader",
+        "x-stv-transport": "app"
+      },
+      "list": "$.list",
+      "moreKeys": {
+        "pageSize": 48
+      },
+      "parserID": "DOM",
+      "requestInfo": "@js:\nvar host = String(config.host || 'https://sangtacviet.com');\nvar kw = String(params.keyWord || '');\nvar page = parseInt(params.pageIndex || 1, 10);\nif (!page || page < 1) page = 1;\nvar url = host + '/io/searchtp/searchBooks?findinname=' + encodeURIComponent(kw) + '&minc=50&category=&find=&sort=update&host=&tag=&step=&p=' + (page - 1);\nreturn {'url': url, 'httpHeaders': config.httpHeaders};",
+      "responseFormatType": "json",
+      "status": "||@js:\nvar __H={ptwxz:'飘天文学',jjwxc:'晋江文学城',qidian:'起点中文网',fanqie:'番茄小说',faloo:'飞卢小说',ciweimao:'刺猬猫',sfacg:'SF轻小说',zongheng:'纵横中文网',qimao:'七猫小说',tadu:'塔读文学',kujiang:'酷匠网','69shu':'69书吧','69shuorg':'69书吧(org)',ddxs:'顶点小说',bxwxorg:'笔下文学',quanben5:'全本小说网',trxs:'同人小说网',wenku8:'轻之文库',linovel:'轻文轻小说',uukanshu:'UU看书',xbiquge:'新笔趣阁',biquge:'笔趣阁',youyoukanshu:'悠悠看书',shumilou:'书迷楼',shumiloutw:'书迷楼(tw)',biqugeinfo:'笔趣阁info',biqugexs:'笔趣阁xs',biqugese:'笔趣阁se',biqugebz:'笔趣阁bz',biquge5200:'笔趣阁5200',biqugecom:'笔趣阁com',biqubu:'笔趣部',biqubao:'笔趣宝',biqugele:'笔趣阁',xsbiquge:'新笔趣阁xs',sangtac:'STV越南原创',dich:'STV越译'};var __C=['acqq','cocomanga','colamanga','kanman','kankeo'];function siteName(h){h=String(h||'').trim();if(!h)return '';var n=__H[h]||h;return __C.indexOf(h)>=0?('漫画·'+n):n;}function stepName(s){s=String(s||'').trim();if(s=='1')return '连载';if(s=='2')return '暂停';if(s=='3')return '完结';if(s.indexOf('Còn tiếp')>=0)return '连载';if(s.indexOf('Tạm ngưng')>=0)return '暂停';if(s.indexOf('Hoàn thành')>=0)return '完结';return s;}var it = (result && typeof result === 'object') ? result : {};\nvar nm = siteName(it.host);\nvar st = stepName(it.status);\nif (!nm) return st;\nreturn st ? (nm + '·' + st) : nm;",
+      "validConfig": "",
+      "wordCount": "chaptercount"
+    },
+    "sourceName": "STV文本",
+    "sourceType": "text",
+    "sourceUrl": "https://sangtacviet.com",
+    "weight": "9999",
+    "sourceGroup": "看书"
+  },
+  "松鹤阅读": {
+    "authorId": "",
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "DOM",
+      "responseFormatType": "json"
+    },
+    "bookWorld": {
+      "女生": {
+        "_sIndex": 1,
+        "actionID": "bookWorld",
+        "author": "$.author",
+        "bookName": "$.resourceName",
+        "cover": "$.picurl",
+        "desc": "$.summary",
+        "detailUrl": "$.resourceID|@js:\nlet i = result.replace(/.*_/,\"\")\nreturn \"https://novel.html5.qq.com/qbread/api/book/all-chapter?bookId=\"+i",
+        "host": "https://novel.html5.qq.com",
+        "httpHeaders": {
+          "Content-Type": "application/json",
+          "Cookie": "Q-H5-ADRIGHT=adr%3A0%7C%7C0ee63838b72eb075f63e93ae0bc288cb%7C%7C%7C202305191306%7C0%7C0%7C0",
+          "Q-GUID": "0ee63838b72eb075f63e93ae0bc288cb",
+          "QIMEI36": "8ff310843a87a71101958f5610001e316a11",
+          "Referer": "https://novel.html5.qq.com/",
+          "User-Agent": "Mozilla/5.0 (Linux; U; Android 13; zh-cn; V2183A Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/89.0.4389.72 MQQBrowser/13.4 Mobile Safari/537.36 COVC/046223"
+        },
+        "lastChapterTitle": "$.lastSerialname",
+        "list": "$.rows[*]",
+        "moreKeys": {
+          "maxPage": 20,
+          "requestFilters": "_fl\n现言::1524\n古言:: 1523\n 仙侠奇缘:: 1517\n悬疑:: 1518\n 玄幻言情:: 1516\n 浪漫青春::1522\n 科幻空间::1519\n 游戏竞技::1520\n 纯爱::1707\n甜宠::20490\n 轻松::20487\n 爽文::20491\n 宠文::21175\n 爆笑::20488\n 励志::20494\n 温馨::20639\n 正剧::20493\n 萌系::20638\n 虐文::20489\n 热血::20495\n 甜文::21311\n 狗粮::22457\n 悲剧::20492\n 追妻::22275\n 斗极品::22223\n 天作之合::22169\n 追妻火葬场::22213\n穿越::20287\n 1V1::20297\n 女强::20292\n 豪门::20350\n 重生::20288\n 日久生情::20311\n HE::20296\n 宅斗::20358\n 权谋::20256\n 强强::20293\n 扮猪吃虎::20305\n 欢喜冤家::20309\n 架空::20562\n 家长里短::20310\n 打脸::20290\n 先婚后爱::20368\n 种田::20349\n 逆袭::20298\n 系统流::20294\n 宫斗::20357\n 娱乐圈::20365\n 穿书::20304\n 快穿::20378\n 独宠::20585\n 空间::20300\n 婚恋::20329\n 相爱相杀::20313\n 校园::20351\n 青梅竹马::20308\n 复仇::20318\n 金手指::20301\n 破镜重圆::20314\n 宝宝::20295\n 一见钟情::20312\n 马甲::20334\n 修仙::20571\n 同居::20364\n 虐渣::20337\n 修真::20372\n 致富::20341\n 年代文::20565\n 异能::20302\n 双向暗恋::20306\n 别后重逢::20575\n 女扮男装::20307\n 美食::20291\n 前世今生::20340\n 隐婚::20361\n 玄学::20299\n 生死大爱::20322\n 升级::20319\n 末世::20377\n 黑化::20333\n 位面::20567\n 农门::22216\n 世家::20572\n 契约婚姻::20363\n 奋斗::20576\n 闪婚::20362\n 巧娶::20331\n 悬疑推理::20353\n 攻略::20569\n 星际::20379\n 职场商战::20366\n 电竞::20315\n 直播::20289\n 无CP::20346\n 初恋::20573\n 师徒::20352\n 姐弟恋::20321\n 皇帝::22410\n 清穿::20355\n 网游情缘::20375\n 萌宠::20324\n 代嫁::20348\n 大女主::22164\n 带球跑::20320\n 竞技::20373\n 开挂::20583\n 魔法::20370\n 双重生::20345\n 倒追::20339\n 婆媳::20563\n 王者荣耀::20374\n 近水楼台::20343\n 崩人设::20570\n 合约恋爱::20332\n 失忆::20581\n 死对头::20335\n 兽世::20325\n 游戏异界::20376\n 真假千金::20584\n 御兽流::20371\n 反穿::20369\n 替身::20347\n 反转::20564\n 满级流::22644\n 古代创业::22217\n 逃婚::20342\n 远古蛮荒::20360\n 顶流::22645\n 爆红::20580\n 催婚::20323\n 创业::20566\n 异世穿越::22135\n 探险::20381\n 武侠::20327\n 末穿现::20344\n 读心术::20338\n 灵魂转换::20317\n 机甲::20380\n 相亲::20367\n 衍生::20382\n 复婚::20579\n 科举::20330\n 群穿::20316\n 总裁::20593\n 腹黑::20482\n 萌宝::22141\n 王妃::20384\n 护短::20614\n 王爷::20431\n 大佬::20475\n 杀伐果断::20449\n 帝王::20427\n 双洁::20483\n 痴情::20616\n 团宠::20474\n 霸道::20610\n 才女::20409\n 皇后::20383\n 傲娇::20613\n 嫡女::20389\n 女配::20398\n 可盐可甜::20478\n 明星::20591\n 公主::20385\n 神医::20602\n 古灵精怪::20401\n 男神::20450\n 偏执::20618\n 全能::20415\n 影后::20395\n 超A::20479\n 高冷::20615\n 欢脱::20425\n 醋王::20458\n 校草::20437\n 贵女::20387\n 病娇::20620\n 将军::20432\n 反派::20622\n 白月光::20411\n 戏精::20481\n 忠犬::20455\n 颜控::20416\n 农女::22161\n 妖孽::20612\n 玩世不恭::20448\n 学霸::20473\n 黑莲花::20414\n 福气包::20424\n 秀外慧中::20402\n 学生::20609\n 锦鲤::20406\n 闷骚::20611\n 妃子::20397\n 白富美::20413\n 吃货::20624\n 万人迷::20417\n 自强::20625\n 医生::20470\n 双商爆表::20629\n 御姐::20408\n 小狼狗::20453\n 女帝::20390\n 呆萌::20623\n 首席::20438\n 杀手::20605\n 毒舌::20617\n 仙尊::20434\n 萝莉::20405\n 悍妻::20421\n 庶女::20388\n 炮灰::20476\n 大神::20435\n 作精::20422\n 上神::20441\n 财迷::20419\n 反差萌::20633\n 弃妇::20392\n 特工::20604\n 善良::20627\n 小奶狗::20452\n 女汉子::20418\n 暖男::20457\n 旺夫::20420\n 痞帅::20451\n 小野猫::20426\n 仙君::20444\n 影帝::20588\n 丑女::20403\n 天才::20464\n 淡定::20630\n 毒医::20603\n 心机::20626\n 女主萌娃::20586\n 神帝::20440\n 妖艳::20423\n 邪帝::20429\n 妖精::20462\n 糙汉::20456\n 魔君::20428\n 暴君::20430\n 逗比::20484\n 恶魔::20447\n 精英::20480\n 废柴::20486\n 首富::20461\n 大叔::20439\n 厨娘::20396\n 魔尊::20598\n 酷帅::20628\n 傻白甜::20407\n 剩女::20404\n 精分::20621\n 宅女::20412\n 咸鱼::20635\n 钢铁直男::20459\n 佛系::20619\n 召唤师::20606\n 纨绔::20637\n 吸血鬼::20465\n 痴傻::20631\n 狐狸::20599\n 男配::20587\n 首辅::20433\n 老师::20463\n 福晋::20400\n 精灵::20399\n 白莲花::20410\n 学渣::20632\n 宫女::20386\n 国师::20446\n 小妾::20394\n 丫环::20391"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nlet {_fl}=params.filters\nlet url=\"https://bookshelf.html5.qq.com/qbread/api/rank/list?ch=001995&groupid=\"+_fl+\"&start=\"+params.pageIndex+\"&count=20&sort=0&sub=&tag=&words=&finish=\"\nlet header ={\n'Referer':'https://novel.html5.qq.com'}\nreturn {'url':url,\n//'POST':true,\n//\"httpHeaders\": header,\r\n//\"forbidCookie\": true,\r\n}",
+        "responseFormatType": "json",
+        "validConfig": ""
+      },
+      "男生": {
+        "_sIndex": 0,
+        "actionID": "bookWorld",
+        "author": "$.author",
+        "bookName": "$.resourceName",
+        "cover": "$.picurl",
+        "desc": "$.summary",
+        "detailUrl": "$.resourceID|@js:\nlet i = result.replace(/.*_/,\"\")\nreturn \"https://novel.html5.qq.com/qbread/api/book/all-chapter?bookId=\"+i",
+        "host": "https://novel.html5.qq.com",
+        "httpHeaders": {
+          "Content-Type": "application/json",
+          "Cookie": "Q-H5-ADRIGHT=adr%3A0%7C%7C0ee63838b72eb075f63e93ae0bc288cb%7C%7C%7C202305191306%7C0%7C0%7C0",
+          "Q-GUID": "0ee63838b72eb075f63e93ae0bc288cb",
+          "QIMEI36": "8ff310843a87a71101958f5610001e316a11",
+          "Referer": "https://novel.html5.qq.com/",
+          "User-Agent": "Mozilla/5.0 (Linux; U; Android 13; zh-cn; V2183A Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/89.0.4389.72 MQQBrowser/13.4 Mobile Safari/537.36 COVC/046223"
+        },
+        "lastChapterTitle": "$.lastSerialname",
+        "list": "$.rows[*]",
+        "moreKeys": {
+          "maxPage": 20,
+          "requestFilters": "_fl\n 都市::1505玄幻::1501\n 仙侠::1504\n 奇幻::1502\n 历史::1506\n 军事::1507\n 科幻空间::1509\n 悬疑侦探::1508\n 游戏竞技::1510\n 武侠::1503\n 体育::1511\n 轻小说::1512\n 短篇::1515\n 现实::1499\n轻松::20284\n 热血::20286\n 快节奏::20281\n 脑洞大::20280\n 搞笑::22176\n 谋略::20285\n 智斗::20279\n 正能量::20282\n 无金手指::20283\n 思想迪化::20561\n 人生巅峰::22147\n 群像::20278\n 爽文::20882\n 神功秘籍::22132\n 机缘奇遇::22144\n 鬼怪神魔::22247\n 兄弟情义::22309\n 孙悟空::22356\n 红颜知己::22187\n 变异生物::22258\n 高科技::22249\n 剑道::22286\n穿越::20003\n 系统流::20006\n 无敌流::20011\n 重生::20002\n 日常文::20007\n 赚钱::20136\n 强者归来::20021\n 经营::20000\n 草根崛起::20020\n 无限流::20008\n 诸天流::20023\n 扮猪吃虎::20019\n 开局流::20515\n 文娱::20050\n 斗罗大陆::20199\n 争霸::20028\n 游戏异界::20162\n 兵王::20030\n 练功流::20166\n 护花高手::20134\n 洪荒::20057\n 末世::20055\n 升级流::20094\n 废柴流::20015\n 天才流::20014\n 医生流::20033\n 综漫::20200\n 凡人流::20503\n 架空历史::20148\n 异能::20046\n 进化::20082\n 召唤流::20012\n 三国::20026\n 养成::20004\n 种田::20090\n 单女主::20060\n 灵气复苏::20058\n 异兽流::20009\n 签到::20497\n 时空文::20183\n 赘婿流::20081\n 乱世::20156\n 技术流::20163\n 武道::20102\n 玄学::20107\n 唐朝::20142\n 西游::20079\n 古典仙侠::20035\n 职场::20507\n 现代修真::20109\n 都市修仙::20083\n 网游::20075\n 未来世界::20185\n 直播文::20067\n 悬疑流::20187\n 星际::20053\n 明朝::20144\n LOL::20024\n 神话::20069\n 布局流::20010\n 宠物::20093\n 现代都市::22178\n 秦汉::20141\n 炼丹::20499\n 封神::20043\n 异世穿越::20112\n 朝堂::20147\n 爱情::20498\n 中医::20027\n 学院流::20016\n 朝堂江湖::20054\n 特种兵::20059\n 科举::20070\n 奶爸::20040\n 战神流::20097\n 科技::20072\n 电竞::20066\n 战争::20047\n 龙::20510\n 随身流::20013\n 练功::20130\n 游戏::22158\n 剑与魔法::20111\n 幕后流::20098\n 现代诡秘::20190\n 校园::20508\n 强者流::20131\n 反套路::20202\n 皇帝流::20517\n 御兽流::20502\n 探险::20514\n 日系::20051\n 软饭流::20017\n 开挂流::20174\n 美食::20001\n 魔法::20087\n 商战::20037\n 盛世::20155\n 强国::20149\n 领主流::20085\n 无女主::20061\n 篮球::20177\n 时空门::20052\n 斗破苍穹::20198\n 吐槽::20103\n 鉴宝::20084\n 属性流::20125\n 精灵文::20531\n 宗门::20132\n NBA::20178\n 卡牌::20005\n 军旅::20031\n 科技修真::20071\n 克苏鲁::20029\n 权谋::20504\n 异界大陆::22148\n 宋朝::20143\n 科幻宇宙::22230\n 虚拟现实::20165\n 侦探推理::20524\n 治愈::20137\n 机甲::20056\n 奋斗::20208\n 抗战::20049\n BOSS流::20096\n 互联网::20135\n 诡秘修行::20192\n 成神流::20124\n 足球::20176\n 蜀山::20078\n 聊天群::20512\n 华娱::20139\n 领主种田::20116\n 洪荒流::20866\n 修罗场::20201\n 王者荣耀::20025\n 极道流::20121\n 年代文::20518\n 掌门流::20501\n 巫师流::20045\n 炼器::20500\n 隋唐::20157\n 家族::20089\n 职业文::20110\n 文明战争::20106\n 策略流::20175\n 贞观::20158\n 气运流::20129\n 电影世界::22294\n 火影::22407\n 掠夺流::20095\n 吃鸡::20036\n 反转::20092\n 刑侦::20032\n 灵根::20128\n 长生::20532\n 基因::20039\n 古代神话::22186\n 聊斋::20076\n 奇幻历史::20117\n 学霸::20042\n 原创副本::20186\n 摊牌流::20516\n 工业::20044\n 多女主::20062\n 第四天灾::20530\n 文明演化::20073\n 黑暗流::22257\n 丧尸::20167\n 生存挑战::20191\n NPC::20170\n 创业::20211\n 变身文::22204\n 荒野求生::20513\n 抽奖::20509\n 逆袭::20209\n 诡异游戏::20193\n 富民::20150\n 古代怪异::20188\n 综艺文::20511\n 手游::20173\n 平行世界::22463\n 漫威::22327\n 山海经::20126\n 供应商::20101\n 风水::20104\n 天庭文::22643\n 氪金::20521\n 金融::20506\n 神奇生物::20113\n 原始流::20522\n 祖宗流::20122\n 欧洲::20063\n 综武::22350\n 皇帝::22348\n 海贼王::22390\n 扮演流::20527\n 事务所::20018\n 武侠世界::22292\n 蒸汽朋克::20077\n 国术::20038\n 美女校花::22252\n 儒道流::20118\n 谍战::20080\n 主神::20086\n 赛博朋克::20105\n 金手指::22173\n 游戏制作::20169\n 穿书::22314\n 现代魔法::20114\n 诡秘养成::20189\n 分身::20119\n 夺舍::20100\n杀伐果断::20272\n 冷静::20266\n 智商在线::20274\n 腹黑::20269\n 宅男::20548\n 学生::20542\n 搞怪::20270\n 无节操::20273\n 成熟::20267\n 三观正::20272\n 明星::20543\n 思路清奇::20276\n 法师::20536\n 谨慎::20277\n 自律::20268\n 嘴炮::20271\n 剑修::20537\n 王侯::20241\n 女神::22383\n 钢铁直男::20560\n 道士::20538\n 玩家::20256\n 职业选手::20254\n 异能者::20260\n 侠客::20228\n 枭雄::20245\n 仙帝::20559\n 老板::20544\n 战士::20535\n 老师::20541\n 杀手::20240\n 农民::20236\n 富二代::22499\n 皇子::20553\n 夫妻::20239\n 成长型::22146\n 骑士::20533\n 科学家::20557\n 大师兄::20554\n 寒门子弟::20242\n 教练::20545\n 特工::20549\n 警察::20546\n 三教九流::20237\n 运动员::20257\n 轮回者::20261\n 写手::20233\n 基因武者::20259\n 厨师::20234\n 猎人::20534\n 美食家::20235\n 门阀::20244\n 指挥官::20551\n 保镖::20231\n 黑客::20547\n 盗贼::20255\n 和尚::20556"
+        },
+        "parserID": "DOM",
+        "requestInfo": "@js:\nlet {_fl}=params.filters\nlet url=\"https://bookshelf.html5.qq.com/qbread/api/rank/list?ch=001995&groupid=\"+_fl+\"&start=\"+params.pageIndex+\"&count=20&sort=0&sub=&tag=&words=&finish=\"\nlet header ={\n'Referer':'https://novel.html5.qq.com'}\nreturn {'url':url,\n//'POST':true,\n//\"httpHeaders\": header,\r\n//\"forbidCookie\": true,\r\n}",
+        "responseFormatType": "json",
+        "validConfig": ""
+      }
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "content": "data/Content/item[0]/Content/item[0]",
+      "host": "https://novel.html5.qq.com",
+      "httpHeaders": {
+        "Content-Type": "application/json",
+        "Cookie": "Q-H5-ADRIGHT=adr%3A0%7C%7C0ee63838b72eb075f63e93ae0bc288cb%7C%7C%7C202305191306%7C0%7C0%7C0",
+        "Q-GUID": "0ee63838b72eb075f63e93ae0bc288cb",
+        "QIMEI36": "8ff310843a87a71101958f5610001e316a11",
+        "Referer": "https://novel.html5.qq.com/",
+        "User-Agent": "Mozilla/5.0 (Linux; U; Android 13; zh-cn; V2183A Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/89.0.4389.72 MQQBrowser/13.4 Mobile Safari/537.36 COVC/046223"
+      },
+      "parserID": "DOM",
+      "requestInfo": "@js:\n\neval(config.httpHeaders.code);\n    let httpParams = JSON.parse(result);\n    let headers = {\n        'content-type': 'application/json',\n        'Connection': 'keep-alive',\n        'referer': 'https://novel.html5.qq.com/',\n        \n    };\n    return {\n        \"url\": 'https://novel.html5.qq.com/be-api/content/ads-read',\n        'POST': true,\n        'httpParams': httpParams,\n        \"httpHeaders\": config.httpHeaders,\n    };",
+      "responseFormatType": "json",
+      "validConfig": ""
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "host": "https://novel.html5.qq.com",
+      "httpHeaders": {
+        "Content-Type": "application/json",
+        "Cookie": "Q-H5-ADRIGHT=adr%3A0%7C%7C0ee63838b72eb075f63e93ae0bc288cb%7C%7C%7C202305191306%7C0%7C0%7C0",
+        "Q-GUID": "0ee63838b72eb075f63e93ae0bc288cb",
+        "QIMEI36": "8ff310843a87a71101958f5610001e316a11",
+        "Referer": "https://novel.html5.qq.com/",
+        "User-Agent": "Mozilla/5.0 (Linux; U; Android 13; zh-cn; V2183A Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/89.0.4389.72 MQQBrowser/13.4 Mobile Safari/537.36 COVC/046223"
+      },
+      "list": "rows",
+      "parserID": "DOM",
+      "responseFormatType": "json",
+      "title": "$.serialName",
+      "url": "$.serialID|@js:\nreturn JSON.stringify({\nContentAnchorBatch: [{\n    BookID: params.responseUrl.replace(/.*\\=/,\"\"),\n    ChapterSeqNo: [\n      result\n    ]\n  }],\n  Scene: \"chapter\"\n})",
+      "validConfig": ""
+    },
+    "enable": 1,
+    "httpHeaders": {
+      "Content-Type": "application/json",
+      "Cookie": "Q-H5-ADRIGHT=adr%3A0%7C%7C0ee63838b72eb075f63e93ae0bc288cb%7C%7C%7C202305191306%7C0%7C0%7C0",
+      "Q-GUID": "0ee63838b72eb075f63e93ae0bc288cb",
+      "QIMEI36": "8ff310843a87a71101958f5610001e316a11",
+      "Referer": "https://novel.html5.qq.com/",
+      "User-Agent": "Mozilla/5.0 (Linux; U; Android 13; zh-cn; V2183A Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/89.0.4389.72 MQQBrowser/13.4 Mobile Safari/537.36 COVC/046223"
+    },
+    "lastModifyTime": "1752639551.004327",
+    "miniAppVersion": "2.53.2",
+    "relatedWord": {
+      "actionID": "relatedWord",
+      "parserID": "DOM"
+    },
+    "searchBook": {
+      "actionID": "searchBook",
+      "author": "$..author|@js:\nreturn result.join('')",
+      "bookName": "$..title|@js:\nreturn result.join('')",
+      "cat": "$..tag_views|@js:\nreturn result.join('')",
+      "cover": "$..cover_url|@js:\nreturn result.join('')",
+      "desc": "$..abstract|@js:\nreturn result.join('')",
+      "detailUrl": "docId|@js:\nlet i = result.replace(/.*_/,\"\")\nreturn \"https://novel.html5.qq.com/qbread/api/book/all-chapter?bookId=\"+i",
+      "host": "https://novel.html5.qq.com",
+      "httpHeaders": {
+        "Content-Type": "application/json",
+        "Cookie": "Q-H5-ADRIGHT=adr%3A0%7C%7C0ee63838b72eb075f63e93ae0bc288cb%7C%7C%7C202305191306%7C0%7C0%7C0",
+        "Q-GUID": "0ee63838b72eb075f63e93ae0bc288cb",
+        "QIMEI36": "8ff310843a87a71101958f5610001e316a11",
+        "Referer": "https://novel.html5.qq.com/",
+        "User-Agent": "Mozilla/5.0 (Linux; U; Android 13; zh-cn; V2183A Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/89.0.4389.72 MQQBrowser/13.4 Mobile Safari/537.36 COVC/046223"
+      },
+      "list": "$..items[*]",
+      "moreKeys": {
+        "maxPage": 1
+      },
+      "parserID": "DOM",
+      "requestInfo": "@js:\n\nlet url=\"https://so.html5.qq.com/ajax/real/search_result\"\n\nlet hp= {'q':params.keyWord,\n\"tabId\":\"360\"}\nreturn {'url':url,\n'POST':false, 'httpParams':hp,\n\"httpHeaders\": config.httpHeaders,\n}",
+      "responseFormatType": "json",
+      "validConfig": ""
+    },
+    "searchShudan": {
+      "actionID": "searchShudan",
+      "parserID": "DOM"
+    },
+    "shudanDetail": {
+      "actionID": "shudanDetail",
+      "parserID": "DOM"
+    },
+    "shudanList": {},
+    "shupingHome": {
+      "actionID": "shupingHome",
+      "parserID": "DOM"
+    },
+    "shupingList": {
+      "actionID": "shupingList",
+      "parserID": "DOM"
+    },
+    "sourceName": "松鹤阅读",
+    "sourceType": "text",
+    "sourceUrl": "https://novel.html5.qq.com",
+    "weight": "9999",
+    "sourceGroup": "看书"
   }
 }

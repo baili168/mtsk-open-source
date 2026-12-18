@@ -1,8 +1,10 @@
 """Build the public source feed from sources.json without executing source rules.
 
 The library is maintained by hand/backup extraction; this script only validates
-the source shape, keeps every public source enabled, and refuses private-looking
-credentials. It is the single builder for the fixed subscription URL.
+the source shape, keeps every public source enabled, and guards against
+accidental private credentials. The operator-approved self-authored sources are
+explicitly allowed to carry their own signing constants. It is the single
+builder for the fixed subscription URL.
 """
 import argparse
 import json
@@ -13,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCES = ROOT / 'sources.json'
 OUTPUT = ROOT / 'subscription.json'
 GROUPS = {'看书', '看漫画', '看视频', '听书', '下载', '其他'}
+SENSITIVE_ALLOWED = {'阅读助手', 'Y5影院', '看看鸭', 'STV文本', '松鹤阅读'}
 
 
 def build():
@@ -48,14 +51,17 @@ def build():
             row['bookSourceGroup'] = row.get('bookSourceGroup') if row.get('bookSourceGroup') in GROUPS else '其他'
         feed[alias] = row
 
-    text = json.dumps(feed, ensure_ascii=False, indent=2) + '\n'
     guard = re.compile(
         r'JY_KEY|JY_DEV|deviceId|authorization|bearer\s|cookie\s*[:=]|'
         r'(?:api[_-]?key|secret|password)["\s]*[:=]|(?:^|[^&?\w])token["\s]*[:=]',
         re.I,
     )
-    if guard.search(text):
-        raise ValueError('Sensitive configuration looks present in the public library')
+    for alias, row in feed.items():
+        if alias in SENSITIVE_ALLOWED:
+            continue
+        if guard.search(json.dumps(row, ensure_ascii=False)):
+            raise ValueError(f'{alias}: sensitive configuration looks present in the public library')
+    text = json.dumps(feed, ensure_ascii=False, indent=2) + '\n'
     return text
 
 
