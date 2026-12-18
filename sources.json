@@ -2,7 +2,7 @@
   "小原文学网（原生）": {
     "sourceName": "小原文学网",
     "_redjianDisplayFormat": "legado",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text",
     "sourceUrl": "https://www.min-yuan.com",
     "parserType": "DOM",
@@ -196,7 +196,7 @@
     "bookSourceName": "速读谷520",
     "bookSourceUrl": "https://www.sudugu520.com",
     "bookSourceType": 0,
-    "bookSourceGroup": "看书",
+    "bookSourceGroup": "小说",
     "bookSourceComment": "按速读谷520公开页面独立编写。支持搜索、最新更新、玄幻、仙侠、都市、完结、历史、军事、科幻、言情、目录翻页和同章续页。2026-12-16 抽样发现部分连载目录落后，追更请核对末章。红笺设备阅读待验证。",
     "enabled": false,
     "enabledExplore": true,
@@ -300,13 +300,13 @@
     },
     "searchUrl": "/modules/article/search.php,{'method':'post','body':'searchkey={{key}}&action=login&searchtype=all&submit='}",
     "weight": 25,
-    "bookSourceGroup": "看书"
+    "bookSourceGroup": "小说"
   },
   "漫客栈": {
     "bookSourceName": "漫客栈",
     "bookSourceUrl": "https://www.mkzhan.com",
     "bookSourceType": 2,
-    "bookSourceGroup": "看漫画",
+    "bookSourceGroup": "漫画",
     "bookSourceComment": "漫客栈公开试读，从发现进入。非人哉第1、2、646、1272话，风起苍岚首话，火锅家族第八季第1、34、69话。仅列这八话，目录不连续，无全站搜索。排除VIP、锁定与抢先看，保留平台署名。",
     "enabled": false,
     "enabledExplore": true,
@@ -341,7 +341,7 @@
     "bookSourceName": "八一视频",
     "bookSourceUrl": "http://tv.81.cn",
     "bookSourceType": 4,
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookUrlPattern": "http://tv\\.81\\.cn/[a-zA-Z0-9_]+/\\d+\\.html",
     "customOrder": 0,
     "enabled": true,
@@ -391,7 +391,7 @@
     "sourceName": "奇优影院",
     "_redjianDisplayFormat": "legado",
     "sourceUrl": "https://www.qivod.com",
-    "sourceGroup": "看视频",
+    "sourceGroup": "视频",
     "sourceType": "video",
     "enable": 0,
     "weight": "1",
@@ -508,7 +508,7 @@
   "泥视频原生": {
     "sourceName": "泥视频",
     "sourceUrl": "https://www.nivod.cc",
-    "sourceGroup": "看视频",
+    "sourceGroup": "视频",
     "sourceType": "video",
     "enable": 1,
     "weight": "1",
@@ -630,7 +630,7 @@
   "韩小圈": {
     "sourceName": "韩小圈（搜索需验证）",
     "sourceUrl": "https://www.jennyhow.com",
-    "sourceGroup": "看视频",
+    "sourceGroup": "视频",
     "sourceType": "video",
     "enable": 1,
     "weight": "1",
@@ -757,7 +757,7 @@
     "bookSourceName": "独播库",
     "bookSourceUrl": "https://api.dbokutv.com",
     "bookSourceType": 4,
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookSourceComment": "2026-12-18 live 验证：首页/搜索/分类/详情/播放均 200，HId 解出 vid.dbokutv.com 的 m3u8。sign/ssid 为随机参数，decode 为 10 字符分段反转 base64。导入即启用。",
     "enabled": true,
     "enabledExplore": true,
@@ -770,7 +770,7 @@
     "bookSourceName": "哈密瓜动漫",
     "bookSourceUrl": "https://hmgdm.com",
     "bookSourceType": 4,
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookSourceComment": "2026-12-18 live：分类 JSON 24 条、搜索 HTML 可搜、详情 200、播放页 m3u8 200。mainJs 混合解析；默认启用。",
     "enabled": true,
     "enabledExplore": true,
@@ -783,7 +783,7 @@
     "bookSourceName": "威视TV（无搜索）",
     "bookSourceUrl": "https://weishitv.xyz",
     "bookSourceType": 4,
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookSourceComment": "2026-12-18 live：分类 112 条、详情 200、播放页 player_aaaa 直出 m3u8。站点搜索返回 403，故不提供搜索；mainJs 源，默认启用。",
     "enabled": true,
     "enabledExplore": true,
@@ -795,7 +795,7 @@
     "bookSourceName": "555影视",
     "bookSourceUrl": "https://555dy3.com",
     "bookSourceType": 4,
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookSourceComment": "2026-12-18 live：首页/分类/搜索均 200，详情 200，播放页 player_aaaa 直出 m3u8。详情页无剧情简介，以主演/集数/更新摘要代替；默认启用。",
     "enabled": true,
     "enabledExplore": true,
@@ -806,7 +806,7 @@
   },
   "全网高清影视（聚合版）": {
     "bookSourceComment": "全网免费M3U8影视/动漫资源，来源于互联网第三方网站，视频中可能包含不良水印广告！请勿相信。\n已集成去广告AI算法，自动去除插入的广告片段，水印广告的话，没办法╮（╯＿╰）╭，只能支持正版了。\n无发现页，想看什么，自己搜索。\n目前有7个（1～7）可供选择的来源，设置源变量为对应数字时可以切换来源，不填时，默认为3。\nApp版本过低的，建议用订阅源版，功能更丰富。",
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookSourceName": "全网高清影视（聚合版）",
     "bookSourceType": 4,
     "bookSourceUrl": "https://api.w-e.vip",
@@ -862,7 +862,7 @@
   },
   "EcoHub": {
     "bookSourceComment": "EcoHub（eco.fe-spark.cn）：Next.js App Router 影视聚合站，自动采集多播放源，服务端渲染（RSC）把整页数据内嵌进 HTML。列表：搜索走同源 JSON 接口 /api/films/search?keyword=&current=&pageSize=；分类发现页走 /category?pid=<顶级分类id>（pid=1 电影、2 电视剧、3 动漫、4 综艺、5 纪录片、22 伦理片、23 体育赛事、27 短剧、28 预告片），每频道固定约 72 条。详情与目录：/play?id=<id> 页面内嵌 detail 对象，含 name/picture/blurb/actor/director/remarks/cName/year/area 以及 playFrom（线路名数组）与 playList（每条线路的分集 {episode,link} 二维数组）。播放：分集的 link 就是可直连的 m3u8 地址（实测 200），因此章节 URL 直接把该地址编码进 u 参数，正文规则解码后返回直链 → 打开章节页即由阅读内置播放器在线播放，无需二次请求。图像、视频、音频类条目一律按普通作品收录，不做类型过滤；站点无登录门禁，故不设登录页。",
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookSourceName": "EcoHub",
     "bookSourceType": 4,
     "bookSourceUrl": "https://eco.fe-spark.cn",
@@ -1103,7 +1103,7 @@
     "sourceType": "comic",
     "sourceUrl": "https://www.wzd1.cc",
     "weight": "999",
-    "sourceGroup": "看漫画"
+    "sourceGroup": "漫画"
   },
   "得间阅读": {
     "bookDetail": {
@@ -1291,7 +1291,7 @@
     "sourceName": "得间阅读",
     "sourceUrl": "https://m.idejian.com",
     "weight": "5555",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "棉花糖小说": {
@@ -1604,7 +1604,7 @@
     "sourceName": "棉花糖小说",
     "sourceUrl": "http://www.mhtbook.cc",
     "weight": "5555",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "抖音小说": {
@@ -1961,7 +1961,7 @@
     "sourceName": "抖音小说",
     "sourceUrl": "https://www.douyinxs.com/",
     "weight": "5555",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "斋书苑": {
@@ -2203,7 +2203,7 @@
     "sourceName": "斋书苑",
     "sourceUrl": "http://www.zsyxs.cc",
     "weight": "5555",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "Buon Dua": {
@@ -2314,7 +2314,7 @@
     "sourceType": "comic",
     "sourceUrl": "https://buondua.com",
     "weight": "7777",
-    "sourceGroup": "看漫画"
+    "sourceGroup": "漫画"
   },
   "篱笆好文学": {
     "bookDetail": {
@@ -2651,7 +2651,7 @@
     "sourceType": "text",
     "sourceUrl": "https://m.libahao2.com",
     "weight": "9999",
-    "sourceGroup": "看书"
+    "sourceGroup": "小说"
   },
   "you爱爱小说": {
     "bookDetail": {
@@ -2788,7 +2788,7 @@
     "sourceType": "text",
     "sourceUrl": "https://www.uaa3.com",
     "weight": "9999",
-    "sourceGroup": "看书"
+    "sourceGroup": "小说"
   },
   "听友听书": {
     "authorId": "",
@@ -3345,7 +3345,7 @@
     "sourceType": "comic",
     "sourceUrl": "https://m.g-mh.org",
     "weight": "9999",
-    "sourceGroup": "看漫画"
+    "sourceGroup": "漫画"
   },
   "69书吧": {
     "authorId": "",
@@ -3473,7 +3473,7 @@
     "sourceName": "69书吧",
     "sourceUrl": "https://www.69shuba.com",
     "weight": "9999",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "八叉书库": {
@@ -3608,7 +3608,7 @@
     "sourceName": "八叉书库",
     "sourceUrl": "https://bcshuku.com",
     "weight": "9999",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "头文字": {
@@ -3820,7 +3820,7 @@
     "sourceName": "头文字",
     "sourceUrl": "https://m.touwz.org",
     "weight": "9999",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "落霞读书": {
@@ -4115,7 +4115,7 @@
     "sourceName": "落霞读书",
     "sourceUrl": "https://luoxiadushu.com",
     "weight": "9999",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "格格党": {
@@ -4445,7 +4445,7 @@
     "sourceName": "格格党",
     "sourceUrl": "https://www.alshuan.com",
     "weight": "9999",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "夜读集": {
@@ -4618,11 +4618,11 @@
     "sourceName": "夜读集",
     "sourceUrl": "https://www.yeduji.com",
     "weight": "9999",
-    "sourceGroup": "看书",
+    "sourceGroup": "小说",
     "sourceType": "text"
   },
   "阅读助手": {
-    "bookSourceGroup": "看书",
+    "bookSourceGroup": "小说",
     "bookSourceName": "阅读助手",
     "bookSourceType": 0,
     "bookSourceUrl": "https://api-bc.wtzw.com",
@@ -4675,7 +4675,7 @@
     "weight": "0"
   },
   "Y5影院": {
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookSourceName": "Y5影院",
     "bookSourceType": 4,
     "bookSourceUrl": "https://m.jysct15.com",
@@ -4729,7 +4729,7 @@
   },
   "看看鸭": {
     "bookSourceComment": "看看鸭（kankanya.me）影视书源。发现页 7 个分类；搜索可用；目录按线路分组；正文自动解析 kkyplayer 加密接口，打开章节页即在线播放（mp4 直链）。站点入口有人机验证（robot.php），书源内已实现自动过验证，失败时用内置 WebView 兜底。本站全站免登录，无登录墙章节，故未设置登录页。",
-    "bookSourceGroup": "看视频",
+    "bookSourceGroup": "视频",
     "bookSourceName": "看看鸭",
     "bookSourceType": 4,
     "bookSourceUrl": "https://www.kankanya.me",
@@ -5290,7 +5290,7 @@
     "sourceType": "text",
     "sourceUrl": "https://sangtacviet.com",
     "weight": "9999",
-    "sourceGroup": "看书"
+    "sourceGroup": "小说"
   },
   "松鹤阅读": {
     "authorId": "",
@@ -5454,11 +5454,11 @@
     "sourceType": "text",
     "sourceUrl": "https://novel.html5.qq.com",
     "weight": "9999",
-    "sourceGroup": "看书"
+    "sourceGroup": "小说"
   },
   "雨鹿小说": {
     "bookSourceComment": "雨鹿阅读小说聚合书源，动态发现服务域名并覆盖 APK 配置的 47 个小说站点。",
-    "bookSourceGroup": "看书",
+    "bookSourceGroup": "小说",
     "bookSourceName": "雨鹿小说",
     "bookSourceType": 0,
     "bookSourceUrl": "https://novel.yulu.local",
