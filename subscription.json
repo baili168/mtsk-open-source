@@ -5506,6 +5506,6 @@
     },
     "searchUrl": "@js:yuluBuildSearchUrl(java, source, key, 1)",
     "weight": 0,
-    "exploreUrl": "[{\"title\":\"热门\",\"url\":\"@js:yuluBuildSearchUrl(java, source, '热门', 1)\"},{\"title\":\"推荐\",\"url\":\"@js:yuluBuildSearchUrl(java, source, '推荐', 1)\"}]"
+    "exploreUrl": "[{\"title\":\"热门\",\"url\":\"@js:yuluBuildSearchUrl(java, source, '热门', 1)\"}]"
   }
 }
