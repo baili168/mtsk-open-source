@@ -5359,7 +5359,7 @@
     },
     "chapterContent": {
       "actionID": "chapterContent",
-      "content": "data/Content/item[0]/Content/item[0]",
+      "content": "data/Content[1]/Content|@js:\nreturn Array.isArray(result) ? result.join('\\n') : String(result || '')",
       "host": "https://novel.html5.qq.com",
       "httpHeaders": {
         "Content-Type": "application/json",
