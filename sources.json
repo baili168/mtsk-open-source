@@ -4697,7 +4697,7 @@
       "tocUrl": ""
     },
     "ruleContent": {
-      "content": "<js>\nvar u = String(baseUrl || '');\nvar m = u.match(/\\/vod\\/play\\/(\\d+)\\/\\d+\\/(\\d+)/);\nvar id = m ? m[1] : '';\nvar nid = m ? m[2] : '';\nif (!nid) { var q = u.match(/[?&](?:eid|nid)=(\\d+)/); if (q) nid = q[1]; }\nif (!id) { var qi = u.match(/[?&]id=(\\d+)/); if (qi) id = qi[1]; }\nif (!id) {\n  var m2 = u.match(/\\/detail\\/(\\d+)/);\n  if (m2) id = m2[1];\n}\nvar out = '';\nif (id && nid) {\n  var o = { clientType: '1', id: id, nid: nid };\n  var h = jySignHeaders(o);\n  var api = 'https://m.jysct15.com/api/mw-movie/anonymous/v2/video/episode/url?clientType=1&id=' + id + '&nid=' + nid;\n  try {\n    var resp = java.ajax(api + ',' + JSON.stringify({ headers: h }));\n    var j = JSON.parse(String(resp || '{}'));\n    var list = (j.data && j.data.list) ? j.data.list : [];\n    for (var i = 0; i < list.length; i++) {\n      if (list[i] && list[i].needLogin === false && list[i].url) { out = list[i].url; break; }\n    }\n    if (!out && list.length && list[0].url) out = list[0].url;\n  } catch (e) {\n    out = '';\n  }\n}\nout;\n</js>",
+      "content": "<js>\nvar u = String(baseUrl || '');\nvar m = u.match(/\\/vod\\/play\\/(\\d+)\\/\\d+\\/(\\d+)/);\nvar id = m ? m[1] : '';\nvar nid = m ? m[2] : '';\nif (!nid) { var q = u.match(/[?&](?:eid|nid)=(\\d+)/); if (q) nid = q[1]; }\nif (!id) { var qi = u.match(/[?&]id=(\\d+)/); if (qi) id = qi[1]; }\nif (!id) {\n  var m2 = u.match(/\\/detail\\/(\\d+)/);\n  if (m2) id = m2[1];\n}\nvar out = '';\nif (id && nid) {\n  var o = { clientType: '1', id: id, nid: nid };\n  var h = jySignHeaders(o);\n  var api = 'https://m.jysct15.com/api/mw-movie/anonymous/v2/video/episode/url?clientType=1&id=' + id + '&nid=' + nid;\n  try {\n    var resp = java.ajax(api + ',' + JSON.stringify({ headers: h }));\n    var j = JSON.parse(String(resp || '{}'));\n    var list = (j.data && j.data.list) ? j.data.list : [];\n    for (var i = 0; i < list.length; i++) {\n      if (list[i] && list[i].needLogin === false && list[i].url) { out = list[i].url; break; }\n    }\n    if (!out && list.length && list[0].url) out = list[0].url;\n  } catch (e) {\n    out = '';\n  }\n}\nif (out) {\n  out = JSON.stringify({ url: out, httpHeaders: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36' } });\n}\nout;\n</js>",
       "nextContentUrl": ""
     },
     "ruleExplore": {
@@ -4724,7 +4724,8 @@
       "chapterUrl": "@href##/vod/play/(\\d+)/\\d+/(\\d+)##https://m.jysct15.com/api/mw-movie/anonymous/v2/video/episode/url?clientType=1&id=$1&nid=$2",
       "nextTocUrl": ""
     },
-    "searchUrl": "@js:\nvar p = String(page || 1);\nvar kw = String(key || '');\nvar o = { keyword: kw, pageNum: p, pageSize: '20' };\nvar h = jySignHeaders(o);\nvar q = 'keyword=' + encodeURIComponent(kw) + '&pageNum=' + p + '&pageSize=20';\n'https://m.jysct15.com/api/mw-movie/anonymous/video/searchByWord?' + q + ',' + JSON.stringify({ headers: h });\n"
+    "searchUrl": "@js:\nvar p = String(page || 1);\nvar kw = String(key || '');\nvar o = { keyword: kw, pageNum: p, pageSize: '20' };\nvar h = jySignHeaders(o);\nvar q = 'keyword=' + encodeURIComponent(kw) + '&pageNum=' + p + '&pageSize=20';\n'https://m.jysct15.com/api/mw-movie/anonymous/video/searchByWord?' + q + ',' + JSON.stringify({ headers: h });\n",
+    "coverDecodeJs": "result"
   },
   "看看鸭": {
     "bookSourceComment": "看看鸭（kankanya.me）影视书源。发现页 7 个分类；搜索可用；目录按线路分组；正文自动解析 kkyplayer 加密接口，打开章节页即在线播放（mp4 直链）。站点入口有人机验证（robot.php），书源内已实现自动过验证，失败时用内置 WebView 兜底。本站全站免登录，无登录墙章节，故未设置登录页。",
@@ -4751,12 +4752,60 @@
     "loginUrl": "",
     "mainJs": "",
     "respondTime": 180000,
-    "ruleBookInfo": "{\"name\":\"@js:(function(){var h=KKY.get(String(baseUrl||''));try{java.put('kky_html',h);}catch(e){}var m=h.match(/<h1[^>]*>([\\\\s\\\\S]*?)<\\\\/h1>/i);return m?KKY.txt(m[1]):'';})()\",\"author\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h||h.indexOf('module-info-item')<0){h=KKY.get(String(baseUrl||''));try{java.put('kky_html',h);}catch(e){}}var o=JSON.parse(KKY.bookInfo(h));return o.author;})()\",\"kind\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).kind;})()\",\"intro\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).intro;})()\",\"coverUrl\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).coverUrl;})()\",\"lastChapter\":\"@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).lastChapter;})()\",\"tocUrl\":\"\"}",
-    "ruleContent": "{\"content\":\"@js:(function(){var u=KKY.play(String(baseUrl||''),String(result||''));if(u&&u.length>20){return u+'#看看鸭在线播放：本集为 mp4 直链，打开章节页即由阅读 App 内置播放器自动在线播放；若卡顿或黑屏，请返回目录切换其它线路的同一集再试。';}return '本集暂未取到播放地址（解析失败或该线路已失效）。请返回目录切换其它线路的同一集重试。#看看鸭：播放地址解析失败。';})()\",\"nextContentUrl\":\"\"}",
-    "ruleExplore": "{\"bookList\":\".module-item\",\"name\":\"div.module-poster-item-title@text||div.module-card-item-title a@text\",\"author\":\"div.module-info-item-content@text\",\"kind\":\"div.module-card-item-class@text\",\"intro\":\"\",\"lastChapter\":\"div.module-item-note@text\",\"coverUrl\":\"img@data-original\",\"bookUrl\":\"a@href||@href\"}",
-    "ruleReview": "",
-    "ruleSearch": "{\"bookList\":\"div.module-card-item\",\"name\":\"div.module-card-item-title a@text\",\"author\":\"div.module-item-note@text\",\"kind\":\"div.module-card-item-class@text\",\"intro\":\"div.module-info-item-content@text\",\"lastChapter\":\"div.module-item-note@text\",\"coverUrl\":\"img@data-original\",\"bookUrl\":\"a.module-card-item-poster@href\"}",
-    "ruleToc": "{\"chapterList\":\"@js:(function(){var h=String(result||'');if(h.indexOf('module-play-list')<0){h=KKY.get(String(baseUrl||''));}return KKY.tocList(h);})()\",\"chapterName\":\"$.name\",\"chapterUrl\":\"$.url\",\"nextTocUrl\":\"\"}",
+    "ruleBookInfo": {
+      "author": "@js:(function(){var h=String(java.get('kky_html')||'');if(!h||h.indexOf('module-info-item')<0){h=KKY.get(String(baseUrl||''));try{java.put('kky_html',h);}catch(e){}}var o=JSON.parse(KKY.bookInfo(h));return o.author;})()",
+      "canReName": null,
+      "coverUrl": "@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).coverUrl;})()",
+      "downloadUrls": null,
+      "init": null,
+      "intro": "@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).intro;})()",
+      "kind": "@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).kind;})()",
+      "lastChapter": "@js:(function(){var h=String(java.get('kky_html')||'');if(!h){h=KKY.get(String(baseUrl||''));}return JSON.parse(KKY.bookInfo(h)).lastChapter;})()",
+      "name": "@js:(function(){var h=KKY.get(String(baseUrl||''));try{java.put('kky_html',h);}catch(e){}var m=h.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);return m?KKY.txt(m[1]):'';})()",
+      "tocUrl": "",
+      "updateTime": null,
+      "wordCount": null
+    },
+    "ruleContent": {
+      "content": "@js:(function(){\nvar u=KKY.play(String(baseUrl||''),String(result||''));\nif(!u||u.length<20){return '';}\nreturn JSON.stringify({url:u,httpHeaders:{'User-Agent':'Mozilla/5.0 (Linux; Android 13; Pixel 6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36','Referer':'https://www.kankanya.me/'}});\n})()"
+    },
+    "ruleExplore": {
+      "author": "div.module-info-item-content@text",
+      "bookList": ".module-item",
+      "bookUrl": "a@href||@href",
+      "coverUrl": "img@data-original",
+      "intro": "",
+      "kind": "div.module-card-item-class@text",
+      "lastChapter": "div.module-item-note@text",
+      "name": "div.module-poster-item-title@text||div.module-card-item-title a@text",
+      "updateTime": null,
+      "wordCount": null
+    },
+    "ruleSearch": {
+      "author": "div.module-item-note@text",
+      "bookList": "div.module-card-item",
+      "bookUrl": "a.module-card-item-poster@href",
+      "checkKeyWord": null,
+      "coverUrl": "img@data-original",
+      "intro": "div.module-info-item-content@text",
+      "kind": "div.module-card-item-class@text",
+      "lastChapter": "div.module-item-note@text",
+      "name": "div.module-card-item-title a@text",
+      "updateTime": null,
+      "wordCount": null
+    },
+    "ruleToc": {
+      "chapterList": "@js:(function(){var h=String(result||'');if(h.indexOf('module-play-list')<0){h=KKY.get(String(baseUrl||''));}return KKY.tocList(h);})()",
+      "chapterName": "$.name",
+      "chapterUrl": "$.url",
+      "formatJs": null,
+      "isPay": null,
+      "isVip": null,
+      "isVolume": null,
+      "nextTocUrl": "",
+      "preUpdateJs": null,
+      "updateTime": null
+    },
     "searchUrl": "@js:(function(){\nvar B='https://www.kankanya.me';\ntry{ KKY.verify(); }catch(e){}\nreturn B+'/search/-------------.html?wd='+encodeURIComponent(key);\n})()",
     "variableComment": "",
     "weight": "0"
