@@ -809,7 +809,7 @@
     "bookSourceGroup": "看视频",
     "bookSourceName": "全网高清影视（聚合版）",
     "bookSourceType": 4,
-    "bookSourceUrl": "api.w-e.vip",
+    "bookSourceUrl": "https://api.w-e.vip",
     "customButton": false,
     "customOrder": 0,
     "enabled": true,
