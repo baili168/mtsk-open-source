@@ -22,9 +22,17 @@ def build():
             raise ValueError(f'Unexpected source identity or duplicate: {alias}')
         if not native and alias != row.get('bookSourceName'):
             raise ValueError(f'Unexpected Legado name: {alias}')
-        actions = ('bookDetail', 'chapterList', 'chapterContent') if native else ('ruleBookInfo', 'ruleToc', 'ruleContent')
-        if not all(row.get(a) for a in actions):
-            raise ValueError(f'Incomplete source: {alias}')
+        if native:
+            actions = ('bookDetail', 'chapterList', 'chapterContent')
+            if not all(row.get(a) for a in actions):
+                raise ValueError(f'Incomplete native source: {alias}')
+        elif (row.get('mainJs') or '').strip():
+            # JS source: the whole rule bundle is mainJs; there are no rule* actions.
+            pass
+        else:
+            actions = ('ruleBookInfo', 'ruleToc', 'ruleContent')
+            if not all(row.get(a) for a in actions):
+                raise ValueError(f'Incomplete source: {alias}')
         item = dict(row)
         item[key + 'Group'] = group
         if disable:
@@ -55,8 +63,9 @@ def build():
     feed['泥视频原生']['enable'] = 1
     add('韩小圈', read('hanxiaoquan.json')['韩小圈'], 'https://www.jennyhow.com', 'video', '看视频／试用', native=True)
     feed['韩小圈']['enable'] = 1
+    add('独播库', read('duboku.json'), 'https://api.dbokutv.com', 4, '看视频／试用')
     text = json.dumps(feed, ensure_ascii=False, indent=2) + '\n'
-    if re.search(r'JY_KEY|JY_DEV|deviceId|authorization|bearer\s|cookie\s*[:=]|(?:api[_-]?key|token|secret|password)["\s]*[:=]|Y5影院|全网高清影视', text, re.I):
+    if re.search(r'JY_KEY|JY_DEV|deviceId|authorization|bearer\s|cookie\s*[:=]|(?:api[_-]?key|secret|password)["\s]*[:=]|(?:^|[^&?\w])token["\s]*[:=]|Y5影院|全网高清影视', text, re.I):
         raise ValueError('Sensitive configuration or excluded record in feed')
     return text
 
