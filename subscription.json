@@ -1053,7 +1053,8 @@
       "responseFormatType": "html",
       "title": "//a",
       "url": "//a/@href",
-      "validConfig": ""
+      "validConfig": "",
+      "requestInfo": "%@result"
     },
     "desc": "自写",
     "enable": 1,
@@ -1298,7 +1299,7 @@
     "bookDetail": {
       "actionID": "bookDetail",
       "cat": "//meta[@property=\"og:novel:category\"]/@content",
-      "cover": "//meta[@property=\"og:image\"]/@content",
+      "cover": "//*[contains(@class,'book-cover-blur')]/@src||//img/@src||//meta[@property='og:image']/@content",
       "desc": "//meta[@property=\"og:description\"]/@content",
       "host": "http://www.mhtbook.cc",
       "httpHeaders": {
@@ -1318,7 +1319,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1342,7 +1343,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1365,7 +1366,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1388,7 +1389,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1411,7 +1412,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1434,7 +1435,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1457,7 +1458,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1480,7 +1481,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1503,7 +1504,7 @@
         "author": "//p/strong[1]/span",
         "bookName": "//h2",
         "cat": "//p/strong[2]/span",
-        "cover": "//img/@src",
+        "cover": "//img/@src||//img/@_src",
         "desc": "//a[2]/text()",
         "detailUrl": "//div/a[1]/@href",
         "host": "http://www.mhtbook.cc",
@@ -1967,7 +1968,7 @@
   "斋书苑": {
     "bookDetail": {
       "actionID": "bookDetail",
-      "host": "http://www.zsyxs.cc",
+      "host": "http://www.zhaishulou.cc",
       "JSParser": "function functionName(config, params, result) {\n\n    result = result.replace(/<meta.*?charset=.*?>/i, \"\")\n    let xml = params.nativeTool.XPathParserWithSource(result)\n    let info = params.queryInfo\n    info.cover = xpath(xml, `//*[@*=\"og:image\"]/@content`)\n    info.desc = xpath(xml, `//*[@*=\"info-main-intro\"]`).replace(/[\\r\\n]/g, \" \")\n    info.cat = xpath(xml, `//*[@*=\"og:novel:category\"]/@content`)\n    info.status = xpath(xml, `//*[@*=\"og:novel:status\"]/@content`)\n    //info.WordCount = xpath(xml, ``)\n    info.lastChapterTitle = xpath(xml, `//*[@*=\"og:novel:lastest_chapter_name\"]/@content`)\n    return info\n    function xpath(item, path) {\n        if (path.length > 0 && item.queryWithXPath(path).length > 0) {\n            return item.queryWithXPath(path)[0].content()\n        }\n        return undefined\n    }\n}",
       "parserID": "DOM",
       "validConfig": ""
@@ -1981,14 +1982,14 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30,
           "requestFilters": "_type\n玄幻小说::xuanhuan\n武侠仙侠::wuxia\n都市小说::dushi\n网游竞技::wangyou\n穿越小说::chuanyue\n科幻小说::kehuan\n悬疑推理::xuanyi\n其他小说::qita"
         },
         "parserID": "DOM",
-        "requestInfo": "@js:\nlet {_type}=params.filters\nlet url=`http://www.zsyxs.cc/category/${_type}_${params.pageIndex}.html`;\n\nreturn {url:url,'httpHeaders':config.httpHeaders}",
+        "requestInfo": "@js:\nlet {_type}=params.filters\nlet url=`http://www.zhaishulou.cc/category/${_type}_${params.pageIndex}.html`;\n\nreturn {url:url,'httpHeaders':config.httpHeaders}",
         "responseFormatType": "html",
         "validConfig": ""
       },
@@ -2000,13 +2001,13 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30
         },
         "parserID": "DOM",
-        "requestInfo": "http://www.zsyxs.cc/category/xuanhuan_%@pageIndex.html",
+        "requestInfo": "http://www.zhaishulou.cc/category/xuanhuan_%@pageIndex.html",
         "responseFormatType": "html",
         "validConfig": ""
       },
@@ -2018,13 +2019,13 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30
         },
         "parserID": "DOM",
-        "requestInfo": "http://www.zsyxs.cc/category/wuxia_%@pageIndex.html",
+        "requestInfo": "http://www.zhaishulou.cc/category/wuxia_%@pageIndex.html",
         "responseFormatType": "html",
         "validConfig": ""
       },
@@ -2036,13 +2037,13 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30
         },
         "parserID": "DOM",
-        "requestInfo": "http://www.zsyxs.cc/category/dushi_%@pageIndex.html",
+        "requestInfo": "http://www.zhaishulou.cc/category/dushi_%@pageIndex.html",
         "responseFormatType": "html",
         "validConfig": ""
       },
@@ -2054,13 +2055,13 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30
         },
         "parserID": "DOM",
-        "requestInfo": "http://www.zsyxs.cc/category/wangyou_%@pageIndex.html",
+        "requestInfo": "http://www.zhaishulou.cc/category/wangyou_%@pageIndex.html",
         "responseFormatType": "html",
         "validConfig": ""
       },
@@ -2072,13 +2073,13 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30
         },
         "parserID": "DOM",
-        "requestInfo": "http://www.zsyxs.cc/category/chuanyue_%@pageIndex.html",
+        "requestInfo": "http://www.zhaishulou.cc/category/chuanyue_%@pageIndex.html",
         "responseFormatType": "html",
         "validConfig": ""
       },
@@ -2090,13 +2091,13 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30
         },
         "parserID": "DOM",
-        "requestInfo": "http://www.zsyxs.cc/category/kehuan_%@pageIndex.html",
+        "requestInfo": "http://www.zhaishulou.cc/category/kehuan_%@pageIndex.html",
         "responseFormatType": "html",
         "validConfig": ""
       },
@@ -2108,13 +2109,13 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30
         },
         "parserID": "DOM",
-        "requestInfo": "http://www.zsyxs.cc/category/xuanyi_%@pageIndex.html",
+        "requestInfo": "http://www.zhaishulou.cc/category/xuanyi_%@pageIndex.html",
         "responseFormatType": "html",
         "validConfig": ""
       },
@@ -2126,13 +2127,13 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zsyxs.cc",
+        "host": "http://www.zhaishulou.cc",
         "list": "//div[@class=\"category-div\"]/div",
         "moreKeys": {
           "pageSize": 30
         },
         "parserID": "DOM",
-        "requestInfo": "http://www.zsyxs.cc/category/qita_%@pageIndex.html",
+        "requestInfo": "http://www.zhaishulou.cc/category/qita_%@pageIndex.html",
         "responseFormatType": "html",
         "validConfig": ""
       }
@@ -2140,7 +2141,7 @@
     "chapterContent": {
       "actionID": "chapterContent",
       "content": "//*[@class=\"content\"]/p",
-      "host": "http://www.zsyxs.cc",
+      "host": "http://www.zhaishulou.cc",
       "moreKeys": {
         "maxPage": 70
       },
@@ -2151,7 +2152,7 @@
     },
     "chapterList": {
       "actionID": "chapterList",
-      "host": "http://www.zsyxs.cc",
+      "host": "http://www.zhaishulou.cc",
       "list": "(//*[@class=\"info-chapters flex flex-wrap\"])[2]/a",
       "parserID": "DOM",
       "responseFormatType": "html",
@@ -2163,7 +2164,7 @@
     "desc": "🧸",
     "enable": 1,
     "lastModifyTime": "1749818012.732780",
-    "loginUrl": "http://www.zsyxs.cc",
+    "loginUrl": "http://www.zhaishulou.cc",
     "miniAppVersion": "2.53.2",
     "relatedWord": {
       "actionID": "relatedWord",
@@ -2176,7 +2177,7 @@
       "cover": "//img/@data-original",
       "desc": "//div[@class=\"intro indent\"]",
       "detailUrl": "//div[1]/a/@href",
-      "host": "http://www.zsyxs.cc",
+      "host": "http://www.zhaishulou.cc",
       "list": "//div[@class=\"category-div\"]/div",
       "parserID": "DOM",
       "requestInfo": "@js:\nlet hp = {\n    \"searchkey\": params.keyWord,\n}\nlet js = `\n    // 获取搜索关键字\n    let key = document.URL.split(\"searchkey=\").pop();\n    // 获取二次请求的链接\n    let url = document.body.innerHTML.toString().match(/action=\"(.*?)\"/)[1];\n    // 拼接最终的 URL\n    let finalUrl = url + \"?searchkey=\" + key;\n     let xhr = new XMLHttpRequest()\n    xhr.open(\"GET\", finalUrl, false)\n    xhr.setRequestHeader(\"Content-Type\", \"application/x-www-form-urlencoded\")\n    xhr.send()\n    xhr.responseText\n`\nreturn {\n    \"url\": config.host,\n    \"webView\": 1,\n    \"webViewJs\": js,\n    //\"webViewSkipUrls\": [\"js\"],\n    \"httpParams\": hp,\n    \"forbidCookie\": true,\n    \"cacheTime\": 600\n}",
@@ -2201,7 +2202,7 @@
       "parserID": "DOM"
     },
     "sourceName": "斋书苑",
-    "sourceUrl": "http://www.zsyxs.cc",
+    "sourceUrl": "http://www.zhaishulou.cc",
     "weight": "5555",
     "sourceGroup": "小说",
     "sourceType": "text"
