@@ -1992,22 +1992,147 @@
     },
     "shudanList": {},
     "bookWorld": {
-      "分类": {
+      "玄幻小说": {
         "author": "//span",
         "responseFormatType": "html",
         "bookName": "//h3",
         "desc": "//div[@class=\"intro indent\"]",
-        "requestInfo": "@js:\nlet {_type}=params.filters\nlet url=`http://www.zsyxs.cc/category/${_type}_${params.pageIndex}.html`;\n\nreturn {url:url,'httpHeaders':config.httpHeaders}",
+        "requestInfo": "http://www.zsyxs.cc/category/xuanhuan_%@pageIndex.html",
         "host": "http://www.zsyxs.cc",
         "actionID": "bookWorld",
         "detailUrl": "//div[1]/a/@href",
         "cover": "//img/@data-original",
         "moreKeys": {
-          "pageSize": 30,
-          "requestFilters": "_type\n玄幻小说::xuanhuan\n武侠仙侠::wuxia\n都市小说::dushi\n网游竞技::wangyou\n穿越小说::chuanyue\n科幻小说::kehuan\n悬疑推理::xuanyi\n其他小说::qita"
+          "pageSize": 30
         },
         "parserID": "DOM",
         "_sIndex": 0,
+        "list": "//div[@class=\"category-div\"]/div",
+        "validConfig": ""
+      },
+      "武侠仙侠": {
+        "author": "//span",
+        "responseFormatType": "html",
+        "bookName": "//h3",
+        "desc": "//div[@class=\"intro indent\"]",
+        "requestInfo": "http://www.zsyxs.cc/category/wuxia_%@pageIndex.html",
+        "host": "http://www.zsyxs.cc",
+        "actionID": "bookWorld",
+        "detailUrl": "//div[1]/a/@href",
+        "cover": "//img/@data-original",
+        "moreKeys": {
+          "pageSize": 30
+        },
+        "parserID": "DOM",
+        "_sIndex": 1,
+        "list": "//div[@class=\"category-div\"]/div",
+        "validConfig": ""
+      },
+      "都市小说": {
+        "author": "//span",
+        "responseFormatType": "html",
+        "bookName": "//h3",
+        "desc": "//div[@class=\"intro indent\"]",
+        "requestInfo": "http://www.zsyxs.cc/category/dushi_%@pageIndex.html",
+        "host": "http://www.zsyxs.cc",
+        "actionID": "bookWorld",
+        "detailUrl": "//div[1]/a/@href",
+        "cover": "//img/@data-original",
+        "moreKeys": {
+          "pageSize": 30
+        },
+        "parserID": "DOM",
+        "_sIndex": 2,
+        "list": "//div[@class=\"category-div\"]/div",
+        "validConfig": ""
+      },
+      "网游竞技": {
+        "author": "//span",
+        "responseFormatType": "html",
+        "bookName": "//h3",
+        "desc": "//div[@class=\"intro indent\"]",
+        "requestInfo": "http://www.zsyxs.cc/category/wangyou_%@pageIndex.html",
+        "host": "http://www.zsyxs.cc",
+        "actionID": "bookWorld",
+        "detailUrl": "//div[1]/a/@href",
+        "cover": "//img/@data-original",
+        "moreKeys": {
+          "pageSize": 30
+        },
+        "parserID": "DOM",
+        "_sIndex": 3,
+        "list": "//div[@class=\"category-div\"]/div",
+        "validConfig": ""
+      },
+      "穿越小说": {
+        "author": "//span",
+        "responseFormatType": "html",
+        "bookName": "//h3",
+        "desc": "//div[@class=\"intro indent\"]",
+        "requestInfo": "http://www.zsyxs.cc/category/chuanyue_%@pageIndex.html",
+        "host": "http://www.zsyxs.cc",
+        "actionID": "bookWorld",
+        "detailUrl": "//div[1]/a/@href",
+        "cover": "//img/@data-original",
+        "moreKeys": {
+          "pageSize": 30
+        },
+        "parserID": "DOM",
+        "_sIndex": 4,
+        "list": "//div[@class=\"category-div\"]/div",
+        "validConfig": ""
+      },
+      "科幻小说": {
+        "author": "//span",
+        "responseFormatType": "html",
+        "bookName": "//h3",
+        "desc": "//div[@class=\"intro indent\"]",
+        "requestInfo": "http://www.zsyxs.cc/category/kehuan_%@pageIndex.html",
+        "host": "http://www.zsyxs.cc",
+        "actionID": "bookWorld",
+        "detailUrl": "//div[1]/a/@href",
+        "cover": "//img/@data-original",
+        "moreKeys": {
+          "pageSize": 30
+        },
+        "parserID": "DOM",
+        "_sIndex": 5,
+        "list": "//div[@class=\"category-div\"]/div",
+        "validConfig": ""
+      },
+      "悬疑推理": {
+        "author": "//span",
+        "responseFormatType": "html",
+        "bookName": "//h3",
+        "desc": "//div[@class=\"intro indent\"]",
+        "requestInfo": "http://www.zsyxs.cc/category/xuanyi_%@pageIndex.html",
+        "host": "http://www.zsyxs.cc",
+        "actionID": "bookWorld",
+        "detailUrl": "//div[1]/a/@href",
+        "cover": "//img/@data-original",
+        "moreKeys": {
+          "pageSize": 30
+        },
+        "parserID": "DOM",
+        "_sIndex": 6,
+        "list": "//div[@class=\"category-div\"]/div",
+        "validConfig": ""
+      },
+      "其他小说": {
+        "author": "//span",
+        "responseFormatType": "html",
+        "bookName": "//h3",
+        "desc": "//div[@class=\"intro indent\"]",
+        "requestInfo": "http://www.zsyxs.cc/category/qita_%@pageIndex.html",
+        "host": "http://www.zsyxs.cc",
+        "actionID": "bookWorld",
+        "detailUrl": "//div[1]/a/@href",
+        "cover": "//img/@data-original",
+        "moreKeys": {
+          "pageSize": 30
+        },
+        "parserID": "DOM",
+        "_sIndex": 7,
         "list": "//div[@class=\"category-div\"]/div",
         "validConfig": ""
       }
