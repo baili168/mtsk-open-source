@@ -3616,7 +3616,7 @@
     "bookDetail": {
       "actionID": "bookDetail",
       "cat": "//*[@*=\"og:novel:category\"]/@content",
-      "cover": "//*[@*=\"og:image\"]/@content",
+      "cover": "//*[@*=\"og:image\"]/@content||//meta[@property=\"og:image\"]/@content||//img/@src",
       "desc": "//*[@*=\"og:description\"]/@content\n||@js:\r\nreturn result.replace(/[\\r\\n]|简介：/g, \" \")",
       "host": "https://m.touwz.org",
       "httpHeaders": {
@@ -3828,7 +3828,7 @@
     "bookDetail": {
       "actionID": "bookDetail",
       "cat": "//div[@class=\"book-describe\"]/p[1]/text()",
-      "cover": "//div[@class=\"book-img\"]/img/@src",
+      "cover": "//div[@class=\"book-img\"]/img/@src||//img/@src",
       "desc": "//div[@class=\"describe-html\"]/p",
       "host": "https://luoxiadushu.com",
       "parserID": "DOM",
