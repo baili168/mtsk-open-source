@@ -2093,7 +2093,7 @@
       "parserID": "DOM"
     },
     "weight": "5555",
-    "sourceName": "斋书苑",
+    "sourceName": "斋书苑（视网络）",
     "sourceUrl": "http://www.zsyxs.cc",
     "miniAppVersion": "2.53.2",
     "shudanDetail": {
@@ -3402,7 +3402,7 @@
       "actionID": "shupingList",
       "parserID": "DOM"
     },
-    "sourceName": "69书吧",
+    "sourceName": "69书吧（403）",
     "sourceUrl": "https://www.69shuba.com",
     "weight": "9999",
     "sourceGroup": "小说",
@@ -4374,7 +4374,7 @@
       "actionID": "shupingList",
       "parserID": "DOM"
     },
-    "sourceName": "格格党",
+    "sourceName": "格格党（需代理）",
     "sourceUrl": "https://www.alshuan.com",
     "weight": "9999",
     "sourceGroup": "小说",
@@ -4547,7 +4547,7 @@
       "actionID": "shupingList",
       "parserID": "DOM"
     },
-    "sourceName": "夜读集",
+    "sourceName": "夜读集（需代理）",
     "sourceUrl": "https://www.yeduji.com",
     "weight": "9999",
     "sourceGroup": "小说",
