@@ -1966,244 +1966,100 @@
     "sourceType": "text"
   },
   "斋书苑": {
-    "bookDetail": {
-      "actionID": "bookDetail",
-      "host": "http://www.zhaishulou.cc",
-      "JSParser": "function functionName(config, params, result) {\n\n    result = result.replace(/<meta.*?charset=.*?>/i, \"\")\n    let xml = params.nativeTool.XPathParserWithSource(result)\n    let info = params.queryInfo\n    info.cover = xpath(xml, `//*[@*=\"og:image\"]/@content`)\n    info.desc = xpath(xml, `//*[@*=\"info-main-intro\"]`).replace(/[\\r\\n]/g, \" \")\n    info.cat = xpath(xml, `//*[@*=\"og:novel:category\"]/@content`)\n    info.status = xpath(xml, `//*[@*=\"og:novel:status\"]/@content`)\n    //info.WordCount = xpath(xml, ``)\n    info.lastChapterTitle = xpath(xml, `//*[@*=\"og:novel:lastest_chapter_name\"]/@content`)\n    return info\n    function xpath(item, path) {\n        if (path.length > 0 && item.queryWithXPath(path).length > 0) {\n            return item.queryWithXPath(path)[0].content()\n        }\n        return undefined\n    }\n}",
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "content": "//*[@class=\"content\"]/p",
+      "validConfig": "",
+      "moreKeys": {
+        "maxPage": 70
+      },
+      "host": "http://www.zsyxs.cc",
+      "responseFormatType": "html",
       "parserID": "DOM",
-      "validConfig": ""
+      "nextPageUrl": "//a[contains(text(),'下一页')]/@href"
     },
+    "enable": 1,
+    "shupingList": {
+      "actionID": "shupingList",
+      "parserID": "DOM"
+    },
+    "bookDetail": {
+      "validConfig": "",
+      "JSParser": "function functionName(config, params, result) {\n\n    result = result.replace(/<meta.*?charset=.*?>/i, \"\")\n    let xml = params.nativeTool.XPathParserWithSource(result)\n    let info = params.queryInfo\n    info.cover = xpath(xml, `//*[@*=\"og:image\"]/@content`)\n    info.desc = xpath(xml, `//*[@*=\"info-main-intro\"]`).replace(/[\\r\\n]/g, \" \")\n    info.cat = xpath(xml, `//*[@*=\"og:novel:category\"]/@content`)\n    info.status = xpath(xml, `//*[@*=\"og:novel:status\"]/@content`)\n    //info.WordCount = xpath(xml, ``)\n    info.lastChapterTitle = xpath(xml, `//*[@*=\"og:novel:lastest_chapter_name\"]/@content`)\n    return info\n    function xpath(item, path) {\n        if (path.length > 0 && item.queryWithXPath(path).length > 0) {\n            return item.queryWithXPath(path)[0].content()\n        }\n        return undefined\n    }\n}",
+      "host": "http://www.zsyxs.cc",
+      "parserID": "DOM",
+      "actionID": "bookDetail"
+    },
+    "shudanList": {},
     "bookWorld": {
       "分类": {
-        "_sIndex": 0,
-        "actionID": "bookWorld",
         "author": "//span",
+        "responseFormatType": "html",
         "bookName": "//h3",
-        "cover": "//img/@data-original",
         "desc": "//div[@class=\"intro indent\"]",
+        "requestInfo": "@js:\nlet {_type}=params.filters\nlet url=`http://www.zsyxs.cc/category/${_type}_${params.pageIndex}.html`;\n\nreturn {url:url,'httpHeaders':config.httpHeaders}",
+        "host": "http://www.zsyxs.cc",
+        "actionID": "bookWorld",
         "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
-        "list": "//div[@class=\"category-div\"]/div",
+        "cover": "//img/@data-original",
         "moreKeys": {
           "pageSize": 30,
           "requestFilters": "_type\n玄幻小说::xuanhuan\n武侠仙侠::wuxia\n都市小说::dushi\n网游竞技::wangyou\n穿越小说::chuanyue\n科幻小说::kehuan\n悬疑推理::xuanyi\n其他小说::qita"
         },
         "parserID": "DOM",
-        "requestInfo": "@js:\nlet {_type}=params.filters\nlet url=`http://www.zhaishulou.cc/category/${_type}_${params.pageIndex}.html`;\n\nreturn {url:url,'httpHeaders':config.httpHeaders}",
-        "responseFormatType": "html",
-        "validConfig": ""
-      },
-      "玄幻": {
-        "_sIndex": 1,
-        "actionID": "bookWorld",
-        "author": "//span",
-        "bookName": "//h3",
-        "cover": "//img/@data-original",
-        "desc": "//div[@class=\"intro indent\"]",
-        "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
+        "_sIndex": 0,
         "list": "//div[@class=\"category-div\"]/div",
-        "moreKeys": {
-          "pageSize": 30
-        },
-        "parserID": "DOM",
-        "requestInfo": "http://www.zhaishulou.cc/category/xuanhuan_%@pageIndex.html",
-        "responseFormatType": "html",
-        "validConfig": ""
-      },
-      "武侠仙侠": {
-        "_sIndex": 2,
-        "actionID": "bookWorld",
-        "author": "//span",
-        "bookName": "//h3",
-        "cover": "//img/@data-original",
-        "desc": "//div[@class=\"intro indent\"]",
-        "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
-        "list": "//div[@class=\"category-div\"]/div",
-        "moreKeys": {
-          "pageSize": 30
-        },
-        "parserID": "DOM",
-        "requestInfo": "http://www.zhaishulou.cc/category/wuxia_%@pageIndex.html",
-        "responseFormatType": "html",
-        "validConfig": ""
-      },
-      "都市": {
-        "_sIndex": 3,
-        "actionID": "bookWorld",
-        "author": "//span",
-        "bookName": "//h3",
-        "cover": "//img/@data-original",
-        "desc": "//div[@class=\"intro indent\"]",
-        "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
-        "list": "//div[@class=\"category-div\"]/div",
-        "moreKeys": {
-          "pageSize": 30
-        },
-        "parserID": "DOM",
-        "requestInfo": "http://www.zhaishulou.cc/category/dushi_%@pageIndex.html",
-        "responseFormatType": "html",
-        "validConfig": ""
-      },
-      "网游竞技": {
-        "_sIndex": 4,
-        "actionID": "bookWorld",
-        "author": "//span",
-        "bookName": "//h3",
-        "cover": "//img/@data-original",
-        "desc": "//div[@class=\"intro indent\"]",
-        "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
-        "list": "//div[@class=\"category-div\"]/div",
-        "moreKeys": {
-          "pageSize": 30
-        },
-        "parserID": "DOM",
-        "requestInfo": "http://www.zhaishulou.cc/category/wangyou_%@pageIndex.html",
-        "responseFormatType": "html",
-        "validConfig": ""
-      },
-      "穿越": {
-        "_sIndex": 5,
-        "actionID": "bookWorld",
-        "author": "//span",
-        "bookName": "//h3",
-        "cover": "//img/@data-original",
-        "desc": "//div[@class=\"intro indent\"]",
-        "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
-        "list": "//div[@class=\"category-div\"]/div",
-        "moreKeys": {
-          "pageSize": 30
-        },
-        "parserID": "DOM",
-        "requestInfo": "http://www.zhaishulou.cc/category/chuanyue_%@pageIndex.html",
-        "responseFormatType": "html",
-        "validConfig": ""
-      },
-      "科幻": {
-        "_sIndex": 6,
-        "actionID": "bookWorld",
-        "author": "//span",
-        "bookName": "//h3",
-        "cover": "//img/@data-original",
-        "desc": "//div[@class=\"intro indent\"]",
-        "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
-        "list": "//div[@class=\"category-div\"]/div",
-        "moreKeys": {
-          "pageSize": 30
-        },
-        "parserID": "DOM",
-        "requestInfo": "http://www.zhaishulou.cc/category/kehuan_%@pageIndex.html",
-        "responseFormatType": "html",
-        "validConfig": ""
-      },
-      "悬疑推理": {
-        "_sIndex": 7,
-        "actionID": "bookWorld",
-        "author": "//span",
-        "bookName": "//h3",
-        "cover": "//img/@data-original",
-        "desc": "//div[@class=\"intro indent\"]",
-        "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
-        "list": "//div[@class=\"category-div\"]/div",
-        "moreKeys": {
-          "pageSize": 30
-        },
-        "parserID": "DOM",
-        "requestInfo": "http://www.zhaishulou.cc/category/xuanyi_%@pageIndex.html",
-        "responseFormatType": "html",
-        "validConfig": ""
-      },
-      "其他": {
-        "_sIndex": 8,
-        "actionID": "bookWorld",
-        "author": "//span",
-        "bookName": "//h3",
-        "cover": "//img/@data-original",
-        "desc": "//div[@class=\"intro indent\"]",
-        "detailUrl": "//div[1]/a/@href",
-        "host": "http://www.zhaishulou.cc",
-        "list": "//div[@class=\"category-div\"]/div",
-        "moreKeys": {
-          "pageSize": 30
-        },
-        "parserID": "DOM",
-        "requestInfo": "http://www.zhaishulou.cc/category/qita_%@pageIndex.html",
-        "responseFormatType": "html",
         "validConfig": ""
       }
     },
-    "chapterContent": {
-      "actionID": "chapterContent",
-      "content": "//*[@class=\"content\"]/p",
-      "host": "http://www.zhaishulou.cc",
-      "moreKeys": {
-        "maxPage": 70
-      },
-      "nextPageUrl": "//a[contains(text(),'下一页')]/@href",
-      "parserID": "DOM",
-      "responseFormatType": "html",
-      "validConfig": ""
-    },
-    "chapterList": {
-      "actionID": "chapterList",
-      "host": "http://www.zhaishulou.cc",
-      "list": "(//*[@class=\"info-chapters flex flex-wrap\"])[2]/a",
-      "parserID": "DOM",
-      "responseFormatType": "html",
-      "title": "//a",
-      "updateTime": "//meta[@property=\"og:novel:update_time\"]/@content",
-      "url": "//a/@href",
-      "validConfig": ""
-    },
-    "desc": "🧸",
-    "enable": 1,
-    "lastModifyTime": "1749818012.732780",
-    "loginUrl": "http://www.zhaishulou.cc",
-    "miniAppVersion": "2.53.2",
+    "loginUrl": "http://www.zsyxs.cc",
     "relatedWord": {
       "actionID": "relatedWord",
       "parserID": "DOM"
     },
-    "searchBook": {
-      "actionID": "searchBook",
-      "author": "//span",
-      "bookName": "//h3",
-      "cover": "//img/@data-original",
-      "desc": "//div[@class=\"intro indent\"]",
-      "detailUrl": "//div[1]/a/@href",
-      "host": "http://www.zhaishulou.cc",
-      "list": "//div[@class=\"category-div\"]/div",
-      "parserID": "DOM",
-      "requestInfo": "@js:\nlet hp = {\n    \"searchkey\": params.keyWord,\n}\nlet js = `\n    // 获取搜索关键字\n    let key = document.URL.split(\"searchkey=\").pop();\n    // 获取二次请求的链接\n    let url = document.body.innerHTML.toString().match(/action=\"(.*?)\"/)[1];\n    // 拼接最终的 URL\n    let finalUrl = url + \"?searchkey=\" + key;\n     let xhr = new XMLHttpRequest()\n    xhr.open(\"GET\", finalUrl, false)\n    xhr.setRequestHeader(\"Content-Type\", \"application/x-www-form-urlencoded\")\n    xhr.send()\n    xhr.responseText\n`\nreturn {\n    \"url\": config.host,\n    \"webView\": 1,\n    \"webViewJs\": js,\n    //\"webViewSkipUrls\": [\"js\"],\n    \"httpParams\": hp,\n    \"forbidCookie\": true,\n    \"cacheTime\": 600\n}",
-      "responseFormatType": "html",
-      "validConfig": ""
+    "weight": "5555",
+    "sourceName": "斋书苑",
+    "sourceUrl": "http://www.zsyxs.cc",
+    "miniAppVersion": "2.53.2",
+    "shudanDetail": {
+      "actionID": "shudanDetail",
+      "parserID": "DOM"
+    },
+    "desc": "🧸",
+    "lastModifyTime": "1749818012.732780",
+    "shupingHome": {
+      "actionID": "shupingHome",
+      "parserID": "DOM"
     },
     "searchShudan": {
       "actionID": "searchShudan",
       "parserID": "DOM"
     },
-    "shudanDetail": {
-      "actionID": "shudanDetail",
+    "searchBook": {
+      "author": "//span",
+      "responseFormatType": "html",
+      "bookName": "//h3",
+      "desc": "//div[@class=\"intro indent\"]",
+      "requestInfo": "@js:\nlet hp = {\n    \"searchkey\": params.keyWord,\n}\nlet js = `\n    // 获取搜索关键字\n    let key = document.URL.split(\"searchkey=\").pop();\n    // 获取二次请求的链接\n    let url = document.body.innerHTML.toString().match(/action=\"(.*?)\"/)[1];\n    // 拼接最终的 URL\n    let finalUrl = url + \"?searchkey=\" + key;\n     let xhr = new XMLHttpRequest()\n    xhr.open(\"GET\", finalUrl, false)\n    xhr.setRequestHeader(\"Content-Type\", \"application/x-www-form-urlencoded\")\n    xhr.send()\n    xhr.responseText\n`\nreturn {\n    \"url\": config.host,\n    \"webView\": 1,\n    \"webViewJs\": js,\n    //\"webViewSkipUrls\": [\"js\"],\n    \"httpParams\": hp,\n    \"forbidCookie\": true,\n    \"cacheTime\": 600\n}",
+      "host": "http://www.zsyxs.cc",
+      "actionID": "searchBook",
+      "detailUrl": "//div[1]/a/@href",
+      "cover": "//img/@data-original",
+      "validConfig": "",
+      "list": "//div[@class=\"category-div\"]/div",
       "parserID": "DOM"
     },
-    "shudanList": {},
-    "shupingHome": {
-      "actionID": "shupingHome",
-      "parserID": "DOM"
+    "chapterList": {
+      "actionID": "chapterList",
+      "validConfig": "",
+      "updateTime": "//meta[@property=\"og:novel:update_time\"]/@content",
+      "title": "//a",
+      "host": "http://www.zsyxs.cc",
+      "list": "(//*[@class=\"info-chapters flex flex-wrap\"])[2]/a",
+      "responseFormatType": "html",
+      "parserID": "DOM",
+      "url": "//a/@href"
     },
-    "shupingList": {
-      "actionID": "shupingList",
-      "parserID": "DOM"
-    },
-    "sourceName": "斋书苑",
-    "sourceUrl": "http://www.zhaishulou.cc",
-    "weight": "5555",
     "sourceGroup": "小说",
     "sourceType": "text"
   },
