@@ -1,0 +1,71 @@
+# 红笺书源网络分流
+# 默认策略：直连；只有标记 PROXY 的域名需要代理
+# Loon 中把 PROXY 换成你实际的代理策略组名
+
+# ===== 需要代理 =====
+DOMAIN-SUFFIX,weishitv.xyz,PROXY
+DOMAIN-SUFFIX,yeduji.com,PROXY
+DOMAIN-SUFFIX,alshuan.com,PROXY
+DOMAIN-SUFFIX,geged.org,PROXY
+
+# ===== 直连：小说 =====
+DOMAIN-SUFFIX,min-yuan.com,DIRECT
+DOMAIN-SUFFIX,sudugu520.com,DIRECT
+DOMAIN-SUFFIX,sudugu.cc,DIRECT
+DOMAIN-SUFFIX,idejian.com,DIRECT
+DOMAIN-SUFFIX,mhtbook.cc,DIRECT
+DOMAIN-SUFFIX,img.mhtbook.cc,DIRECT
+DOMAIN-SUFFIX,douyinxs.com,DIRECT
+DOMAIN-SUFFIX,zsyxs.cc,DIRECT
+DOMAIN-SUFFIX,zhaishulou.cc,DIRECT
+DOMAIN-SUFFIX,img.zhaishulou.cc,DIRECT
+DOMAIN-SUFFIX,libahao2.com,DIRECT
+DOMAIN-SUFFIX,uaa3.com,DIRECT
+DOMAIN-SUFFIX,69shuba.com,DIRECT
+DOMAIN-SUFFIX,bcshuku.com,DIRECT
+DOMAIN-SUFFIX,touwz.org,DIRECT
+DOMAIN-SUFFIX,img.touwz.org,DIRECT
+DOMAIN-SUFFIX,luoxiadushu.com,DIRECT
+DOMAIN-SUFFIX,buondua.com,DIRECT
+DOMAIN-SUFFIX,api-bc.wtzw.com,DIRECT
+DOMAIN-SUFFIX,novel.html5.qq.com,DIRECT
+DOMAIN-SUFFIX,so.html5.qq.com,DIRECT
+DOMAIN-SUFFIX,bookshelf.html5.qq.com,DIRECT
+DOMAIN-SUFFIX,imagev2.xmcdn.com,DIRECT
+DOMAIN-SUFFIX,sangtacviet.com,DIRECT
+DOMAIN-SUFFIX,tingyoufm.com,DIRECT
+
+# ===== 直连：雨鹿动态服务 =====
+DOMAIN-SUFFIX,wendulou.com,DIRECT
+DOMAIN-SUFFIX,xiangxung.com,DIRECT
+DOMAIN-SUFFIX,hezongxi.com,DIRECT
+DOMAIN-SUFFIX,feixianai.com,DIRECT
+DOMAIN-SUFFIX,dafenunsu.com,DIRECT
+DOMAIN-SUFFIX,yutinglu.com,DIRECT
+
+# ===== 直连：漫画 =====
+DOMAIN-SUFFIX,mkzhan.com,DIRECT
+DOMAIN-SUFFIX,mkzcdn.com,DIRECT
+DOMAIN-SUFFIX,oss.mkzcdn.com,DIRECT
+DOMAIN-SUFFIX,wzd1.cc,DIRECT
+DOMAIN-SUFFIX,jjmhw13.one,DIRECT
+DOMAIN-SUFFIX,g-mh.org,DIRECT
+
+# ===== 直连：视频 =====
+DOMAIN-SUFFIX,qivod.com,DIRECT
+DOMAIN-SUFFIX,nivod.cc,DIRECT
+DOMAIN-SUFFIX,jennyhow.com,DIRECT
+DOMAIN-SUFFIX,dbokutv.com,DIRECT
+DOMAIN-SUFFIX,dbku.tv,DIRECT
+DOMAIN-SUFFIX,duboku.io,DIRECT
+DOMAIN-SUFFIX,hmgdm.com,DIRECT
+DOMAIN-SUFFIX,555dy3.com,DIRECT
+DOMAIN-SUFFIX,w-e.vip,DIRECT
+DOMAIN-SUFFIX,fe-spark.cn,DIRECT
+DOMAIN-SUFFIX,jysct15.com,DIRECT
+DOMAIN-SUFFIX,blbtgg.com,DIRECT
+DOMAIN-SUFFIX,3688baihuo.com,DIRECT
+DOMAIN-SUFFIX,kankanya.me,DIRECT
+DOMAIN-SUFFIX,cmecloud.cn,DIRECT
+DOMAIN-SUFFIX,doubanic.com,DIRECT
+
