@@ -5451,7 +5451,7 @@
     "weight": "1",
     "miniAppVersion": "2.56.1",
     "lastModifyTime": "1797791042",
-    "sourceComment": "B41/XBS候选。站点页面为 bmddm.com；目录/详情/搜索/发现结构按2026-12-20 live样本编写。播放页先由WebView执行黑猫脚本，再跟进hm_playfram，B41 mediaResolver尝试从player页嗅探m3u8/mpd/mp4或读取video.src。媒体实际URL尚未从站点取得，WAF/播放器链待B41真机验证。",
+    "sourceComment": "2026-12-20 直连样本：搜索/分类/详情/目录/封面 HTTP 200；播放页 iframe 依赖站点脚本生成。规则使用 B41 WebView 执行脚本、抽取 iframe 状态，并由 mediaResolver 跟进一层、嗅探 m3u8/mpd/mp4。实际媒体地址与 AVPlayer 播放尚未验收。",
     "httpHeaders": {
       "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1",
       "Referer": "https://www.bmddm.com/",
@@ -5506,9 +5506,9 @@
       "validConfig": "",
       "requestInfo": "%@result",
       "webView": "",
-      "webViewJs": "document.documentElement.outerHTML",
+      "webViewJs": "(function(){var f=document.getElementById('hm_playfram');return JSON.stringify({src:f?String(f.getAttribute('src')||''):'',ready:String(document.readyState||''),iframeCount:document.getElementsByTagName('iframe').length});})()",
       "webViewJsDelay": 8,
-      "JSParser": "function functionName(config, params, result) {\n  var html = typeof result === 'string' ? result : String(result || '');\n  var frame = html.match(/<iframe\\b(?=[^>]*\\bid\\s*=\\s*[\\\"']hm_playfram[\\\"'])[^>]*>/i);\n  if (!frame) throw new Error('播放页没有hm_playfram iframe，HTML长度=' + html.length);\n  var match = frame[0].match(/\\bsrc\\s*=\\s*[\\\"']([^\\\"']*)[\\\"']/i);\n  var src = match ? String(match[1] || '').replace(/&amp;/g, '&').trim() : '';\n  if (!src) throw new Error('黑猫播放脚本未生成播放器地址，HTML长度=' + html.length);\n  if (src.indexOf('//') === 0) src = 'https:' + src;\n  else if (src.charAt(0) === '/') src = String(config.host || 'https://www.bmddm.com').replace(/\\/+$/, '') + src;\n  if (!/^https?:\\/\\//i.test(src)) throw new Error('黑猫播放器地址无效');\n  var headers = config.httpHeaders || {};\n  return {url: src, httpHeaders: {'User-Agent': headers['User-Agent'] || 'Mozilla/5.0', 'Referer': String(params.queryInfo && params.queryInfo.url || config.host || 'https://www.bmddm.com')}};\n}",
+      "JSParser": "function functionName(config, params, result) {\n  var state = {};\n  try { state = typeof result === 'string' ? JSON.parse(result) : (result || {}); } catch (e) { state = {}; }\n  var src = String(state.src || '').replace(/&amp;/g, '&').trim();\n  if (!src) {\n    return {error: '播放器iframe地址为空 (ready=' + String(state.ready || 'unknown') + ', iframeCount=' + String(state.iframeCount || 0) + ')'};\n  }\n  if (src.indexOf('//') === 0) src = 'https:' + src;\n  else if (src.charAt(0) === '/') src = String(config.host || 'https://www.bmddm.com').replace(/\\/+$/, '') + src;\n  if (!/^https?:\\/\\//i.test(src)) return {error: '播放器iframe地址不是HTTP(S)'};\n  var headers = config.httpHeaders || {};\n  return {url: src, httpHeaders: {'User-Agent': headers['User-Agent'] || 'Mozilla/5.0', 'Referer': String(params.queryInfo && params.queryInfo.url || config.host || 'https://www.bmddm.com')}};\n}",
       "mediaResolver": {
         "webViewJs": "var v=document.querySelector('video');if(v){var u=v.currentSrc||v.src;if(u)return u;}var s=document.querySelector('source');if(s&&s.src)return s.src;return '';",
         "webViewJsDelay": 4,
