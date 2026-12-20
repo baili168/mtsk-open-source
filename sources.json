@@ -5441,5 +5441,147 @@
     "searchUrl": "@js:yuluBuildSearchUrl(java, source, key, 1)",
     "weight": "100",
     "exploreUrl": "[{\"title\":\"热门\",\"url\":\"https://s.yutinglu.com/v4/1/lists.api?keyword=%E7%83%AD%E9%97%A8&form=1\"}]"
+  },
+  "黑猫动漫": {
+    "sourceName": "黑猫动漫",
+    "sourceUrl": "https://www.bmddm.com",
+    "sourceGroup": "视频",
+    "sourceType": "video",
+    "enable": 1,
+    "weight": "1",
+    "miniAppVersion": "2.56.1",
+    "lastModifyTime": "1797791042",
+    "sourceComment": "B41/XBS候选。站点页面为 bmddm.com；目录/详情/搜索/发现结构按2026-12-20 live样本编写。播放页先由WebView执行黑猫脚本，再跟进hm_playfram，B41 mediaResolver尝试从player页嗅探m3u8/mpd/mp4或读取video.src。媒体实际URL尚未从站点取得，WAF/播放器链待B41真机验证。",
+    "httpHeaders": {
+      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1",
+      "Referer": "https://www.bmddm.com/",
+      "Accept-Language": "zh-CN,zh;q=0.9"
+    },
+    "searchBook": {
+      "actionID": "searchBook",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "@js:\nvar host = String(config.host || 'https://www.bmddm.com').replace(/\\/+$/, '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar key = encodeURIComponent(String(params.keyWord || ''));\nreturn host + '/s_all?kw=' + key + (page > 1 ? '&pagesize=24&pageindex=' + (page - 1) : '');",
+      "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
+      "bookName": "//h2/a/@title||//h2/a",
+      "detailUrl": "//h2/a/@href",
+      "cover": "//img/@src",
+      "desc": ".//p[last()]",
+      "moreKeys": {
+        "pageSize": 24
+      }
+    },
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "bookName": "//div[contains(concat(' ',normalize-space(@class),' '),' rate ')]//h1",
+      "author": "未知",
+      "cover": "//div[contains(concat(' ',normalize-space(@class),' '),' thumb ')]/img/@src",
+      "desc": "//div[contains(concat(' ',normalize-space(@class),' '),' tabs ')]/div[contains(concat(' ',normalize-space(@class),' '),' info ')]",
+      "cat": "//div[contains(concat(' ',normalize-space(@class),' '),' sinfo ')]/span[contains(.,'类型')]/a",
+      "status": "//div[contains(concat(' ',normalize-space(@class),' '),' sinfo ')]/p[last()]",
+      "lastChapterTitle": "//div[contains(concat(' ',normalize-space(@class),' '),' sinfo ')]/p[last()]"
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "list": "//div[@class='movurl'][1]/ul/li",
+      "title": "//a/@title||//a",
+      "url": "//a/@href",
+      "moreKeys": {
+        "pageSize": 500
+      }
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "parserID": "DOM",
+      "responseFormatType": "text",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "webView": "",
+      "webViewJs": "document.documentElement.outerHTML",
+      "webViewJsDelay": 4,
+      "JSParser": "function functionName(config, params, result) {\n  var doc = result;\n  if (!doc || typeof doc.queryWithXPath !== 'function') {\n    doc = params.nativeTool.XPathParserWithSource(String(result || ''));\n  }\n  if (!doc) throw new Error('黑猫播放页解析失败');\n  var frames = doc.queryWithXPath(\"//iframe[@id='hm_playfram']\");\n  if (!frames.length) throw new Error('黑猫播放页 iframe 尚未就绪');\n  var src = String(frames[0].attributes().src || '').trim();\n  if (!src) throw new Error('黑猫播放页未生成播放器地址');\n  if (src.indexOf('//') === 0) src = 'https:' + src;\n  else if (src.charAt(0) === '/') src = String(config.host || 'https://www.bmddm.com').replace(/\\/+$/, '') + src;\n  if (!/^https?:\\/\\//i.test(src)) throw new Error('黑猫播放器地址无效');\n  var headers = config.httpHeaders || {};\n  return {url: src, httpHeaders: {'User-Agent': headers['User-Agent'] || 'Mozilla/5.0', 'Referer': String(params.queryInfo && params.queryInfo.url || config.host || 'https://www.bmddm.com')}};\n}",
+      "mediaResolver": {
+        "webViewJs": "var v=document.querySelector('video');if(v){var u=v.currentSrc||v.src;if(u)return u;}var s=document.querySelector('source');if(s&&s.src)return s.src;return '';",
+        "webViewJsDelay": 4,
+        "webViewSniff": true,
+        "sourceRegex": "https?://[^\\s\\\"'<>]+\\.(?:m3u8|mpd|mp4)(?:\\?[^\\s\\\"'<>]*)?",
+        "maxDepth": 1
+      }
+    },
+    "bookWorld": {
+      "最新更新": {
+        "_sIndex": 0,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmddm.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?order=%E6%9B%B4%E6%96%B0%E6%97%B6%E9%97%B4';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
+        "bookName": "//h2/a/@title||//h2/a",
+        "detailUrl": "//h2/a/@href",
+        "cover": "//img/@src",
+        "desc": ".//p[last()]",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "日本": {
+        "_sIndex": 1,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmddm.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?region=%E6%97%A5%E6%9C%AC';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
+        "bookName": "//h2/a/@title||//h2/a",
+        "detailUrl": "//h2/a/@href",
+        "cover": "//img/@src",
+        "desc": ".//p[last()]",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "国产": {
+        "_sIndex": 2,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmddm.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?region=%E4%B8%AD%E5%9B%BD';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
+        "bookName": "//h2/a/@title||//h2/a",
+        "detailUrl": "//h2/a/@href",
+        "cover": "//img/@src",
+        "desc": ".//p[last()]",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "排行榜": {
+        "_sIndex": 3,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmddm.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?order=%E7%82%B9%E5%87%BB%E9%87%8F';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
+        "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
+        "bookName": "//h2/a/@title||//h2/a",
+        "detailUrl": "//h2/a/@href",
+        "cover": "//img/@src",
+        "desc": ".//p[last()]",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      }
+    }
   }
 }
