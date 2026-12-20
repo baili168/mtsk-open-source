@@ -3291,79 +3291,77 @@
     "bookDetail": {
       "actionID": "bookDetail",
       "parserID": "DOM",
-      "requestParamsEncode": "2147485234",
-      "responseEncode": "2147485232",
-      "responseFormatType": "html"
+      "requestInfo": "%@result",
+      "responseFormatType": "html",
+      "bookName": "//meta[@property='og:novel:book_name']/@content||//h1",
+      "author": "//meta[@property='og:novel:author']/@content||//span[@class='author']",
+      "cover": "//meta[@property='og:image']/@content||//div[@class='book-img']//img/@src||@js:\nvar u = String(result || '');\nif (u.indexOf('//') === 0) return 'https:' + u;\nif (u.charAt(0) === '/') return config.host + u;\nreturn u;",
+      "desc": "//meta[@property='og:description']/@content",
+      "cat": "//meta[@property='og:category']/@content||//meta[@property='og:novel:category']/@content",
+      "status": "//meta[@property='og:novel:status']/@content",
+      "lastChapterTitle": "//meta[@property='og:novel:latest_chapter_name']/@content"
     },
     "bookWorld": {
       "分类": {
         "_sIndex": 0,
         "actionID": "bookWorld",
-        "author": "//div[@class='labelbox']/label[1]",
-        "bookName": "//div[@class='newnav']/h3/a",
-        "cat": "//div[@class='labelbox']/label[2]",
-        "cover": "//a/img/@data-src",
-        "desc": "//div[@class='newnav']/ol",
-        "detailUrl": "//div[@class='newnav']/h3/a/@href",
-        "host": "https://www.69shuba.com",
-        "httpHeaders": {
-          "Referer": "https://www.69shuba.com",
-          "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Mobile/15E148 Safari/604.1"
-        },
-        "list": "//div[@class='mybox']//div[@class='newbox']/ul/li",
-        "moreKeys": {
-          "pageSize": 100,
-          "requestFilters": "_type\n 进正文-登陆站点-点搜索过cf盾-返回搜索可用::/novels/class/0.htm\n言情小说::/novels/class/3.htm\n玄幻魔法::/novels/class/1.htm\n修真武侠::/novels/class/2.htm\n穿越时空::/novels/class/11.htm\n都市小说::/novels/class/9.htm\n历史军事::/novels/class/4.htm\n游戏竞技::/novels/class/5.htm\n科幻空间::/novels/class/6.htm\n悬疑惊悚::/novels/class/7.htm\n同人小说::/novels/class/8.htm\n官场职场::/novels/class/10.htm\n青春校园::/novels/class/12.htm"
-        },
         "parserID": "DOM",
-        "requestInfo": "@js:\nlet {_type}=params.filters\nlet url=`https://www.69shuba.com${_type}`;\n\nreturn {url:url,'httpHeaders':config.httpHeaders}",
-        "requestParamsEncode": "2147485234",
-        "responseEncode": "2147485232",
+        "requestInfo": "@js:\nvar path = String((params.filters && params.filters._type) || '/fenlei/lastupdate_0_0_0_1.html');\nvar page = Number(params.pageIndex || 1);\npath = path.replace(/_\\d+\\.html$/, '_' + page + '.html');\nreturn {url: config.host + path, httpHeaders: config.httpHeaders};\n",
         "responseFormatType": "html",
-        "status": "//div[@class='labelbox']/label[3]",
-        "validConfig": ""
+        "httpHeaders": {
+          "Referer": "https://www.69shuba.cc/",
+          "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1"
+        },
+        "list": "//ul[@class='sort_list']/li",
+        "bookName": "//span[@class='s2']/a",
+        "author": "//span[@class='s4']",
+        "detailUrl": "//span[@class='s2']/a/@href",
+        "cover": "@js:\nvar href = String(java.getString('@href') || '');\nvar m = href.match(/\\/book\\/(\\d+)\\//);\nreturn m ? config.host + '/img/' + m[1] + '.jpg' : '';\n",
+        "status": "//span[@class='s1']",
+        "moreKeys": {
+          "pageSize": 20,
+          "requestFilters": "_type\n全部::/fenlei/lastupdate_0_0_0_1.html\n玄幻魔法::/fenlei/lastupdate_1_0_0_1.html\n修真武侠::/fenlei/lastupdate_2_0_0_1.html\n都市小说::/fenlei/lastupdate_3_0_0_1.html\n历史军事::/fenlei/lastupdate_4_0_0_1.html\n游戏竞技::/fenlei/lastupdate_5_0_0_1.html\n科幻空间::/fenlei/lastupdate_6_0_0_1.html\n悬疑惊悚::/fenlei/lastupdate_7_0_0_1.html\n同人小说::/fenlei/lastupdate_8_0_0_1.html\n官场职场::/fenlei/lastupdate_10_0_0_1.html\n穿越时空::/fenlei/lastupdate_11_0_0_1.html\n青春校园::/fenlei/lastupdate_12_0_0_1.html"
+        }
       }
     },
     "chapterContent": {
       "actionID": "chapterContent",
-      "content": "//div[@class=\"txtnav\"]",
-      "host": "https://www.69shuba.com",
-      "httpHeaders": {
-        "Referer": "https://www.69shuba.com",
-        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Mobile/15E148 Safari/604.1"
-      },
-      "JSParser": "function functionName(config, params, result) {\n    let str = result.content;\n    let arr = str.split('\\n');\n    let newstr = \"\";\n    \n    // 定义正则表达式\n    const chapterRegex = /第\\d+章\\s*.*$/;\n    const authorDateRegex = /\\d{4}[-年]\\d{1,2}[-月]\\d{1,2}(日)?\\s+(作者：\\s*[\\u4e00-\\u9fa5\\w]+)?/;\n    const timeRegex = /\\b\\d{1,2}:\\d{1,2}(:\\d{1,2})?\\b/;\n    const generalDateRegex = /\\d{4}[-年]\\d{1,2}[-月]\\d{1,2}(日)?/;\n\n    for (let i = 0; i < arr.length; i++) {\n        if (\n            arr[i].includes(\"离线朗读\") ||\n            arr[i].includes(\"推荐下，真心不错\") ||\n            arr[i].includes(\"书源多，书籍全，更新快\") ||\n            arr[i] === '' ||\n            chapterRegex.test(arr[i]) ||\n            authorDateRegex.test(arr[i]) ||\n            timeRegex.test(arr[i]) ||\n            generalDateRegex.test(arr[i])\n        ) {\n            continue;\n        }\n        \n        newstr = newstr + arr[i] + '\\n';\n    }\n    \n    return {\n        \"success\": result.success,\n        \"content\": newstr,\n        \"maxPage\": result.maxPage,\n        \"autoRequestMore\": result.autoRequestMore,\n        \"nextPageUrl\": result.nextPageUrl\n    };\n}",
       "parserID": "DOM",
       "requestInfo": "%@result",
-      "requestParamsEncode": "2147485234",
-      "responseEncode": "2147485232",
       "responseFormatType": "html",
+      "httpHeaders": {
+        "Referer": "https://www.69shuba.cc/",
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1"
+      },
+      "content": "//div[@class='txt']",
+      "title": "//h1[@id='chaptername']",
+      "JSParser": "function functionName(config, params, result) {\n  var html = String(result && result.content ? result.content : '');\n  var out = [];\n  var re = /qsbs\\.bb\\(\\s*['\"]([^'\"]+)['\"]\\s*\\)/g;\n  var m;\n  while ((m = re.exec(html)) !== null) {\n    try {\n      var text = String(java.base64Decode(m[1]) || '');\n      text = text.replace(/<br\\s*\\/?>(?:\\r?\\n)?/gi, '\\n').replace(/<[^>]+>/g, '');\n      text = text.replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').trim();\n      if (text && !/69书楼|请勿开启浏览器阅读模式|最新网址/.test(text)) out.push(text);\n    } catch (e) {}\n  }\n  if (!out.length) throw new Error('正文解码为空');\n  return {\n    success: result.success,\n    content: out.join('\\n'),\n    maxPage: result.maxPage,\n    autoRequestMore: result.autoRequestMore,\n    nextPageUrl: result.nextPageUrl\n  };\n}",
+      "nextPageUrl": "@js:\nvar u = String(params.responseUrl || '');\nvar m = u.match(/^(https:\\/\\/www\\.69shuba\\.cc\\/book\\/\\d+\\/\\d+)(?:_(\\d+))?\\.html$/);\nif (!m || m[2]) return '';\nreturn m[1] + '_1.html';\n",
       "validConfig": ""
     },
     "chapterList": {
       "actionID": "chapterList",
-      "host": "https://www.69shuba.com",
-      "httpHeaders": {
-        "Referer": "https://www.69shuba.com",
-        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Mobile/15E148 Safari/604.1"
-      },
-      "list": "//div[@class=\"catalog\"][2]/ul/li ||@js:return result.reverse()",
       "parserID": "DOM",
-      "requestInfo": "@js:\n\nlet r = result.replace(\".htm\",\"/\");\n\nreturn r;",
-      "responseEncode": "2147485232",
+      "requestInfo": "%@result",
       "responseFormatType": "html",
-      "title": "//a/text()",
+      "httpHeaders": {
+        "Referer": "https://www.69shuba.cc/",
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1"
+      },
+      "list": "//h3[contains(normalize-space(.),'章节列表')]/following-sibling::div[1]//ul[@class='chapter-list']/li",
+      "title": "//a",
       "url": "//a/@href",
+      "nextPageUrl": "//a[contains(normalize-space(.),'查看更多章节') or contains(normalize-space(.),'下一页')]/@href",
       "validConfig": ""
     },
     "desc": "🪜",
     "enable": 1,
     "httpHeaders": {
-      "Referer": "https://www.69shuba.com",
-      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Mobile/15E148 Safari/604.1"
+      "Referer": "https://www.69shuba.cc/",
+      "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1"
     },
     "lastModifyTime": "1771813048.008245",
-    "loginUrl": "https://www.69shuba.com",
+    "loginUrl": "https://www.69shuba.cc/login.html",
     "miniAppVersion": "2.53.2",
     "relatedWord": {
       "actionID": "relatedWord",
@@ -3371,25 +3369,18 @@
     },
     "searchBook": {
       "actionID": "searchBook",
-      "author": "//div[@class=\"labelbox\"]/label[1]/text()",
-      "bookName": "//div[@class=\"newnav\"]//h3",
-      "cat": "//div[1]/div/label[2]",
-      "cover": "//a[1]/img/@data-src",
-      "desc": "//div[1]/ol",
-      "detailUrl": "//h3/a[1]/@href",
-      "host": "https://www.69shuba.com",
-      "httpHeaders": {
-        "Referer": "https://www.69shuba.com",
-        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.4 Mobile/15E148 Safari/604.1"
-      },
-      "lastChapterTitle": "//div[@class=\"zxzj\"]/p/text()",
-      "list": "//div[@class=\"newbox\"]//ul/li",
       "parserID": "DOM",
-      "requestInfo": "@js:\n\nlet url=config.host+\"/modules/article/search.php\";\n\nlet hp= {'searchkey':params.keyWord,\"submit\":\"Search\"};\n\nreturn {\r\n    \"url\": url,\r\n    \"POST\": true,\r\n    \"httpParams\": hp,\n    \"cacheTime\": 3600,\r\n    \"httpHeaders\": config.httpHeaders,\r\n    \"forbidCookie\": false,\r\n\r\n};",
-      "requestParamsEncode": "2147485234",
-      "responseEncode": "2147485232",
+      "requestInfo": "@js:\nreturn {\n  url: config.host + '/search.html',\n  POST: true,\n  httpParams: {s: params.keyWord},\n  httpHeaders: config.httpHeaders\n};\n",
       "responseFormatType": "html",
-      "status": "//div[1]/div/label[3]",
+      "httpHeaders": {
+        "Referer": "https://www.69shuba.cc/",
+        "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1"
+      },
+      "list": "//ul[@class='sort_list']/li",
+      "bookName": "//span[@class='s2']/a",
+      "author": "//span[@class='s5']",
+      "detailUrl": "//span[@class='s2']/a/@href",
+      "cover": "@js:\nvar href = String(java.getString('@href') || '');\nvar m = href.match(/\\/book\\/(\\d+)\\//);\nreturn m ? config.host + '/img/' + m[1] + '.jpg' : '';\n",
       "validConfig": ""
     },
     "searchShudan": {
@@ -3409,11 +3400,12 @@
       "actionID": "shupingList",
       "parserID": "DOM"
     },
-    "sourceName": "69书吧（403）",
-    "sourceUrl": "https://www.69shuba.com",
+    "sourceName": "69书吧",
+    "sourceUrl": "https://www.69shuba.cc",
     "weight": "9999",
     "sourceGroup": "小说",
-    "sourceType": "text"
+    "sourceType": "text",
+    "sourceComment": "2026-12-20 live 直连验证 www.69shuba.cc：首页、搜索、分类、详情、目录、正文均 200；原 www.69shuba.com 仍返回 403。正文使用 qsbs.bb Base64 解码。"
   },
   "八叉书库": {
     "bookDetail": {

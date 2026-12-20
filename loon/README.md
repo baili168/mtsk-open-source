@@ -18,7 +18,7 @@
 
 - 这是按当前源站域名维护的清单，不是“所有播放 CDN 都自动代理”。
 - 如果某个源的播放 CDN 用了别的域名，需要在 `source-routing.list` 里补一条。
-- 69书吧仍返回 403，规则只保证直连，不保证站点可用。
+- 69书吧已切换到 `www.69shuba.cc`，按直连处理；旧 `www.69shuba.com` 仍返回 403。
 - 斋书苑保留原始 `zsyxs.cc`，当前按直连处理；如果你的网络需要代理，把该条改成 `PROXY`。
 
 ## 维护
@@ -26,4 +26,3 @@
 1. 改 `source-routing.list` 中的 `DOMAIN-SUFFIX,域名,PROXY|DIRECT`。
 2. 提交到 `book-sources` 分支并推送。
 3. Loon 更新远程规则即可，不需要重导书源。
-
