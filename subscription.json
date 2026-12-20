@@ -3299,7 +3299,8 @@
       "desc": "//meta[@property='og:description']/@content",
       "cat": "//meta[@property='og:category']/@content||//meta[@property='og:novel:category']/@content",
       "status": "//meta[@property='og:novel:status']/@content",
-      "lastChapterTitle": "//meta[@property='og:novel:latest_chapter_name']/@content"
+      "lastChapterTitle": "//meta[@property='og:novel:latest_chapter_name']/@content",
+      "validConfig": ""
     },
     "bookWorld": {
       "分类": {
@@ -3308,6 +3309,7 @@
         "parserID": "DOM",
         "requestInfo": "@js:\nvar path = String((params.filters && params.filters._type) || '/fenlei/lastupdate_0_0_0_1.html');\nvar page = Number(params.pageIndex || 1);\npath = path.replace(/_\\d+\\.html$/, '_' + page + '.html');\nreturn {url: config.host + path, httpHeaders: config.httpHeaders};\n",
         "responseFormatType": "html",
+        "validConfig": "",
         "httpHeaders": {
           "Referer": "https://www.69shuba.cc/",
           "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1"
