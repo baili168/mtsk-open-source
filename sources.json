@@ -5583,5 +5583,138 @@
         }
       }
     }
+  },
+  "GetAV": {
+    "sourceName": "GetAV",
+    "sourceUrl": "https://getav.co",
+    "sourceGroup": "视频",
+    "sourceType": "video",
+    "enable": 1,
+    "weight": "1",
+    "miniAppVersion": "2.56.1",
+    "httpHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      "Accept-Language": "zh-CN,zh;q=0.9",
+      "Referer": "https://getav.co/zh"
+    },
+    "sourceComment": "B41 用户实测：使用本候选源搜索/目录并成功播放。初版由用户提供的 GetAV Python spider 改写；本机网络仍返回403，站点实时样本未能在此复核，更新后若网络策略不同可能需再检查。",
+    "searchBook": {
+      "actionID": "searchBook",
+      "parserID": "DOM",
+      "responseFormatType": "text",
+      "validConfig": "",
+      "requestInfo": "@js:\nvar q=encodeURIComponent(String(params.keyWord||''));var p=parseInt(params.pageIndex,10)||1;return 'https://getav.co/zh/search?q='+q+'&page='+p;",
+      "JSParser": "function functionName(config, params, result) {\n  function payload(text) {\n    var chunks = [], m, re = /self\\.__next_f\\.push\\(\\[1,\"([\\s\\S]*?)\"\\]\\)/g;\n    while ((m = re.exec(String(text || ''))) !== null) chunks.push(m[1]);\n    var raw = chunks.join('');\n    if (!raw) raw = String(text || '');\n    try { return JSON.parse('\"' + raw + '\"'); } catch (e) {}\n    return raw.replace(/\\\\\"/g, '\"').replace(/\\\\n/g, '\\n');\n  }\n  function arrayAt(text, pos) {\n    var depth = 0, quote = false, escaped = false;\n    for (var i = pos; i < text.length; i++) {\n      var c = text.charAt(i);\n      if (quote) { if (escaped) escaped = false; else if (c === String.fromCharCode(92)) escaped = true; else if (c === '\"') quote = false; continue; }\n      if (c === '\"') quote = true;\n      else if (c === '[' || c === '{') depth++;\n      else if (c === ']' || c === '}') { depth--; if (depth === 0) { var s = text.substring(pos, i + 1); try { return JSON.parse(s); } catch (e) { return []; } } }\n    }\n    return [];\n  }\n  var text = payload(result), found = [], re = /\"movies\"\\s*:\\s*\\[/g, m;\n  while ((m = re.exec(text)) !== null) { var a = arrayAt(text, text.indexOf('[', m.index)); if (a.length) found = a; }\n  var list = [];\n  for (var i = 0; i < found.length; i++) {\n    var x = found[i] || {}, id = String(x.id || '');\n    if (!id) continue;\n    var pic = String(x.localImg || x.img || x.thumbnail || '');\n    if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n    if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n    list.push({bookName:String(x.title || id), detailUrl:'https://getav.co/zh/videos/' + id.toLowerCase(), cover:pic, desc:String(x.description || ''), lastChapterTitle:String(x.durationSeconds || '')});\n  }\n  return {list:list, success:true};\n}"
+    },
+    "bookWorld": {
+      "最新": {
+        "_sIndex": 0,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "text",
+        "validConfig": "",
+        "requestInfo": "https://getav.co/zh/latest?sort=uploadDate&page=%@pageIndex",
+        "JSParser": "function functionName(config, params, result) {\n  function payload(text) {\n    var chunks = [], m, re = /self\\.__next_f\\.push\\(\\[1,\"([\\s\\S]*?)\"\\]\\)/g;\n    while ((m = re.exec(String(text || ''))) !== null) chunks.push(m[1]);\n    var raw = chunks.join('');\n    if (!raw) raw = String(text || '');\n    try { return JSON.parse('\"' + raw + '\"'); } catch (e) {}\n    return raw.replace(/\\\\\"/g, '\"').replace(/\\\\n/g, '\\n');\n  }\n  function arrayAt(text, pos) {\n    var depth = 0, quote = false, escaped = false;\n    for (var i = pos; i < text.length; i++) {\n      var c = text.charAt(i);\n      if (quote) { if (escaped) escaped = false; else if (c === String.fromCharCode(92)) escaped = true; else if (c === '\"') quote = false; continue; }\n      if (c === '\"') quote = true;\n      else if (c === '[' || c === '{') depth++;\n      else if (c === ']' || c === '}') { depth--; if (depth === 0) { var s = text.substring(pos, i + 1); try { return JSON.parse(s); } catch (e) { return []; } } }\n    }\n    return [];\n  }\n  var text = payload(result), found = [], re = /\"movies\"\\s*:\\s*\\[/g, m;\n  while ((m = re.exec(text)) !== null) { var a = arrayAt(text, text.indexOf('[', m.index)); if (a.length) found = a; }\n  var list = [];\n  for (var i = 0; i < found.length; i++) {\n    var x = found[i] || {}, id = String(x.id || '');\n    if (!id) continue;\n    var pic = String(x.localImg || x.img || x.thumbnail || '');\n    if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n    if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n    list.push({bookName:String(x.title || id), detailUrl:'https://getav.co/zh/videos/' + id.toLowerCase(), cover:pic, desc:String(x.description || ''), lastChapterTitle:String(x.durationSeconds || '')});\n  }\n  return {list:list, success:true};\n}",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "热门": {
+        "_sIndex": 1,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "text",
+        "validConfig": "",
+        "requestInfo": "https://getav.co/zh/hot?page=%@pageIndex",
+        "JSParser": "function functionName(config, params, result) {\n  function payload(text) {\n    var chunks = [], m, re = /self\\.__next_f\\.push\\(\\[1,\"([\\s\\S]*?)\"\\]\\)/g;\n    while ((m = re.exec(String(text || ''))) !== null) chunks.push(m[1]);\n    var raw = chunks.join('');\n    if (!raw) raw = String(text || '');\n    try { return JSON.parse('\"' + raw + '\"'); } catch (e) {}\n    return raw.replace(/\\\\\"/g, '\"').replace(/\\\\n/g, '\\n');\n  }\n  function arrayAt(text, pos) {\n    var depth = 0, quote = false, escaped = false;\n    for (var i = pos; i < text.length; i++) {\n      var c = text.charAt(i);\n      if (quote) { if (escaped) escaped = false; else if (c === String.fromCharCode(92)) escaped = true; else if (c === '\"') quote = false; continue; }\n      if (c === '\"') quote = true;\n      else if (c === '[' || c === '{') depth++;\n      else if (c === ']' || c === '}') { depth--; if (depth === 0) { var s = text.substring(pos, i + 1); try { return JSON.parse(s); } catch (e) { return []; } } }\n    }\n    return [];\n  }\n  var text = payload(result), found = [], re = /\"movies\"\\s*:\\s*\\[/g, m;\n  while ((m = re.exec(text)) !== null) { var a = arrayAt(text, text.indexOf('[', m.index)); if (a.length) found = a; }\n  var list = [];\n  for (var i = 0; i < found.length; i++) {\n    var x = found[i] || {}, id = String(x.id || '');\n    if (!id) continue;\n    var pic = String(x.localImg || x.img || x.thumbnail || '');\n    if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n    if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n    list.push({bookName:String(x.title || id), detailUrl:'https://getav.co/zh/videos/' + id.toLowerCase(), cover:pic, desc:String(x.description || ''), lastChapterTitle:String(x.durationSeconds || '')});\n  }\n  return {list:list, success:true};\n}",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "有码": {
+        "_sIndex": 2,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "text",
+        "validConfig": "",
+        "requestInfo": "https://getav.co/zh/censored?page=%@pageIndex",
+        "JSParser": "function functionName(config, params, result) {\n  function payload(text) {\n    var chunks = [], m, re = /self\\.__next_f\\.push\\(\\[1,\"([\\s\\S]*?)\"\\]\\)/g;\n    while ((m = re.exec(String(text || ''))) !== null) chunks.push(m[1]);\n    var raw = chunks.join('');\n    if (!raw) raw = String(text || '');\n    try { return JSON.parse('\"' + raw + '\"'); } catch (e) {}\n    return raw.replace(/\\\\\"/g, '\"').replace(/\\\\n/g, '\\n');\n  }\n  function arrayAt(text, pos) {\n    var depth = 0, quote = false, escaped = false;\n    for (var i = pos; i < text.length; i++) {\n      var c = text.charAt(i);\n      if (quote) { if (escaped) escaped = false; else if (c === String.fromCharCode(92)) escaped = true; else if (c === '\"') quote = false; continue; }\n      if (c === '\"') quote = true;\n      else if (c === '[' || c === '{') depth++;\n      else if (c === ']' || c === '}') { depth--; if (depth === 0) { var s = text.substring(pos, i + 1); try { return JSON.parse(s); } catch (e) { return []; } } }\n    }\n    return [];\n  }\n  var text = payload(result), found = [], re = /\"movies\"\\s*:\\s*\\[/g, m;\n  while ((m = re.exec(text)) !== null) { var a = arrayAt(text, text.indexOf('[', m.index)); if (a.length) found = a; }\n  var list = [];\n  for (var i = 0; i < found.length; i++) {\n    var x = found[i] || {}, id = String(x.id || '');\n    if (!id) continue;\n    var pic = String(x.localImg || x.img || x.thumbnail || '');\n    if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n    if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n    list.push({bookName:String(x.title || id), detailUrl:'https://getav.co/zh/videos/' + id.toLowerCase(), cover:pic, desc:String(x.description || ''), lastChapterTitle:String(x.durationSeconds || '')});\n  }\n  return {list:list, success:true};\n}",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "无码": {
+        "_sIndex": 3,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "text",
+        "validConfig": "",
+        "requestInfo": "https://getav.co/zh/uncensored?page=%@pageIndex",
+        "JSParser": "function functionName(config, params, result) {\n  function payload(text) {\n    var chunks = [], m, re = /self\\.__next_f\\.push\\(\\[1,\"([\\s\\S]*?)\"\\]\\)/g;\n    while ((m = re.exec(String(text || ''))) !== null) chunks.push(m[1]);\n    var raw = chunks.join('');\n    if (!raw) raw = String(text || '');\n    try { return JSON.parse('\"' + raw + '\"'); } catch (e) {}\n    return raw.replace(/\\\\\"/g, '\"').replace(/\\\\n/g, '\\n');\n  }\n  function arrayAt(text, pos) {\n    var depth = 0, quote = false, escaped = false;\n    for (var i = pos; i < text.length; i++) {\n      var c = text.charAt(i);\n      if (quote) { if (escaped) escaped = false; else if (c === String.fromCharCode(92)) escaped = true; else if (c === '\"') quote = false; continue; }\n      if (c === '\"') quote = true;\n      else if (c === '[' || c === '{') depth++;\n      else if (c === ']' || c === '}') { depth--; if (depth === 0) { var s = text.substring(pos, i + 1); try { return JSON.parse(s); } catch (e) { return []; } } }\n    }\n    return [];\n  }\n  var text = payload(result), found = [], re = /\"movies\"\\s*:\\s*\\[/g, m;\n  while ((m = re.exec(text)) !== null) { var a = arrayAt(text, text.indexOf('[', m.index)); if (a.length) found = a; }\n  var list = [];\n  for (var i = 0; i < found.length; i++) {\n    var x = found[i] || {}, id = String(x.id || '');\n    if (!id) continue;\n    var pic = String(x.localImg || x.img || x.thumbnail || '');\n    if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n    if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n    list.push({bookName:String(x.title || id), detailUrl:'https://getav.co/zh/videos/' + id.toLowerCase(), cover:pic, desc:String(x.description || ''), lastChapterTitle:String(x.durationSeconds || '')});\n  }\n  return {list:list, success:true};\n}",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "AI去码": {
+        "_sIndex": 4,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "text",
+        "validConfig": "",
+        "requestInfo": "https://getav.co/zh/censored?source=uc&sort=latest&page=%@pageIndex",
+        "JSParser": "function functionName(config, params, result) {\n  function payload(text) {\n    var chunks = [], m, re = /self\\.__next_f\\.push\\(\\[1,\"([\\s\\S]*?)\"\\]\\)/g;\n    while ((m = re.exec(String(text || ''))) !== null) chunks.push(m[1]);\n    var raw = chunks.join('');\n    if (!raw) raw = String(text || '');\n    try { return JSON.parse('\"' + raw + '\"'); } catch (e) {}\n    return raw.replace(/\\\\\"/g, '\"').replace(/\\\\n/g, '\\n');\n  }\n  function arrayAt(text, pos) {\n    var depth = 0, quote = false, escaped = false;\n    for (var i = pos; i < text.length; i++) {\n      var c = text.charAt(i);\n      if (quote) { if (escaped) escaped = false; else if (c === String.fromCharCode(92)) escaped = true; else if (c === '\"') quote = false; continue; }\n      if (c === '\"') quote = true;\n      else if (c === '[' || c === '{') depth++;\n      else if (c === ']' || c === '}') { depth--; if (depth === 0) { var s = text.substring(pos, i + 1); try { return JSON.parse(s); } catch (e) { return []; } } }\n    }\n    return [];\n  }\n  var text = payload(result), found = [], re = /\"movies\"\\s*:\\s*\\[/g, m;\n  while ((m = re.exec(text)) !== null) { var a = arrayAt(text, text.indexOf('[', m.index)); if (a.length) found = a; }\n  var list = [];\n  for (var i = 0; i < found.length; i++) {\n    var x = found[i] || {}, id = String(x.id || '');\n    if (!id) continue;\n    var pic = String(x.localImg || x.img || x.thumbnail || '');\n    if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n    if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n    list.push({bookName:String(x.title || id), detailUrl:'https://getav.co/zh/videos/' + id.toLowerCase(), cover:pic, desc:String(x.description || ''), lastChapterTitle:String(x.durationSeconds || '')});\n  }\n  return {list:list, success:true};\n}",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "字幕": {
+        "_sIndex": 5,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "text",
+        "validConfig": "",
+        "requestInfo": "https://getav.co/zh/subtitle?type=refined&page=%@pageIndex",
+        "JSParser": "function functionName(config, params, result) {\n  function payload(text) {\n    var chunks = [], m, re = /self\\.__next_f\\.push\\(\\[1,\"([\\s\\S]*?)\"\\]\\)/g;\n    while ((m = re.exec(String(text || ''))) !== null) chunks.push(m[1]);\n    var raw = chunks.join('');\n    if (!raw) raw = String(text || '');\n    try { return JSON.parse('\"' + raw + '\"'); } catch (e) {}\n    return raw.replace(/\\\\\"/g, '\"').replace(/\\\\n/g, '\\n');\n  }\n  function arrayAt(text, pos) {\n    var depth = 0, quote = false, escaped = false;\n    for (var i = pos; i < text.length; i++) {\n      var c = text.charAt(i);\n      if (quote) { if (escaped) escaped = false; else if (c === String.fromCharCode(92)) escaped = true; else if (c === '\"') quote = false; continue; }\n      if (c === '\"') quote = true;\n      else if (c === '[' || c === '{') depth++;\n      else if (c === ']' || c === '}') { depth--; if (depth === 0) { var s = text.substring(pos, i + 1); try { return JSON.parse(s); } catch (e) { return []; } } }\n    }\n    return [];\n  }\n  var text = payload(result), found = [], re = /\"movies\"\\s*:\\s*\\[/g, m;\n  while ((m = re.exec(text)) !== null) { var a = arrayAt(text, text.indexOf('[', m.index)); if (a.length) found = a; }\n  var list = [];\n  for (var i = 0; i < found.length; i++) {\n    var x = found[i] || {}, id = String(x.id || '');\n    if (!id) continue;\n    var pic = String(x.localImg || x.img || x.thumbnail || '');\n    if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n    if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n    list.push({bookName:String(x.title || id), detailUrl:'https://getav.co/zh/videos/' + id.toLowerCase(), cover:pic, desc:String(x.description || ''), lastChapterTitle:String(x.durationSeconds || '')});\n  }\n  return {list:list, success:true};\n}",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      },
+      "4K": {
+        "_sIndex": 6,
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "text",
+        "validConfig": "",
+        "requestInfo": "https://getav.co/zh/4k?page=%@pageIndex",
+        "JSParser": "function functionName(config, params, result) {\n  function payload(text) {\n    var chunks = [], m, re = /self\\.__next_f\\.push\\(\\[1,\"([\\s\\S]*?)\"\\]\\)/g;\n    while ((m = re.exec(String(text || ''))) !== null) chunks.push(m[1]);\n    var raw = chunks.join('');\n    if (!raw) raw = String(text || '');\n    try { return JSON.parse('\"' + raw + '\"'); } catch (e) {}\n    return raw.replace(/\\\\\"/g, '\"').replace(/\\\\n/g, '\\n');\n  }\n  function arrayAt(text, pos) {\n    var depth = 0, quote = false, escaped = false;\n    for (var i = pos; i < text.length; i++) {\n      var c = text.charAt(i);\n      if (quote) { if (escaped) escaped = false; else if (c === String.fromCharCode(92)) escaped = true; else if (c === '\"') quote = false; continue; }\n      if (c === '\"') quote = true;\n      else if (c === '[' || c === '{') depth++;\n      else if (c === ']' || c === '}') { depth--; if (depth === 0) { var s = text.substring(pos, i + 1); try { return JSON.parse(s); } catch (e) { return []; } } }\n    }\n    return [];\n  }\n  var text = payload(result), found = [], re = /\"movies\"\\s*:\\s*\\[/g, m;\n  while ((m = re.exec(text)) !== null) { var a = arrayAt(text, text.indexOf('[', m.index)); if (a.length) found = a; }\n  var list = [];\n  for (var i = 0; i < found.length; i++) {\n    var x = found[i] || {}, id = String(x.id || '');\n    if (!id) continue;\n    var pic = String(x.localImg || x.img || x.thumbnail || '');\n    if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n    if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n    list.push({bookName:String(x.title || id), detailUrl:'https://getav.co/zh/videos/' + id.toLowerCase(), cover:pic, desc:String(x.description || ''), lastChapterTitle:String(x.durationSeconds || '')});\n  }\n  return {list:list, success:true};\n}",
+        "moreKeys": {
+          "pageSize": 24
+        }
+      }
+    },
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "JSON",
+      "responseFormatType": "json",
+      "validConfig": "",
+      "requestInfo": "@js:\nvar u=String((params.queryInfo&&params.queryInfo.detailUrl)||'');var m=u.match(/\\/videos\\/([^/?#]+)/i);if(!m)throw new Error('GetAV详情ID缺失');return 'https://getav.co/api/movies/'+encodeURIComponent(m[1]);",
+      "JSParser": "function functionName(config, params, result) {\n  var d = (result && result.data) ? result.data : (result || {}), pic = String(d.localImg || d.posterUrl || '');\n  if (pic && pic.charAt(0) === '/') pic = 'https://static.worldstatic.com' + pic;\n  if (pic && /^https?:\\/\\//i.test(pic)) pic = 'https://wsrv.nl/?url=' + encodeURIComponent(pic) + '&w=480&output=jpg';\n  var stars = (d.stars || []).map(function(x){ return x && x.name ? x.name : ''; }).filter(Boolean).join(' / ');\n  var genres = (d.genres || []).map(function(x){ return x && x.name ? x.name : ''; }).filter(Boolean).join(' / ');\n  return {bookName:String(d.title || d.id || ''), author:stars || '未知', cover:pic, desc:String(d.description || d.plot || ''), cat:genres, status:String(d.date || ''), lastChapterTitle:String(d.durationSeconds || '')};\n}"
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "parserID": "JSON",
+      "responseFormatType": "json",
+      "validConfig": "",
+      "requestInfo": "@js:\nvar u=String((params.queryInfo&&params.queryInfo.detailUrl)||'');var m=u.match(/\\/videos\\/([^/?#]+)/i);if(!m)throw new Error('GetAV目录ID缺失');return 'https://getav.co/api/movies/'+encodeURIComponent(m[1]);",
+      "JSParser": "function functionName(config, params, result) {\n  var d=(result && result.data)?result.data:(result||{}), ss=d.videoSources||[], list=[];\n  for(var i=0;i<ss.length;i++){ var s=ss[i]||{}, u=String(s.url||''); if(!/^https?:\\/\\//i.test(u)) continue; list.push({title:String(s.type||('线路'+(i+1))).replace(/_/g,' ')+' · 正片', url:'https://getav.co/api/movies/'+encodeURIComponent(String(d.id||''))+'#source='+i}); }\n  if(!list.length && d.previewVideoUrl) list.push({title:'预览',url:'https://getav.co/api/movies/'+encodeURIComponent(String(d.id||''))+'#preview'});\n  return {list:list,success:true};\n}"
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "parserID": "JSON",
+      "responseFormatType": "json",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "JSParser": "function functionName(config, params, result) {\n  var d=(result && result.data)?result.data:(result||{}), u=String((params.queryInfo&&params.queryInfo.url)||''), m=u.match(/#source=(\\d+)/), ss=d.videoSources||[], s=m?ss[parseInt(m[1],10)]:null;\n  var out=s&&s.url?String(s.url):String(d.previewVideoUrl||'');\n  if(!/^https?:\\/\\//i.test(out)) throw new Error('GetAV播放地址为空');\n  return {url:out,httpHeaders:{'User-Agent':(config.httpHeaders&&config.httpHeaders['User-Agent'])||'Mozilla/5.0','Referer':'https://getav.co/zh'}};\n}"
+    }
   }
 }
