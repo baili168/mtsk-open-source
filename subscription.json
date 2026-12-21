@@ -5727,7 +5727,7 @@
     "bookSourceUrl": "https://twixive.net",
     "bookSourceGroup": "视频",
     "bookSourceType": 4,
-    "bookSourceComment": "TwiXive 排行榜视频源。支持24小时、3天、7天排行；站点无站内搜索接口。站点页面和 video.twimg.com 媒体在当前网络需要代理；视频详情通过 /api/videos/{id} 获取真实 mp4 地址，并将 TwiXive 页面 Referer 与 UA 传给播放器。红笺导入和设备播放尚未验收。",
+    "bookSourceComment": "TwiXive 排行榜视频源。支持24小时、3天、7天排行；站点无站内搜索接口。站点页面和 video.twimg.com 媒体在当前网络需要代理；视频详情通过 /api/videos/{id} 获取真实 mp4 地址，并将 TwiXive 页面 Referer 与 UA 传给播放器。注意红笺当前 AVPlayer 只接收 URL/请求头，不接入应用 HTTP 代理设置；需要代理的网络下即使排行/API可达，视频本身仍可能无法打开。红笺设备播放尚未验收。",
     "bookUrlPattern": "https?://twixive\\.net/video/\\d+",
     "searchUrl": "",
     "exploreUrl": "[{\"title\":\"24小时排行\",\"url\":\"https://twixive.net/ranking/24h\"},{\"title\":\"3天排行\",\"url\":\"https://twixive.net/ranking/3days\"},{\"title\":\"7天排行\",\"url\":\"https://twixive.net/ranking/7days\"}]",
@@ -5764,7 +5764,7 @@
       "chapterUrl": "@js:'https://twixive.net/api/videos/' + result.attr('data-watch-id')"
     },
     "ruleContent": {
-      "content": "@js:(function(){var r=(typeof result==='string')?JSON.parse(result):result;if(r&&r.video&&r.video.url){return JSON.stringify({url:r.video.url,httpHeaders:{'Referer':'https://twixive.net/','User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'}});}return '';})()"
+      "content": "@js:\nvar r=result;\nif(typeof r==='string'){try{r=JSON.parse(r)}catch(e){return ''}}\nif(!r||!r.video||!r.video.url)return '';\nreturn JSON.stringify({url:String(r.video.url),httpHeaders:{'Referer':'https://twixive.net/','User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'}});"
     }
   }
 }
