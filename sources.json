@@ -3360,7 +3360,7 @@
       "url": "//a/@href",
       "nextPageUrl": "//a[contains(normalize-space(.),'查看更多章节') or contains(normalize-space(.),'下一页')]/@href",
       "moreKeys": {
-        "maxPage": 2
+        "maxPage": 100
       },
       "validConfig": ""
     },
