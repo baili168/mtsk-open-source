@@ -3355,10 +3355,13 @@
         "Referer": "https://www.69shuba.cc/",
         "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1"
       },
-      "list": "//h3[contains(normalize-space(.),'章节列表')]/following-sibling::div[1]//ul[@class='chapter-list']/li",
+      "list": "//h3[contains(normalize-space(.),'章节列表')]/following-sibling::div[1]//ul[@class='chapter-list']/li|//ul[contains(concat(' ',normalize-space(@class),' '),' section-list ')]/li",
       "title": "//a",
       "url": "//a/@href",
       "nextPageUrl": "//a[contains(normalize-space(.),'查看更多章节') or contains(normalize-space(.),'下一页')]/@href",
+      "moreKeys": {
+        "maxPage": 2
+      },
       "validConfig": ""
     },
     "desc": "🪜",
