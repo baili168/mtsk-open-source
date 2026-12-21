@@ -3337,6 +3337,11 @@
       },
       "content": "//div[@class='txt']",
       "title": "//h1[@id='chaptername']",
+      "moreKeys": {
+        "removeHtmlKeys": [
+          "content"
+        ]
+      },
       "JSParser": "function functionName(config, params, result) {\n  var html = '';\n  if (typeof result === 'string') html = result;\n  else if (result && typeof result.content === 'string') html = result.content;\n  else if (result && typeof result.queryWithXPath === 'function') {\n    var nodes = result.queryWithXPath(\"//div[@class='txt']\");\n    if (nodes.length) html = String(nodes[0].raw() || '');\n  }\n  var out = [];\n  var re = /qsbs\\.bb\\(\\s*['\"]([^'\"]+)['\"]\\s*\\)/g;\n  var m;\n  while ((m = re.exec(html)) !== null) {\n    try {\n      var text = String(params.nativeTool.base64Decode(m[1]) || '');\n      text = text.replace(/<br\\s*\\/?>(?:\\r?\\n)?/gi, '\\n').replace(/<[^>]+>/g, '');\n      text = text.replace(/&nbsp;/gi, ' ').replace(/&amp;/gi, '&').trim();\n      if (text && !/69书楼|请勿开启浏览器阅读模式|最新网址/.test(text)) out.push(text);\n    } catch (e) {}\n  }\n  if (!out.length) throw new Error('正文解码为空');\n  return {\n    success: result.success,\n    content: out.join('\\n'),\n    maxPage: result.maxPage,\n    autoRequestMore: result.autoRequestMore,\n    nextPageUrl: result.nextPageUrl\n  };\n}",
       "nextPageUrl": "@js:\nvar u = String(params.responseUrl || '');\nvar m = u.match(/^(https:\\/\\/www\\.69shuba\\.cc\\/book\\/\\d+\\/\\d+)(?:_(\\d+))?\\.html$/);\nif (!m || m[2]) return '';\nreturn m[1] + '_1.html';\n",
       "validConfig": ""
@@ -5715,6 +5720,51 @@
       "validConfig": "",
       "requestInfo": "%@result",
       "JSParser": "function functionName(config, params, result) {\n  var d=(result && result.data)?result.data:(result||{}), u=String((params.queryInfo&&params.queryInfo.url)||''), m=u.match(/#source=(\\d+)/), ss=d.videoSources||[], s=m?ss[parseInt(m[1],10)]:null;\n  var out=s&&s.url?String(s.url):String(d.previewVideoUrl||'');\n  if(!/^https?:\\/\\//i.test(out)) throw new Error('GetAV播放地址为空');\n  return {url:out,httpHeaders:{'User-Agent':(config.httpHeaders&&config.httpHeaders['User-Agent'])||'Mozilla/5.0','Referer':'https://getav.co/zh'}};\n}"
+    }
+  },
+  "TwiXive视频排行榜": {
+    "bookSourceName": "TwiXive 视频排行榜",
+    "bookSourceUrl": "https://twixive.net",
+    "bookSourceGroup": "视频",
+    "bookSourceType": 4,
+    "bookSourceComment": "TwiXive 排行榜视频源。支持24小时、3天、7天排行；站点无站内搜索接口。站点页面和 video.twimg.com 媒体在当前网络需要代理；视频详情通过 /api/videos/{id} 获取真实 mp4 地址，并将 TwiXive 页面 Referer 与 UA 传给播放器。红笺导入和设备播放尚未验收。",
+    "bookUrlPattern": "https?://twixive\\.net/video/\\d+",
+    "searchUrl": "",
+    "exploreUrl": "[{\"title\":\"24小时排行\",\"url\":\"https://twixive.net/ranking/24h\"},{\"title\":\"3天排行\",\"url\":\"https://twixive.net/ranking/3days\"},{\"title\":\"7天排行\",\"url\":\"https://twixive.net/ranking/7days\"}]",
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36\",\"Referer\":\"https://twixive.net/ranking/24h\"}",
+    "enabled": true,
+    "enabledExplore": true,
+    "enabledCookieJar": false,
+    "ruleSearch": {
+      "bookList": "",
+      "name": "",
+      "author": "",
+      "coverUrl": "",
+      "intro": "",
+      "bookUrl": ""
+    },
+    "ruleExplore": {
+      "bookList": "div[data-video-card-id]",
+      "name": "a[href^='/user/'] span:first-child@text",
+      "author": "a[href^='/user/'] span:last-child@text",
+      "intro": "@js:'TwiXive 视频 ID ' + result.attr('data-video-card-id')",
+      "bookUrl": "@js:'https://twixive.net/video/' + result.attr('data-video-card-id')",
+      "coverUrl": ".ranking-thumbnail-image@src@js:result?(\"https://images.weserv.nl/?url=\"+encodeURIComponent(result)):\"\""
+    },
+    "ruleBookInfo": {
+      "name": "video@aria-label",
+      "author": "a[href^='/user/'] span:last-child@text",
+      "coverUrl": "video@poster@js:result?(\"https://images.weserv.nl/?url=\"+encodeURIComponent(result)):\"\"",
+      "intro": "video@data-watch-id",
+      "lastChapter": "video@aria-label"
+    },
+    "ruleToc": {
+      "chapterList": "video[data-watch-id]",
+      "chapterName": "@aria-label",
+      "chapterUrl": "@js:'https://twixive.net/api/videos/' + result.attr('data-watch-id')"
+    },
+    "ruleContent": {
+      "content": "@js:(function(){var r=(typeof result==='string')?JSON.parse(result):result;if(r&&r.video&&r.video.url){return JSON.stringify({url:r.video.url,httpHeaders:{'Referer':'https://twixive.net/','User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'}});}return '';})()"
     }
   }
 }
