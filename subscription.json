@@ -5769,5 +5769,553 @@
     "ruleContent": {
       "content": "@js:\nvar r=result;\nif(typeof r==='string'){try{r=JSON.parse(r)}catch(e){return ''}}\nif(!r||!r.video||!r.video.url)return '';\nreturn JSON.stringify({url:String(r.video.url),httpHeaders:{'Referer':'https://twixive.net/','User-Agent':'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'}});"
     }
+  },
+  "未来影院": {
+    "sourceName": "未来影院",
+    "sourceUrl": "https://www.gygxpt.com",
+    "sourceGroup": "视频",
+    "sourceType": "video",
+    "enable": 1,
+    "weight": "100",
+    "miniAppVersion": "2.56.1",
+    "httpHeaders": {
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+      "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+      "Referer": "https://www.gygxpt.com/"
+    },
+    "sourceComment": "2026-12-23 按用户提供的未来影院 Python Spider v2.13 迁移：搜索 /search.php，分类 /gyglist/{tid}.html，详情 /gygvod/{id}.html，播放 /gygplayer/{vid}-{sid}-{nid}.html 内嵌 m3u8。分类含站点 41 个真实栏目。播放返回 m3u8 + UA/Referer；Python 的本地 HLS 代理未移植，部分依赖特殊请求头的线路可能无法直接播放。",
+    "searchBook": {
+      "actionID": "searchBook",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "@js:\nvar q=encodeURIComponent(String(params.keyWord||''));\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/search.php?searchword=' + q + (p>1?'&page='+p:''), httpHeaders: config.httpHeaders};",
+      "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {}, pos = 0, idx;\n  while ((idx = html.indexOf('class=\"item clearfix\"', pos)) >= 0) {\n    var blk = html.substring(idx, Math.min(html.length, idx + 5000));\n    var next = blk.indexOf('class=\"item clearfix\"', 10);\n    if (next > 0) blk = blk.substring(0, next);\n    pos = idx + 10;\n    var v = blk.match(/href=\"\\/gygvod\\/(\\d+)\\.html\"/);\n    if (!v || seen[v[1]]) continue;\n    var vid = v[1];\n    var nm = '';\n    var sm = blk.match(/<strong>([^<]*)<\\/strong>/);\n    if (sm) nm = sm[1];\n    if (!nm) { var am = blk.match(/<img[^>]*alt=\"([^\"]*)\"/); if (am) nm = am[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+\\.(?:jpe?g|png|webp|gif)(?:\\?[^\"\\s]*)?)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm) tip = tm[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  if (!list.length) {\n    var re2 = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m2;\n    while ((m2 = re2.exec(html)) !== null) {\n      var id = m2[2];\n      if (!id || seen[id]) continue;\n      var tag2 = m2[0];\n      var blk2 = html.substring(Math.max(0, m2.index - 500), Math.min(html.length, re2.lastIndex + 500));\n      var nm2 = '';\n      var am2 = tag2.match(/title=\"([^\"]*)\"/);\n      if (am2) nm2 = am2[1];\n      var pm2 = blk2.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk2.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n      var pic2 = pm2 ? pm2[1] : '';\n      if (pic2 && pic2.indexOf('//') === 0) pic2 = 'https:' + pic2;\n      else if (pic2 && pic2.charAt(0) === '/') pic2 = 'https://www.gygxpt.com' + pic2;\n      seen[id] = 1;\n      list.push({bookName: String(nm2 || id).replace(/\\s+/g, ' ').trim().substring(0, 80),\n                 detailUrl: 'https://www.gygxpt.com/gygvod/' + id + '.html',\n                 cover: pic2, author: '影视', lastChapterTitle: ''});\n    }\n  }\n  return {list: list, success: true};\n}",
+      "moreKeys": {
+        "maxPage": 1
+      }
+    },
+    "bookWorld": {
+      "电影": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 0,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/1' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "电视剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 1,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/2' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "综艺": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 2,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/3' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 3,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/4' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "短剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 4,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/30' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "动作片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 5,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/5' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "爱情片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 6,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/6' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "科幻片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 7,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/7' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "恐怖片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 8,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/8' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "战争片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 9,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/9' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "喜剧片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 10,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/10' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "纪录片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 11,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/11' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "剧情片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 12,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/12' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "悬疑片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 13,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/28' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "犯罪片": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 14,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/29' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "国产剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 15,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/13' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "港剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 16,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/14' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "欧美剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 17,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/15' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "韩剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 18,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/16' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "台湾剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 19,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/32' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "日本剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 20,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/33' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "海外剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 21,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/34' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "泰剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 22,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/42' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "国产综艺": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 23,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/45' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "日韩综艺": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 24,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/46' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "港台综艺": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 25,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/47' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "欧美综艺": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 26,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/48' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "国产动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 27,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/49' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "日韩动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 28,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/50' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "欧美动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 29,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/51' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "动漫电影": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 30,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/52' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "港台动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 31,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/53' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "海外动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 32,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/54' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "有声动漫": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 33,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/61' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "女频恋爱": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 34,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/62' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "反转爽剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 35,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/63' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "脑洞悬疑": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 36,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/64' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "年代穿越": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 37,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/65' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "古装仙侠": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 38,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/66' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "现代都市": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 39,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/67' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      },
+      "爽文短剧": {
+        "actionID": "bookWorld",
+        "parserID": "DOM",
+        "responseFormatType": "html",
+        "validConfig": "",
+        "_sIndex": 40,
+        "requestInfo": "@js:\nvar p=Number(params.pageIndex||1);\nreturn {url: config.host + '/gyglist/69' + (p>1?'-'+p:'') + '.html', httpHeaders: config.httpHeaders};",
+        "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var list = [], seen = {};\n  var re = /<a\\b[^>]*?href=\"(\\/gygvod\\/(\\d+)\\.html)\"[^>]*>/g, m;\n  while ((m = re.exec(html)) !== null) {\n    var vid = m[2];\n    if (!vid || seen[vid]) continue;\n    var tag = m[0];\n    var blk = html.substring(Math.max(0, m.index - 500), Math.min(html.length, re.lastIndex + 500));\n    var nm = '';\n    var am = tag.match(/title=\"([^\"]*)\"/);\n    if (am) nm = am[1];\n    if (!nm) { var im = blk.match(/<img[^>]*alt=\"([^\"]*)\"/i); if (im) nm = im[1]; }\n    if (!nm) { var tm = html.substring(re.lastIndex, re.lastIndex + 100).match(/^([^<]{2,80})/); if (tm) nm = tm[1]; }\n    var pic = '';\n    var pm = blk.match(/<img[^>]*data-src=\"([^\"]+)\"/i) || blk.match(/<img[^>]*data-original=\"([^\"]+)\"/i) || blk.match(/<img[^>]*src=\"(https?:\\/\\/[^\"\\s]+)\"/i);\n    if (pm) pic = pm[1];\n    if (pic && pic.indexOf('//') === 0) pic = 'https:' + pic;\n    else if (pic && pic.charAt(0) === '/') pic = 'https://www.gygxpt.com' + pic;\n    var tip = '';\n    var tm2 = blk.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n    if (tm2) tip = tm2[1];\n    seen[vid] = 1;\n    list.push({bookName: String(nm || vid).replace(/\\s+/g, ' ').trim().replace(/\\/$/, '').substring(0, 80),\n               detailUrl: 'https://www.gygxpt.com/gygvod/' + vid + '.html',\n               cover: pic, author: '影视', lastChapterTitle: String(tip || '').trim()});\n  }\n  return {list: list, success: true};\n}",
+        "moreKeys": {
+          "maxPage": 1
+        }
+      }
+    },
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  function meta(prop) {\n    var re = new RegExp('property=\"' + prop + '\"\\\\s+content=\"([^\"]*)\"');\n    var m = html.match(re) || html.match(new RegExp('name=\"' + prop + '\"\\\\s+content=\"([^\"]*)\"'));\n    return m ? m[1].trim() : '';\n  }\n  var name = meta('og:title');\n  if (!name) {\n    var tm = html.match(/<title>([\\s\\S]*?)<\\/title>/);\n    if (tm) {\n      var t = tm[1].replace(/<[^>]+>/g, '').trim();\n      var mt = t.match(/《([^》]*)》/);\n      name = mt ? mt[1].trim() : t.replace(/[【】\\-].*$/, '').trim();\n    }\n  }\n  var cover = meta('og:image');\n  if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n  var author = meta('og:video:actor') || '未知';\n  var desc = meta('og:description');\n  if (!desc) {\n    var dm = html.match(/class=\"[^\"]*infor_intro[^\"]*\"[^>]*>([\\s\\S]*?)<\\/div>/);\n    if (dm) desc = dm[1].replace(/<[^>]+>/g, '').trim();\n  }\n  var cat = meta('og:video:class') || meta('og:video:content_type');\n  var tip = '';\n  var vm = html.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n  if (vm) tip = vm[1].trim();\n  return {bookName: name, author: author, cover: cover, desc: desc, cat: cat, status: tip, lastChapterTitle: tip};\n}"
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  function strip(s) {\n    return String(s || '').replace(/<sup[\\s\\S]*?<\\/sup>/gi, '').replace(/<[^>]+>/g, '').replace(/\\s+/g, ' ').trim();\n  }\n  function lineName(s) {\n    var nm = strip(s).replace(/\\d+[集期话]?$/, '').trim();\n    if (nm && !/资源$/.test(nm)) nm = nm.replace(/[资源]+$/, '') + '资源';\n    return nm || '';\n  }\n  var tabNames = [];\n  var tm = html.match(/id=\"playNumTab\"[\\s\\S]*?<\\/div>/i) || html.match(/id=\"playNumTab\"[\\s\\S]*?<\\/ul>/i);\n  var tabHtml = tm ? tm[0] : html;\n  var tr = /<a[^>]*\\bid=\"(\\d+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi, m;\n  while ((m = tr.exec(tabHtml)) !== null) {\n    var nm = lineName(m[2]);\n    if (nm) tabNames.push(nm);\n  }\n  if (!tabNames.length) {\n    var lr = /<a[^>]*class=\"[^\"]*line-btn[^\"]*\"[^>]*>([\\s\\S]*?)<\\/a>/gi, lm;\n    while ((lm = lr.exec(html)) !== null) {\n      var ln = lineName(lm[1]);\n      if (ln) tabNames.push(ln);\n    }\n  }\n  if (!tabNames.length) tabNames = ['默认'];\n  var uls = [], ulRe = /<ul[^>]*class=\"[^\"]*play_num_list[^\"]*\"[^>]*>([\\s\\S]*?)<\\/ul>/gi, um;\n  while ((um = ulRe.exec(html)) !== null) uls.push(um[1]);\n  if (tabNames.length < uls.length) {\n    var lr2 = /<a[^>]*class=\"[^\"]*line-btn[^\"]*\"[^>]*>([\\s\\S]*?)<\\/a>/gi, lm2;\n    while ((lm2 = lr2.exec(html)) !== null) {\n      var ln2 = lineName(lm2[1]);\n      if (ln2) tabNames.push(ln2);\n    }\n  }\n  var out = [], seen = {};\n  function add(title, url) {\n    if (!url || seen[url]) return;\n    seen[url] = 1;\n    out.push({title: title, url: url});\n  }\n  if (uls.length) {\n    for (var i = 0; i < uls.length; i++) {\n      var line = tabNames[i] || ('线路' + (i + 1));\n      var ar = /<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi, am;\n      var eps = [];\n      while ((am = ar.exec(uls[i])) !== null) {\n        var attrs = am[1] || '', body = am[2] || '';\n        var hm = attrs.match(/href=\"([^\"]*\\/gygplayer\\/(\\d+)-(\\d+)-(\\d+)\\.html)\"/i);\n        if (!hm) continue;\n        var t = attrs.match(/title=\"([^\"]*)\"/i);\n        var ep = t ? t[1].trim() : strip(body);\n        if (!ep) ep = '第' + (parseInt(hm[4], 10) + 1) + '集';\n        eps.push({nid: parseInt(hm[4], 10) || 0, title: ep, url: hm[1]});\n      }\n      eps.sort(function(a, b) { return a.nid - b.nid; });\n      for (var j = 0; j < eps.length; j++) add(line + ' · ' + eps[j].title, eps[j].url);\n    }\n  }\n  if (!out.length) {\n    var re = /<a[^>]*href=\"(\\/gygplayer\\/\\d+-(\\d+)-(\\d+)\\.html)\"[^>]*>([\\s\\S]*?)<\\/a>/gi, mm;\n    while ((mm = re.exec(html)) !== null) {\n      var t2 = strip(mm[4]) || ('第' + (parseInt(mm[3], 10) + 1) + '集');\n      add('线路' + (parseInt(mm[2], 10) + 1) + ' · ' + t2, mm[1]);\n    }\n  }\n  if (!out.length) throw new Error('目录为空');\n  return {list: out, success: true};\n}",
+      "moreKeys": {
+        "maxPage": 1
+      }
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "parserID": "DOM",
+      "responseFormatType": "html",
+      "validConfig": "",
+      "requestInfo": "%@result",
+      "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var media = '';\n  var m = html.match(/var\\s+now\\s*=\\s*[\"']([^\"']+)[\"']/i);\n  if (m) media = m[1].trim();\n  if (!media) {\n    var m2 = html.match(/(https?:\\/\\/[^\\s\"'<>]+\\.m3u8(?:\\?[^\\s\"'<>]*)?)/i);\n    if (m2) media = m2[1];\n  }\n  if (!media) {\n    var m3 = html.match(/[\"'](\\/\\/[^\"']+\\.m3u8[^\"']*)[\"']/i);\n    if (m3) media = 'https:' + m3[1];\n  }\n  if (!media || !/^https?:\\/\\//i.test(media)) throw new Error('未找到播放地址');\n  var ua = (config.httpHeaders && config.httpHeaders['User-Agent']) || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';\n  return {url: media, httpHeaders: {'User-Agent': ua, 'Referer': 'https://www.gygxpt.com/'}};\n}"
+    }
   }
 }
