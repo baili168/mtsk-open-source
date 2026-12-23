@@ -5784,7 +5784,7 @@
       "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
       "Referer": "https://www.gygxpt.com/"
     },
-    "sourceComment": "2026-12-23 按用户提供的未来影院 Python Spider v2.13 迁移：搜索 /search.php，分类 /gyglist/{tid}.html，详情 /gygvod/{id}.html，播放 /gygplayer/{vid}-{sid}-{nid}.html 内嵌 m3u8。分类含站点 41 个真实栏目。分类和搜索使用 WebView 加载，避开站点对 URLSession/HTTP2 的断连；播放返回 m3u8 + UA/Referer，Python 的本地 HLS 代理未移植，部分依赖特殊请求头的线路可能无法直接播放。",
+    "sourceComment": "2026-12-23 按用户提供的未来影院 Python Spider v2.13 迁移：搜索 /search.php，分类 /gyglist/{tid}.html，详情 /gygvod/{id}.html，播放 /gygplayer/{vid}-{sid}-{nid}.html 内嵌 m3u8。分类含站点 41 个真实栏目。全链使用 WebView 加载，避开站点对 URLSession/HTTP2 的断连；播放返回 m3u8 + UA/Referer，Python 的本地 HLS 代理未移植，部分依赖特殊请求头的线路可能无法直接播放。",
     "searchBook": {
       "actionID": "searchBook",
       "parserID": "DOM",
@@ -6295,7 +6295,7 @@
       "parserID": "DOM",
       "responseFormatType": "html",
       "validConfig": "",
-      "requestInfo": "%@result",
+      "requestInfo": "@js:\nvar u=String(result||(params.queryInfo&&params.queryInfo.detailUrl)||'');\nreturn {url:u, httpHeaders: config.httpHeaders, webView: '', webViewJsDelay: 1};",
       "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  function meta(prop) {\n    var re = new RegExp('property=\"' + prop + '\"\\\\s+content=\"([^\"]*)\"');\n    var m = html.match(re) || html.match(new RegExp('name=\"' + prop + '\"\\\\s+content=\"([^\"]*)\"'));\n    return m ? m[1].trim() : '';\n  }\n  var name = meta('og:title');\n  if (!name) {\n    var tm = html.match(/<title>([\\s\\S]*?)<\\/title>/);\n    if (tm) {\n      var t = tm[1].replace(/<[^>]+>/g, '').trim();\n      var mt = t.match(/《([^》]*)》/);\n      name = mt ? mt[1].trim() : t.replace(/[【】\\-].*$/, '').trim();\n    }\n  }\n  var cover = meta('og:image');\n  if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n  var author = meta('og:video:actor') || '未知';\n  var desc = meta('og:description');\n  if (!desc) {\n    var dm = html.match(/class=\"[^\"]*infor_intro[^\"]*\"[^>]*>([\\s\\S]*?)<\\/div>/);\n    if (dm) desc = dm[1].replace(/<[^>]+>/g, '').trim();\n  }\n  var cat = meta('og:video:class') || meta('og:video:content_type');\n  var tip = '';\n  var vm = html.match(/class=\"[^\"]*v-tips[^\"]*\"[^>]*>([^<]*)</);\n  if (vm) tip = vm[1].trim();\n  return {bookName: name, author: author, cover: cover, desc: desc, cat: cat, status: tip, lastChapterTitle: tip};\n}"
     },
     "chapterList": {
@@ -6303,7 +6303,7 @@
       "parserID": "DOM",
       "responseFormatType": "html",
       "validConfig": "",
-      "requestInfo": "%@result",
+      "requestInfo": "@js:\nvar u=String(result||(params.queryInfo&&params.queryInfo.detailUrl)||'');\nreturn {url:u, httpHeaders: config.httpHeaders, webView: '', webViewJsDelay: 1};",
       "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  function strip(s) {\n    return String(s || '').replace(/<sup[\\s\\S]*?<\\/sup>/gi, '').replace(/<[^>]+>/g, '').replace(/\\s+/g, ' ').trim();\n  }\n  function lineName(s) {\n    var nm = strip(s).replace(/\\d+[集期话]?$/, '').trim();\n    if (nm && !/资源$/.test(nm)) nm = nm.replace(/[资源]+$/, '') + '资源';\n    return nm || '';\n  }\n  var tabNames = [];\n  var tm = html.match(/id=\"playNumTab\"[\\s\\S]*?<\\/div>/i) || html.match(/id=\"playNumTab\"[\\s\\S]*?<\\/ul>/i);\n  var tabHtml = tm ? tm[0] : html;\n  var tr = /<a[^>]*\\bid=\"(\\d+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi, m;\n  while ((m = tr.exec(tabHtml)) !== null) {\n    var nm = lineName(m[2]);\n    if (nm) tabNames.push(nm);\n  }\n  if (!tabNames.length) {\n    var lr = /<a[^>]*class=\"[^\"]*line-btn[^\"]*\"[^>]*>([\\s\\S]*?)<\\/a>/gi, lm;\n    while ((lm = lr.exec(html)) !== null) {\n      var ln = lineName(lm[1]);\n      if (ln) tabNames.push(ln);\n    }\n  }\n  if (!tabNames.length) tabNames = ['默认'];\n  var uls = [], ulRe = /<ul[^>]*class=\"[^\"]*play_num_list[^\"]*\"[^>]*>([\\s\\S]*?)<\\/ul>/gi, um;\n  while ((um = ulRe.exec(html)) !== null) uls.push(um[1]);\n  if (tabNames.length < uls.length) {\n    var lr2 = /<a[^>]*class=\"[^\"]*line-btn[^\"]*\"[^>]*>([\\s\\S]*?)<\\/a>/gi, lm2;\n    while ((lm2 = lr2.exec(html)) !== null) {\n      var ln2 = lineName(lm2[1]);\n      if (ln2) tabNames.push(ln2);\n    }\n  }\n  var out = [], seen = {};\n  function add(title, url) {\n    if (!url || seen[url]) return;\n    seen[url] = 1;\n    out.push({title: title, url: url});\n  }\n  if (uls.length) {\n    for (var i = 0; i < uls.length; i++) {\n      var line = tabNames[i] || ('线路' + (i + 1));\n      var ar = /<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi, am;\n      var eps = [];\n      while ((am = ar.exec(uls[i])) !== null) {\n        var attrs = am[1] || '', body = am[2] || '';\n        var hm = attrs.match(/href=\"([^\"]*\\/gygplayer\\/(\\d+)-(\\d+)-(\\d+)\\.html)\"/i);\n        if (!hm) continue;\n        var t = attrs.match(/title=\"([^\"]*)\"/i);\n        var ep = t ? t[1].trim() : strip(body);\n        if (!ep) ep = '第' + (parseInt(hm[4], 10) + 1) + '集';\n        eps.push({nid: parseInt(hm[4], 10) || 0, title: ep, url: hm[1]});\n      }\n      eps.sort(function(a, b) { return a.nid - b.nid; });\n      for (var j = 0; j < eps.length; j++) add(line + ' · ' + eps[j].title, eps[j].url);\n    }\n  }\n  if (!out.length) {\n    var re = /<a[^>]*href=\"(\\/gygplayer\\/\\d+-(\\d+)-(\\d+)\\.html)\"[^>]*>([\\s\\S]*?)<\\/a>/gi, mm;\n    while ((mm = re.exec(html)) !== null) {\n      var t2 = strip(mm[4]) || ('第' + (parseInt(mm[3], 10) + 1) + '集');\n      add('线路' + (parseInt(mm[2], 10) + 1) + ' · ' + t2, mm[1]);\n    }\n  }\n  if (!out.length) throw new Error('目录为空');\n  return {list: out, success: true};\n}",
       "moreKeys": {
         "maxPage": 1
@@ -6314,7 +6314,7 @@
       "parserID": "DOM",
       "responseFormatType": "html",
       "validConfig": "",
-      "requestInfo": "%@result",
+      "requestInfo": "@js:\nvar u=String(result||(params.queryInfo&&params.queryInfo.url)||'');\nreturn {url:u, httpHeaders: config.httpHeaders, webView: '', webViewJsDelay: 1};",
       "JSParser": "function functionName(config, params, result) {\n  var html = String(result || '');\n  var media = '';\n  var m = html.match(/var\\s+now\\s*=\\s*[\"']([^\"']+)[\"']/i);\n  if (m) media = m[1].trim();\n  if (!media) {\n    var m2 = html.match(/(https?:\\/\\/[^\\s\"'<>]+\\.m3u8(?:\\?[^\\s\"'<>]*)?)/i);\n    if (m2) media = m2[1];\n  }\n  if (!media) {\n    var m3 = html.match(/[\"'](\\/\\/[^\"']+\\.m3u8[^\"']*)[\"']/i);\n    if (m3) media = 'https:' + m3[1];\n  }\n  if (!media || !/^https?:\\/\\//i.test(media)) throw new Error('未找到播放地址');\n  var ua = (config.httpHeaders && config.httpHeaders['User-Agent']) || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';\n  return {url: media, httpHeaders: {'User-Agent': ua, 'Referer': 'https://www.gygxpt.com/'}};\n}"
     }
   }
