@@ -5461,10 +5461,10 @@
     "weight": "1",
     "miniAppVersion": "2.56.1",
     "lastModifyTime": "1797791042",
-    "sourceComment": "2026-12-20 直连样本：搜索/分类/详情/目录/封面 HTTP 200；播放页 iframe 依赖站点脚本生成。规则使用 B41 WebView 执行脚本、抽取 iframe 状态，并由 mediaResolver 跟进一层、嗅探 m3u8/mpd/mp4。实际媒体地址与 AVPlayer 播放尚未验收。",
+    "sourceComment": "分类、搜索和播放页请求使用 www.bmdmx.com；保留原书架标识。按线路分组选集，部分条目暂无播放。播放依赖 WebView 和 mediaResolver，设备播放待复核。",
     "httpHeaders": {
       "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_4_1 like Mac OS X) AppleWebKit/605.1.15 Version/16.4 Mobile/15E148 Safari/604.1",
-      "Referer": "https://www.bmddm.com/",
+      "Referer": "https://www.bmdmx.com/",
       "Accept-Language": "zh-CN,zh;q=0.9"
     },
     "searchBook": {
@@ -5472,7 +5472,7 @@
       "parserID": "DOM",
       "responseFormatType": "html",
       "validConfig": "",
-      "requestInfo": "@js:\nvar host = String(config.host || 'https://www.bmddm.com').replace(/\\/+$/, '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar key = encodeURIComponent(String(params.keyWord || ''));\nreturn host + '/s_all?kw=' + key + (page > 1 ? '&pagesize=24&pageindex=' + (page - 1) : '');",
+      "requestInfo": "@js:\nvar host = String(config.host || 'https://www.bmdmx.com').replace(/\\/+$/, '');\nvar page = parseInt(params.pageIndex, 10) || 1;\nvar key = encodeURIComponent(String(params.keyWord || ''));\nreturn host + '/s_all?kw=' + key + (page > 1 ? '&pagesize=24&pageindex=' + (page - 1) : '');",
       "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
       "bookName": "//h2/a/@title||//h2/a",
       "detailUrl": "//h2/a/@href",
@@ -5480,52 +5480,57 @@
       "desc": ".//p[last()]",
       "moreKeys": {
         "pageSize": 24
-      }
+      },
+      "host": "https://www.bmdmx.com"
     },
     "bookDetail": {
       "actionID": "bookDetail",
       "parserID": "DOM",
       "responseFormatType": "html",
       "validConfig": "",
-      "requestInfo": "%@result",
+      "requestInfo": "@js:\nvar path = String(result || '').trim().replace(/^https?:\\/\\/www\\.(?:bmddm|bmdmx)\\.com(?=\\/)/i, '');\nif (!/^\\/show\\/[0-9-]+\\.html$/.test(path)) throw new Error('黑猫动漫链接无效');\nreturn config.host + path;",
       "bookName": "//div[contains(concat(' ',normalize-space(@class),' '),' rate ')]//h1",
       "author": "未知",
       "cover": "//div[contains(concat(' ',normalize-space(@class),' '),' thumb ')]/img/@src",
       "desc": "//div[contains(concat(' ',normalize-space(@class),' '),' tabs ')]/div[contains(concat(' ',normalize-space(@class),' '),' info ')]",
       "cat": "//div[contains(concat(' ',normalize-space(@class),' '),' sinfo ')]/span[contains(.,'类型')]/a",
       "status": "//div[contains(concat(' ',normalize-space(@class),' '),' sinfo ')]/p[last()]",
-      "lastChapterTitle": "//div[contains(concat(' ',normalize-space(@class),' '),' sinfo ')]/p[last()]"
+      "lastChapterTitle": "//div[contains(concat(' ',normalize-space(@class),' '),' sinfo ')]/p[last()]",
+      "host": "https://www.bmdmx.com"
     },
     "chapterList": {
       "actionID": "chapterList",
       "parserID": "DOM",
       "responseFormatType": "html",
       "validConfig": "",
-      "requestInfo": "%@result",
-      "list": "//div[@class='movurl'][1]/ul/li",
+      "requestInfo": "@js:\nvar path = String(result || '').trim().replace(/^https?:\\/\\/www\\.(?:bmddm|bmdmx)\\.com(?=\\/)/i, '');\nif (!/^\\/show\\/[0-9-]+\\.html$/.test(path)) throw new Error('黑猫动漫链接无效');\nreturn config.host + path;",
+      "list": "//div[contains(concat(' ',normalize-space(@class),' '),' movurl ')]/ul/li[a[contains(@href,'/play/')]]",
       "title": "//a/@title||//a",
       "url": "//a/@href",
       "moreKeys": {
         "pageSize": 500
-      }
+      },
+      "host": "https://www.bmdmx.com",
+      "JSParser": "function functionName(config, params, result) {\n  var rows = result && result.list || [], out = [], seen = {};\n  var book = String(params.queryInfo.detailUrl || '').match(/\\/show\\/(\\d+)\\.html$/);\n  if (!book) return {error:'详情地址无效'};\n  for (var i = 0; i < rows.length; i++) {\n    var row = rows[i], url = String(row.url || '').trim().replace(/^https?:\\/\\/www\\.(?:bmddm|bmdmx)\\.com(?=\\/)/i, '');\n    var m = url.match(/^\\/play\\/(\\d+)-(\\d+)-(\\d+)\\.html$/);\n    if (!m || m[1] !== book[1] || seen[url]) continue;\n    seen[url] = true;\n    out.push({title:'线路' + (Number(m[2])+1) + ' · ' + (String(row.title || '').trim() || ('第' + (Number(m[3])+1) + '集')), url:url});\n  }\n  return {list:out,success:true};\n}"
     },
     "chapterContent": {
       "actionID": "chapterContent",
       "parserID": "DOM",
       "responseFormatType": "text",
       "validConfig": "",
-      "requestInfo": "%@result",
+      "requestInfo": "@js:\nvar path = String(result || '').trim().replace(/^https?:\\/\\/www\\.(?:bmddm|bmdmx)\\.com(?=\\/)/i, '');\nif (!/^\\/play\\/[0-9-]+\\.html$/.test(path)) throw new Error('黑猫动漫链接无效');\nreturn config.host + path;",
       "webView": "",
       "webViewJs": "(function(){var f=document.getElementById('hm_playfram');return JSON.stringify({src:f?String(f.getAttribute('src')||''):'',ready:String(document.readyState||''),iframeCount:document.getElementsByTagName('iframe').length});})()",
       "webViewJsDelay": 8,
-      "JSParser": "function functionName(config, params, result) {\n  var state = {};\n  try { state = typeof result === 'string' ? JSON.parse(result) : (result || {}); } catch (e) { state = {}; }\n  var src = String(state.src || '').replace(/&amp;/g, '&').trim();\n  if (!src) {\n    return {error: '播放器iframe地址为空 (ready=' + String(state.ready || 'unknown') + ', iframeCount=' + String(state.iframeCount || 0) + ')'};\n  }\n  if (src.indexOf('//') === 0) src = 'https:' + src;\n  else if (src.charAt(0) === '/') src = String(config.host || 'https://www.bmddm.com').replace(/\\/+$/, '') + src;\n  if (!/^https?:\\/\\//i.test(src)) return {error: '播放器iframe地址不是HTTP(S)'};\n  var headers = config.httpHeaders || {};\n  return {url: src, httpHeaders: {'User-Agent': headers['User-Agent'] || 'Mozilla/5.0', 'Referer': String(params.queryInfo && params.queryInfo.url || config.host || 'https://www.bmddm.com')}};\n}",
+      "JSParser": "function functionName(config, params, result) {\n  var state = {};\n  try { state = typeof result === 'string' ? JSON.parse(result) : (result || {}); } catch (e) { state = {}; }\n  var src = String(state.src || '').replace(/&amp;/g, '&').trim();\n  if (!src) {\n    return {error: '播放器iframe地址为空 (ready=' + String(state.ready || 'unknown') + ', iframeCount=' + String(state.iframeCount || 0) + ')'};\n  }\n  if (src.indexOf('//') === 0) src = 'https:' + src;\n  else if (src.charAt(0) === '/') src = String(config.host || 'https://www.bmdmx.com').replace(/\\/+$/, '') + src;\n  if (!/^https?:\\/\\//i.test(src)) return {error: '播放器iframe地址不是HTTP(S)'};\n  var headers = config.httpHeaders || {};\n  return {url: src, httpHeaders: {'User-Agent': headers['User-Agent'] || 'Mozilla/5.0', 'Referer': String(params.responseUrl || config.host)}};\n}",
       "mediaResolver": {
         "webViewJs": "var v=document.querySelector('video');if(v){var u=v.currentSrc||v.src;if(u)return u;}var s=document.querySelector('source');if(s&&s.src)return s.src;return '';",
         "webViewJsDelay": 4,
         "webViewSniff": true,
         "sourceRegex": "https?://[^\\s\\\"'<>]+\\.(?:m3u8|mpd|mp4)(?:\\?[^\\s\\\"'<>]*)?",
         "maxDepth": 1
-      }
+      },
+      "host": "https://www.bmdmx.com"
     },
     "bookWorld": {
       "最新更新": {
@@ -5534,7 +5539,7 @@
         "parserID": "DOM",
         "responseFormatType": "html",
         "validConfig": "",
-        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmddm.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?order=%E6%9B%B4%E6%96%B0%E6%97%B6%E9%97%B4';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
+        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmdmx.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?order=%E6%9B%B4%E6%96%B0%E6%97%B6%E9%97%B4';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
         "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
         "bookName": "//h2/a/@title||//h2/a",
         "detailUrl": "//h2/a/@href",
@@ -5542,7 +5547,8 @@
         "desc": ".//p[last()]",
         "moreKeys": {
           "pageSize": 24
-        }
+        },
+        "host": "https://www.bmdmx.com"
       },
       "日本": {
         "_sIndex": 1,
@@ -5550,7 +5556,7 @@
         "parserID": "DOM",
         "responseFormatType": "html",
         "validConfig": "",
-        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmddm.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?region=%E6%97%A5%E6%9C%AC';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
+        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmdmx.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?region=%E6%97%A5%E6%9C%AC';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
         "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
         "bookName": "//h2/a/@title||//h2/a",
         "detailUrl": "//h2/a/@href",
@@ -5558,7 +5564,8 @@
         "desc": ".//p[last()]",
         "moreKeys": {
           "pageSize": 24
-        }
+        },
+        "host": "https://www.bmdmx.com"
       },
       "国产": {
         "_sIndex": 2,
@@ -5566,7 +5573,7 @@
         "parserID": "DOM",
         "responseFormatType": "html",
         "validConfig": "",
-        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmddm.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?region=%E4%B8%AD%E5%9B%BD';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
+        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmdmx.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?region=%E4%B8%AD%E5%9B%BD';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
         "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
         "bookName": "//h2/a/@title||//h2/a",
         "detailUrl": "//h2/a/@href",
@@ -5574,7 +5581,8 @@
         "desc": ".//p[last()]",
         "moreKeys": {
           "pageSize": 24
-        }
+        },
+        "host": "https://www.bmdmx.com"
       },
       "排行榜": {
         "_sIndex": 3,
@@ -5582,7 +5590,7 @@
         "parserID": "DOM",
         "responseFormatType": "html",
         "validConfig": "",
-        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmddm.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?order=%E7%82%B9%E5%87%BB%E9%87%8F';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
+        "requestInfo": "@js:\nvar host=String(config.host||'https://www.bmdmx.com').replace(/\\/+$/,'');\nvar page=parseInt(params.pageIndex,10)||1;\nvar path='/list/?order=%E7%82%B9%E5%87%BB%E9%87%8F';\nreturn host+path+(page>1?'&pagesize=24&pageindex='+(page-1):'');",
         "list": "//div[contains(concat(' ',normalize-space(@class),' '),' lpic ')]/ul/li",
         "bookName": "//h2/a/@title||//h2/a",
         "detailUrl": "//h2/a/@href",
@@ -5590,7 +5598,8 @@
         "desc": ".//p[last()]",
         "moreKeys": {
           "pageSize": 24
-        }
+        },
+        "host": "https://www.bmdmx.com"
       }
     }
   },
