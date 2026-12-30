@@ -4076,7 +4076,7 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class='w100']/p[@class='indent']/text()",
         "detailUrl": "//div[@class='w100']/a/@href",
-        "host": "https://www.alshuan.com",
+        "host": "https://www.geged.org",
         "lastChapterTitle": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='blue']/text()",
         "list": "//ul[@class='flex']/li",
         "moreKeys": {
@@ -4146,7 +4146,7 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class='w100']/p[@class='indent']/text()",
         "detailUrl": "//div[@class='w100']/a/@href",
-        "host": "https://www.alshuan.com",
+        "host": "https://www.geged.org",
         "lastChapterTitle": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='blue']/text()",
         "list": "//ul[@class='flex']/li",
         "moreKeys": {
@@ -4159,7 +4159,7 @@
           ]
         },
         "parserID": "DOM",
-        "requestInfo": "https://www.alshuan.com/sort/1/%@pageIndex/",
+        "requestInfo": "https://www.geged.org/sort/1/%@pageIndex/",
         "responseFormatType": "html",
         "validConfig": "",
         "wordCount": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='orange']/text()"
@@ -4173,7 +4173,7 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class='w100']/p[@class='indent']/text()",
         "detailUrl": "//div[@class='w100']/a/@href",
-        "host": "https://www.alshuan.com",
+        "host": "https://www.geged.org",
         "lastChapterTitle": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='blue']/text()",
         "list": "//ul[@class='flex']/li",
         "moreKeys": {
@@ -4186,7 +4186,7 @@
           ]
         },
         "parserID": "DOM",
-        "requestInfo": "https://www.alshuan.com/sort/2/%@pageIndex/",
+        "requestInfo": "https://www.geged.org/sort/2/%@pageIndex/",
         "responseFormatType": "html",
         "validConfig": "",
         "wordCount": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='orange']/text()"
@@ -4200,7 +4200,7 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class='w100']/p[@class='indent']/text()",
         "detailUrl": "//div[@class='w100']/a/@href",
-        "host": "https://www.alshuan.com",
+        "host": "https://www.geged.org",
         "lastChapterTitle": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='blue']/text()",
         "list": "//ul[@class='flex']/li",
         "moreKeys": {
@@ -4213,7 +4213,7 @@
           ]
         },
         "parserID": "DOM",
-        "requestInfo": "https://www.alshuan.com/sort/3/%@pageIndex/",
+        "requestInfo": "https://www.geged.org/sort/3/%@pageIndex/",
         "responseFormatType": "html",
         "validConfig": "",
         "wordCount": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='orange']/text()"
@@ -4227,7 +4227,7 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class='w100']/p[@class='indent']/text()",
         "detailUrl": "//div[@class='w100']/a/@href",
-        "host": "https://www.alshuan.com",
+        "host": "https://www.geged.org",
         "lastChapterTitle": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='blue']/text()",
         "list": "//ul[@class='flex']/li",
         "moreKeys": {
@@ -4240,7 +4240,7 @@
           ]
         },
         "parserID": "DOM",
-        "requestInfo": "https://www.alshuan.com/sort/4/%@pageIndex/",
+        "requestInfo": "https://www.geged.org/sort/4/%@pageIndex/",
         "responseFormatType": "html",
         "validConfig": "",
         "wordCount": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='orange']/text()"
@@ -4254,7 +4254,7 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class='w100']/p[@class='indent']/text()",
         "detailUrl": "//div[@class='w100']/a/@href",
-        "host": "https://www.alshuan.com",
+        "host": "https://www.geged.org",
         "lastChapterTitle": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='blue']/text()",
         "list": "//ul[@class='flex']/li",
         "moreKeys": {
@@ -4267,7 +4267,7 @@
           ]
         },
         "parserID": "DOM",
-        "requestInfo": "https://www.alshuan.com/sort/5/%@pageIndex/",
+        "requestInfo": "https://www.geged.org/sort/5/%@pageIndex/",
         "responseFormatType": "html",
         "validConfig": "",
         "wordCount": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='orange']/text()"
@@ -4281,7 +4281,7 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class='w100']/p[@class='indent']/text()",
         "detailUrl": "//div[@class='w100']/a/@href",
-        "host": "https://www.alshuan.com",
+        "host": "https://www.geged.org",
         "lastChapterTitle": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='blue']/text()",
         "list": "//ul[@class='flex']/li",
         "moreKeys": {
@@ -4294,7 +4294,7 @@
           ]
         },
         "parserID": "DOM",
-        "requestInfo": "https://www.alshuan.com/sort/6/%@pageIndex/",
+        "requestInfo": "https://www.geged.org/sort/6/%@pageIndex/",
         "responseFormatType": "html",
         "validConfig": "",
         "wordCount": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='orange']/text()"
@@ -4308,7 +4308,7 @@
         "cover": "//img/@data-original",
         "desc": "//div[@class='w100']/p[@class='indent']/text()",
         "detailUrl": "//div[@class='w100']/a/@href",
-        "host": "https://www.alshuan.com",
+        "host": "https://www.geged.org",
         "lastChapterTitle": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='blue']/text()",
         "list": "//ul[@class='flex']/li",
         "moreKeys": {
@@ -4321,7 +4321,7 @@
           ]
         },
         "parserID": "DOM",
-        "requestInfo": "https://www.alshuan.com/sort/7/%@pageIndex/",
+        "requestInfo": "https://www.geged.org/sort/7/%@pageIndex/",
         "responseFormatType": "html",
         "validConfig": "",
         "wordCount": "//div[@class='w100']/div[@class='li_bottom']/div/em[@class='orange']/text()"
@@ -4330,21 +4330,26 @@
     "chapterContent": {
       "actionID": "chapterContent",
       "content": "//article[@id='article']//p//text()",
-      "host": "https://www.alshuan.com",
-      "nextPageUrl": "//a[@id='next_url']/@href",
+      "host": "https://www.geged.org",
+      "nextPageUrl": "//a[@id='next_url']/@href||@js:\nvar m = String(params.responseUrl || '').match(/^https:\\/\\/www\\.geged\\.org(\\/read\\/\\d+\\/\\d+)(?:_(\\d+))?\\.html$/);\nif (!m || Number(m[2] || 1) !== Number(params.pageIndex)) return '';\nvar path = m[1] + '_' + (Number(params.pageIndex) + 1) + '.html';\nvar next = String(result || '').trim();\nreturn next === path || next === config.host + path ? config.host + path : '';",
       "parserID": "DOM",
       "responseFormatType": "html",
-      "validConfig": ""
+      "validConfig": "",
+      "requestInfo": "@js:\nvar path = String(result || '').trim().replace(/^https?:\\/\\/www\\.(?:alshuan\\.com|geged\\.org)(?=\\/)/i, '');\nif (!/^\\/read\\/\\d+\\/\\d+(?:_\\d+)?\\.html$/.test(path)) throw new Error('格格党链接无效');\nreturn config.host + path;",
+      "moreKeys": {
+        "maxPage": 30
+      }
     },
     "chapterList": {
       "actionID": "chapterList",
-      "host": "https://www.alshuan.com",
+      "host": "https://www.geged.org",
       "list": "//div[@id='catalog']//ul[@id='ul_all_chapters']/li/a",
       "parserID": "DOM",
       "responseFormatType": "html",
       "title": "//@title",
       "url": "//@href",
-      "validConfig": ""
+      "validConfig": "",
+      "requestInfo": "@js:\nvar path = String(result || '').trim().replace(/^https?:\\/\\/www\\.(?:alshuan\\.com|geged\\.org)(?=\\/)/i, '');\nif (!/^\\/shu\\/\\d+\\/$/.test(path)) throw new Error('格格党链接无效');\nreturn config.host + path;"
     },
     "desc": "公众号:好用的软件站",
     "enable": 1,
@@ -4361,7 +4366,7 @@
       "cat": "//div[@class='img_span']/a/span/text()",
       "cover": "//img/@data-original",
       "detailUrl": "//a[./h3]/@href",
-      "host": "https://www.alshuan.com",
+      "host": "https://www.geged.org",
       "list": "//ul[@class='flex']/li[@class='searchresult']",
       "parserID": "DOM",
       "requestInfo": "@js:\n// 构建搜索参数\nlet hp = {\n    'searchkey': params.keyWord,\n    'searchtype': 'all'\n};\n\n// 构建请求URL\nlet url = config.host + '/search/';\n\n// 设置请求头\nlet hh = {\n    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',\n    'Referer': config.host,\n    'Content-Type': 'application/x-www-form-urlencoded'\n};\n\n// 返回请求配置\nreturn {\n    'url': url,\n    'POST': true,\n    'httpParams': hp,\n    'httpHeaders': hh\n};",
